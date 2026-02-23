@@ -5,6 +5,8 @@ use std::fs::File;
 use serde::Deserialize;
 use axum_extra::extract::Query;
 use axum::{
+    extract::rejection::JsonRejection,
+    http::StatusCode,
     Router,
     serve,
     routing::get,
@@ -14,19 +16,16 @@ use axum::{
 const INVESTMENTS_CSV: &str = "investments.csv";
 
 pub async fn start_app() {
-    let app = Router::new().route("/investments", get(|params| async {
-        get_investments(params)
-    }));
-    // let app = Router::new().route("/investments", get(|| async {
-    //     get_investments()
-    // }));
+    let app = Router::new()
+    .route("/investments", get(|params| async {get_investments(params)}))
+    .route("/banks", get(|| async {get_banks()}))
+    .route("/funds", get(|| async {get_funds()}));
     let listener = tokio::net::TcpListener::bind("0.0.0.0:3000").await.unwrap();
     serve(listener, app).await.unwrap();
 }
 
 
-
-fn lazy_get_investments() -> CsvReader<File> {
+fn lazy_get_investments() -> PolarsResult<CsvReader<File>> {
     let investments_schema: Schema = Schema::from_iter(vec![
         Field::new(PlSmallStr::from_str("Document"), DataType::String),
         Field::new(PlSmallStr::from_str("Report page"), DataType::UInt32),
@@ -55,21 +54,21 @@ fn lazy_get_investments() -> CsvReader<File> {
     .with_has_header(true)
     .with_schema(Some(Arc::new(investments_schema)))
     .with_parse_options(CsvParseOptions::default().with_try_parse_dates(true))
-    .try_into_reader_with_file_path(Some(INVESTMENTS_CSV.into())).unwrap()
+    .try_into_reader_with_file_path(Some(INVESTMENTS_CSV.into()))
 }
 
 
-fn get_df_investments(fields: Option<Vec<String>>, filter: Option<Vec<String>>) -> DataFrame {
-    let mut query=lazy_get_investments().finish().unwrap();
+fn get_df_investments(fields: Option<Vec<String>>, filter: Option<Vec<String>>) -> PolarsResult<DataFrame> {
+    let mut query=lazy_get_investments()?.finish();
     query=match fields {
-        None => query,
+        None => Ok(query?),
         Some(f) => {
             if f.len() == 1 {
-                query=query
-                .unique_stable(Some(&f),UniqueKeepStrategy::Any,None).unwrap()
-                .sort(&f,Default::default()).unwrap();
+                query=query?
+                .unique_stable(Some(&f),UniqueKeepStrategy::Any,None)?
+                .sort(&f,Default::default());
             }
-            query.select(f).unwrap()
+            query?.select(f)
         }
     };
     
@@ -82,21 +81,46 @@ fn get_df_investments(fields: Option<Vec<String>>, filter: Option<Vec<String>>) 
 struct GetQueryParameters {
     field: Option<Vec<String>>,
     filter: Option<Vec<String>>
-    // limit: u32,
 }
 
-pub fn get_investments(Query(params): Query<GetQueryParameters>) -> Json<Value> {
-    println!("{:?}",params);
+
+
+pub fn get_investments(Query(params): Query<GetQueryParameters>) -> Result<Json<Value>,StatusCode> {
     let mut df = get_df_investments(
         params.field,
         params.filter,
-    );
+    ).map_err(|_| StatusCode::BAD_REQUEST)?;
     let mut buf = Vec::new();
     JsonWriter::new(&mut buf)
     .with_json_format(JsonFormat::Json)
-    .finish(&mut df).unwrap();
+    .finish(&mut df).map_err(|_| StatusCode::BAD_REQUEST)?;
 
-    Json::from_bytes(&buf).unwrap()
+    Json::from_bytes(&buf).map_err(|_| StatusCode::BAD_REQUEST)
 }
+
+
+pub fn get_banks() -> Result<Json<Value>,StatusCode> {
+    let mut df = get_df_investments(
+        Some(vec!["Associated banking group".into()]),None
+    ).map_err(|_| StatusCode::BAD_REQUEST)?;
+    let mut buf = Vec::new();
+    JsonWriter::new(&mut buf)
+    .with_json_format(JsonFormat::Json)
+    .finish(&mut df).map_err(|_| StatusCode::BAD_REQUEST)?;
+    Json::from_bytes(&buf).map_err(|_| StatusCode::BAD_REQUEST)
+}
+pub fn get_funds() -> Result<Json<Value>,StatusCode> {
+    let mut df = get_df_investments(
+        Some(vec!["Fund".into()]),None
+    ).map_err(|_| StatusCode::BAD_REQUEST)?;
+    let mut buf = Vec::new();
+    JsonWriter::new(&mut buf)
+    .with_json_format(JsonFormat::Json)
+    .finish(&mut df).map_err(|_| StatusCode::BAD_REQUEST)?;
+    Json::from_bytes(&buf).map_err(|_| StatusCode::BAD_REQUEST)
+}
+
+
+
 
 

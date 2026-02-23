@@ -4,3 +4,8 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+polars = { version = "0.53.0", features = ["lazy"]}
+
+[package.metadata]
+# This tells cargo to include the CSV when packaging
+include = ["/df.csv"]

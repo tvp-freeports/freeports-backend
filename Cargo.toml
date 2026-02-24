@@ -9,6 +9,7 @@ axum = {version = "0.8.8"}
 axum-extra = {version = "0.12.5", features = ["query"]}
 tokio = {version = "1.47.1", features = ["macros","rt-multi-thread"]}
 serde_json = "1.0.149"
+serde_with = "3.16.1"
 serde = "1.0.228"
 
 [package.metadata]

@@ -17,15 +17,15 @@ const INVESTMENTS_CSV: &str = "investments.csv";
 
 pub async fn start_app() {
     let app = Router::new()
-    .route("/investments", get(|params| async {get_investments(params)}))
-    .route("/banks", get(|| async {get_banks()}))
-    .route("/funds", get(|| async {get_funds()}));
+    .route("/investments", get(get_investments))
+    .route("/banks", get(get_banks))
+    .route("/funds", get(get_funds));
     let listener = tokio::net::TcpListener::bind("0.0.0.0:3000").await.unwrap();
     serve(listener, app).await.unwrap();
 }
 
 
-fn lazy_get_investments() -> PolarsResult<CsvReader<File>> {
+fn lazy_get_investments() -> LazyCsvReader {
     let investments_schema: Schema = Schema::from_iter(vec![
         Field::new(PlSmallStr::from_str("Document"), DataType::String),
         Field::new(PlSmallStr::from_str("Report page"), DataType::UInt32),
@@ -50,46 +50,76 @@ fn lazy_get_investments() -> PolarsResult<CsvReader<File>> {
         Field::new(PlSmallStr::from_str("Format"), DataType::String)
     ]);
 
-    CsvReadOptions::default()
+    LazyCsvReader::new(PlRefPath::new(INVESTMENTS_CSV))
     .with_has_header(true)
     .with_schema(Some(Arc::new(investments_schema)))
-    .with_parse_options(CsvParseOptions::default().with_try_parse_dates(true))
-    .try_into_reader_with_file_path(Some(INVESTMENTS_CSV.into()))
+    .with_try_parse_dates(true)
 }
 
 
-fn get_df_investments(fields: Option<Vec<String>>, filter: Option<Vec<String>>) -> PolarsResult<DataFrame> {
-    let mut query=lazy_get_investments()?.finish();
-    query=match fields {
-        None => Ok(query?),
-        Some(f) => {
-            if f.len() == 1 {
-                query=query?
-                .unique_stable(Some(&f),UniqueKeepStrategy::Any,None)?
-                .sort(&f,Default::default());
+async fn get_df_investments(
+    fields: Option<Vec<PlSmallStr>>,
+    group_by: Option<Vec<PlSmallStr>>,
+    filter: Option<HashMap<PlSmallStr,String>>
+) -> PolarsResult<DataFrame> {
+    tokio::task::spawn_blocking(|| {
+        let mut query=lazy_get_investments().finish()?;
+        query=match fields {
+            None => query,
+            Some(f) => {
+                if f.len() == 1 {
+                    query=query
+                    .unique_stable(
+                        Some(Selector::ByName{
+                            names: f.clone().into(),
+                            strict: true
+                        }),UniqueKeepStrategy::Any)
+                    .sort(f.clone(),Default::default());
+                }
+                query.select(f.into_iter().map(|n| col(n)).collect::<Vec<_>>())
             }
-            query?.select(f)
-        }
-    };
-    
-    query
+        };
+        query=match group_by {
+            None => query,
+            Some(g) => {
+                query.group_by(g.into_iter().map(|n| col(n)).collect::<Vec<_>>()).agg([
+                    col("Market value in EUR as of June 2025").sum().alias("market value"),
+                    col("Market value (before value adjustments)").sum().alias("raw market value")
+                ])
+            }
+        };
+        query=match filter {
+            None => query,
+            Some(f) => {
+                for (k,v) in f {
+                    query=query.filter(col(k).cast(DataType::String).eq(lit(v)))
+                }
+                query
+            }
+        };
+        query.collect()
+    }).await.unwrap()
 }
 
 
 #[derive(Deserialize)]
 #[derive(Debug)]
 struct GetQueryParameters {
-    field: Option<Vec<String>>,
-    filter: Option<Vec<String>>
+    #[serde(default, rename = "field")]
+    fields: Option<Vec<PlSmallStr>>,
+    group_by: Option<Vec<PlSmallStr>>,
+    #[serde(flatten)]
+    filter: Option<HashMap<PlSmallStr,String>>
 }
 
 
 
-pub fn get_investments(Query(params): Query<GetQueryParameters>) -> Result<Json<Value>,StatusCode> {
+pub async fn get_investments(Query(params): Query<GetQueryParameters>) -> Result<Json<Value>,StatusCode> {
     let mut df = get_df_investments(
-        params.field,
+        params.fields,
+        params.group_by,
         params.filter,
-    ).map_err(|_| StatusCode::BAD_REQUEST)?;
+    ).await.map_err(|_| StatusCode::BAD_REQUEST)?;
     let mut buf = Vec::new();
     JsonWriter::new(&mut buf)
     .with_json_format(JsonFormat::Json)
@@ -99,20 +129,20 @@ pub fn get_investments(Query(params): Query<GetQueryParameters>) -> Result<Json<
 }
 
 
-pub fn get_banks() -> Result<Json<Value>,StatusCode> {
+pub async fn get_banks() -> Result<Json<Value>,StatusCode> {
     let mut df = get_df_investments(
-        Some(vec!["Associated banking group".into()]),None
-    ).map_err(|_| StatusCode::BAD_REQUEST)?;
+        Some(vec!["Associated banking group".into()]),None,None
+    ).await.map_err(|_| StatusCode::BAD_REQUEST)?;
     let mut buf = Vec::new();
     JsonWriter::new(&mut buf)
     .with_json_format(JsonFormat::Json)
     .finish(&mut df).map_err(|_| StatusCode::BAD_REQUEST)?;
     Json::from_bytes(&buf).map_err(|_| StatusCode::BAD_REQUEST)
 }
-pub fn get_funds() -> Result<Json<Value>,StatusCode> {
+pub async fn get_funds() -> Result<Json<Value>,StatusCode> {
     let mut df = get_df_investments(
-        Some(vec!["Fund".into()]),None
-    ).map_err(|_| StatusCode::BAD_REQUEST)?;
+        Some(vec!["Fund".into()]),None,None
+    ).await.map_err(|_| StatusCode::BAD_REQUEST)?;
     let mut buf = Vec::new();
     JsonWriter::new(&mut buf)
     .with_json_format(JsonFormat::Json)

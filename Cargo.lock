@@ -755,11 +755,13 @@ version = "0.1.0"
 dependencies = [
  "axum",
  "axum-extra",
+ "http",
  "polars",
  "serde",
  "serde_json",
  "serde_with",
  "tokio",
+ "tower-http",
 ]
 
 [[package]]

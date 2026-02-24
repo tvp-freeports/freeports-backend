@@ -12,14 +12,27 @@ use axum::{
     routing::get,
     response::Json
 };
+use tower_http::cors::{CorsLayer, Any};
+use http::{Method, HeaderValue};
 
 const INVESTMENTS_CSV: &str = "investments.csv";
 
+const ALLOW_CORS_ORIGIN: &str = "http://localhost:5173";
+ 
+
+
+
+
 pub async fn start_app() {
+    let cors = CorsLayer::new()
+    .allow_origin(ALLOW_CORS_ORIGIN.parse::<HeaderValue>().unwrap())
+    .allow_methods([Method::GET])
+    .allow_headers(Any);
     let app = Router::new()
     .route("/investments", get(get_investments))
     .route("/banks", get(get_banks))
-    .route("/funds", get(get_funds));
+    .route("/funds", get(get_funds))
+    .layer(cors);
     let listener = tokio::net::TcpListener::bind("0.0.0.0:3000").await.unwrap();
     serve(listener, app).await.unwrap();
 }
@@ -64,6 +77,24 @@ async fn get_df_investments(
 ) -> PolarsResult<DataFrame> {
     tokio::task::spawn_blocking(|| {
         let mut query=lazy_get_investments().finish()?;
+        query=match filter {
+            None => query,
+            Some(f) => {
+                for (k,v) in f {
+                    query=query.filter(col(k).cast(DataType::String).eq(lit(v)))
+                }
+                query
+            }
+        };
+        query=match group_by {
+            None => query,
+            Some(g) => {
+                query.group_by(g.into_iter().map(|n| col(n)).collect::<Vec<_>>()).agg([
+                    col("Market value in EUR as of June 2025").sum().alias("market value"),
+                    col("Market value (before value adjustments)").sum().alias("raw market value")
+                ])
+            }
+        };
         query=match fields {
             None => query,
             Some(f) => {
@@ -77,24 +108,6 @@ async fn get_df_investments(
                     .sort(f.clone(),Default::default());
                 }
                 query.select(f.into_iter().map(|n| col(n)).collect::<Vec<_>>())
-            }
-        };
-        query=match group_by {
-            None => query,
-            Some(g) => {
-                query.group_by(g.into_iter().map(|n| col(n)).collect::<Vec<_>>()).agg([
-                    col("Market value in EUR as of June 2025").sum().alias("market value"),
-                    col("Market value (before value adjustments)").sum().alias("raw market value")
-                ])
-            }
-        };
-        query=match filter {
-            None => query,
-            Some(f) => {
-                for (k,v) in f {
-                    query=query.filter(col(k).cast(DataType::String).eq(lit(v)))
-                }
-                query
             }
         };
         query.collect()

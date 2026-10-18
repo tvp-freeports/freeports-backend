@@ -1,0 +1,6 @@
+apiVersion: v2
+name: freeports-backend
+description: A freeports node — serves one freeports run, its additional files and its input database as a read-only HTTP API.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

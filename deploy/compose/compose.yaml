@@ -1,0 +1,38 @@
+# freeports-backend alone. Copy .env.example to .env and set where the data is; then
+#   docker compose up -d      (builds the image from this repository the first time)
+# Every setting is a FREEPORTS_BACKEND_* variable (docs/configuration.md). Several CORS origins
+# need a configuration file: mount it and set FREEPORTS_BACKEND_CONFIG_FILE.
+name: freeports-backend
+
+services:
+  backend:
+    image: freeports-backend:${FREEPORTS_BACKEND_TAG:-0.1.0}
+    build:
+      context: ../..
+    # The image is built here and never pulled from a registry.
+    pull_policy: never
+    restart: unless-stopped
+    # Who the node runs as: it must be able to read the data directories.
+    user: "${FREEPORTS_BACKEND_UID:-10001}:${FREEPORTS_BACKEND_GID:-10001}"
+    ports:
+      - "${FREEPORTS_BACKEND_HOST_PORT:-3000}:3000"
+    environment:
+      # A source is a host directory mounted below or an http(s) base URL: to use a URL, set the
+      # variable to it in .env and drop the matching volume.
+      FREEPORTS_BACKEND_OUTPUT: ${FREEPORTS_BACKEND_OUTPUT:-/data/output}
+      FREEPORTS_BACKEND_INPUT_DB: ${FREEPORTS_BACKEND_INPUT_DB:-/data/input-db}
+      FREEPORTS_BACKEND_ADDITIONAL: ${FREEPORTS_BACKEND_ADDITIONAL:-/data/additional}
+      FREEPORTS_BACKEND_FORMATS_REPO_URL: ${FREEPORTS_BACKEND_FORMATS_REPO_URL:-}
+      FREEPORTS_BACKEND_CORS_ORIGIN: ${FREEPORTS_BACKEND_CORS_ORIGIN:-}
+      FREEPORTS_BACKEND_THREADS: ${FREEPORTS_BACKEND_THREADS:-}
+      FREEPORTS_BACKEND_VERBOSITY: ${FREEPORTS_BACKEND_VERBOSITY:-}
+    volumes:
+      - ${OUTPUT_DIR:?set OUTPUT_DIR in .env}:/data/output:ro
+      - ${INPUT_DB_DIR:?set INPUT_DB_DIR in .env}:/data/input-db:ro
+      # Without additional files, remove this line and FREEPORTS_BACKEND_ADDITIONAL above.
+      - ${ADDITIONAL_DIR:?set ADDITIONAL_DIR in .env}:/data/additional:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    # The node answers the open requests before it stops (SIGTERM); this is how long it may take.
+    stop_grace_period: 30s

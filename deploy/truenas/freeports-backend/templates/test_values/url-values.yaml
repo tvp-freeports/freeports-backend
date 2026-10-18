@@ -1,0 +1,31 @@
+resources:
+  limits:
+    cpus: 1.0
+    memory: 1024
+
+freeports:
+  output:
+    type: url
+    url: https://data.example.org/freeports/output/
+  input_db:
+    type: url
+    url: https://data.example.org/freeports/input-db/
+  additional:
+    type: none
+  formats_repo_url: ""
+  cors_origin: ""
+  threads: auto
+  verbosity: info
+  additional_envs: []
+
+run_as:
+  user: 568
+  group: 568
+
+network:
+  host_network: false
+  web_port:
+    bind_mode: published
+    port_number: 8081
+
+labels: []

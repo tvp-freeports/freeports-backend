@@ -1,0 +1,8 @@
+images:
+  # Built locally (`make image`) and loaded on the NAS (`docker load`): never pulled.
+  image:
+    repository: freeports-backend
+    tag: 0.1.0
+
+consts:
+  freeports_container_name: freeports-backend

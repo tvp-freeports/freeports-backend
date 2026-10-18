@@ -1,0 +1,51 @@
+# The node's settings, one-to-one with its configuration file (docs/configuration.md): the chart
+# writes them into a ConfigMap and points FREEPORTS_BACKEND_CONFIG_FILE at it.
+settings:
+  port: 3000
+  threads: auto
+  verbosity: info
+  sources:
+    # Required: a directory inside the container (see `data` below) or an http(s) base URL.
+    output: ""
+    input_db: ""
+    # Optional.
+    additional: ""
+  formats_repo_url: ""
+  cors_origins:
+    - "*"
+
+# Where local sources come from: an existing PersistentVolumeClaim, mounted read-only at
+# `mountPath`. Leave `existingClaim` empty when every source is a URL.
+data:
+  existingClaim: ""
+  mountPath: /data
+
+image:
+  # The image is built locally (`make image`) and never pulled from a registry by default: load it
+  # into the cluster's nodes (kind load docker-image, k3s ctr images import, …).
+  repository: freeports-backend
+  # Defaults to the chart's appVersion.
+  tag: ""
+  pullPolicy: IfNotPresent
+
+replicaCount: 1
+
+service:
+  type: ClusterIP
+  port: 3000
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    - host: freeports.example.org
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+
+resources: {}
+nodeSelector: {}
+tolerations: []
+affinity: {}

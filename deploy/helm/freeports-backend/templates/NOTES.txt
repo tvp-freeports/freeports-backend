@@ -1,0 +1,5 @@
+The node reads its settings from the ConfigMap {{ include "freeports-backend.fullname" . }}.
+Its root page lists every endpoint:
+
+  kubectl port-forward svc/{{ include "freeports-backend.fullname" . }} {{ .Values.service.port }}:{{ .Values.service.port }}
+  open http://127.0.0.1:{{ .Values.service.port }}/

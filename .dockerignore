@@ -1,0 +1,5 @@
+# Only what the build reads: the manifest and the sources.
+*
+!Cargo.toml
+!Cargo.lock
+!src/

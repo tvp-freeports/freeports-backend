@@ -1,0 +1,5 @@
+Name,Bud,Regex
+Alpha,alpha,\balpha\b
+Beta,beta,\bbeta\b
+Gamma,gamma,\bgamma\b
+Delta,delta,\bdelta\b

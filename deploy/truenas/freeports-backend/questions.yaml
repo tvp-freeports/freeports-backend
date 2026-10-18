@@ -1,0 +1,305 @@
+groups:
+  - name: Freeports Configuration
+    description: Configure the data the node serves
+  - name: User and Group Configuration
+    description: Configure User and Group for Freeports Backend
+  - name: Network Configuration
+    description: Configure Network for Freeports Backend
+  - name: Labels Configuration
+    description: Configure Labels for Freeports Backend
+  - name: Resources Configuration
+    description: Configure Resources for Freeports Backend
+
+questions:
+  - variable: freeports
+    label: ""
+    group: Freeports Configuration
+    schema:
+      type: dict
+      attrs:
+        - variable: output
+          label: Output
+          description: The output directory of one freeports run.
+          schema:
+            type: dict
+            attrs:
+              - variable: type
+                label: Type
+                schema:
+                  type: string
+                  required: true
+                  default: "host_path"
+                  enum:
+                  - value: "host_path"
+                    description: Host Path (a dataset or directory on this system, mounted read-only)
+                  - value: "url"
+                    description: URL (an http:// or https:// base URL)
+              - variable: host_path
+                label: Host Path
+                schema:
+                  type: hostpath
+                  show_if: [["type", "=", "host_path"]]
+                  required: true
+              - variable: url
+                label: URL
+                schema:
+                  type: uri
+                  show_if: [["type", "=", "url"]]
+                  required: true
+        - variable: input_db
+          label: Input Database
+          description: The input database the run used.
+          schema:
+            type: dict
+            attrs:
+              - variable: type
+                label: Type
+                schema:
+                  type: string
+                  required: true
+                  default: "host_path"
+                  enum:
+                  - value: "host_path"
+                    description: Host Path (a dataset or directory on this system, mounted read-only)
+                  - value: "url"
+                    description: URL (an http:// or https:// base URL)
+              - variable: host_path
+                label: Host Path
+                schema:
+                  type: hostpath
+                  show_if: [["type", "=", "host_path"]]
+                  required: true
+              - variable: url
+                label: URL
+                schema:
+                  type: uri
+                  show_if: [["type", "=", "url"]]
+                  required: true
+        - variable: additional
+          label: Additional Files
+          description: "The hand-made additional files (run.json, adjusted values, groups). Optional: without them the node serves the run as it is, with warnings."
+          schema:
+            type: dict
+            attrs:
+              - variable: type
+                label: Type
+                schema:
+                  type: string
+                  required: true
+                  default: "none"
+                  enum:
+                  - value: "none"
+                    description: None (this node has no such source)
+                  - value: "host_path"
+                    description: Host Path (a dataset or directory on this system, mounted read-only)
+                  - value: "url"
+                    description: URL (an http:// or https:// base URL)
+              - variable: host_path
+                label: Host Path
+                schema:
+                  type: hostpath
+                  show_if: [["type", "=", "host_path"]]
+                  required: true
+              - variable: url
+                label: URL
+                schema:
+                  type: uri
+                  show_if: [["type", "=", "url"]]
+                  required: true
+        - variable: formats_repo_url
+          label: Format Repository URL
+          description: The public URL of the format repository, used only to build links. Empty, the URL recorded in run.json.
+          schema:
+            type: string
+            default: ""
+        - variable: cors_origin
+          label: Allowed CORS Origin
+          description: The one origin (scheme://host[:port]) whose pages may call the API, or * for any. Empty, any.
+          schema:
+            type: string
+            default: ""
+        - variable: threads
+          label: Worker Threads
+          description: A positive integer, or auto for one per CPU available to the container.
+          schema:
+            type: string
+            default: "auto"
+            required: true
+        - variable: verbosity
+          label: Log Verbosity
+          schema:
+            type: string
+            default: "info"
+            required: true
+            enum:
+              - value: "error"
+                description: Errors only
+              - value: "warn"
+                description: Warnings about the data and errors
+              - value: "info"
+                description: The startup summary, warnings and errors
+              - value: "debug"
+                description: Also one line per request
+        - variable: additional_envs
+          label: Additional Environment Variables
+          schema:
+            type: list
+            default: []
+            items:
+              - variable: env
+                label: Environment Variable
+                schema:
+                  type: dict
+                  attrs:
+                    - variable: name
+                      label: Name
+                      schema:
+                        type: string
+                        required: true
+                    - variable: value
+                      label: Value
+                      schema:
+                        type: string
+  - variable: run_as
+    label: ""
+    group: User and Group Configuration
+    schema:
+      type: dict
+      attrs:
+        - variable: user
+          label: User ID
+          description: The user id the node runs as; it needs read access to the host paths.
+          schema:
+            type: int
+            min: 568
+            default: 568
+            required: true
+        - variable: group
+          label: Group ID
+          description: The group id the node runs as.
+          schema:
+            type: int
+            min: 568
+            default: 568
+            required: true
+  - variable: network
+    label: ""
+    group: Network Configuration
+    schema:
+      type: dict
+      attrs:
+        - variable: web_port
+          label: WebUI Port
+          schema:
+            type: dict
+            attrs:
+              - variable: bind_mode
+                label: Port Bind Mode
+                description: |
+                  The port bind mode.</br>
+                  - Publish: The port will be published on the host for external access.</br>
+                  - Expose: The port will be exposed for inter-container communication.</br>
+                  - None: The port will not be exposed or published.</br>
+                  Note: If the Dockerfile defines an EXPOSE directive,
+                  the port will still be exposed for inter-container communication regardless of this setting.
+                schema:
+                  type: string
+                  default: "published"
+                  enum:
+                    - value: "published"
+                      description: Publish port on the host for external access
+                    - value: "exposed"
+                      description: Expose port for inter-container communication
+                    - value: ""
+                      description: None
+              - variable: port_number
+                label: Port Number
+                schema:
+                  type: int
+                  default: 30530
+                  min: 1
+                  max: 65535
+                  required: true
+              - variable: host_ips
+                label: Host IPs
+                description: IPs on the host to bind this port
+                schema:
+                  type: list
+                  show_if: [["bind_mode", "=", "published"]]
+                  default: []
+                  items:
+                    - variable: host_ip
+                      label: Host IP
+                      schema:
+                        type: string
+                        required: true
+                        $ref:
+                          - definitions/node_bind_ip
+        - variable: host_network
+          label: Host Network
+          description: |
+            Bind to the host network. It's recommended to keep this disabled.
+          schema:
+            type: boolean
+            default: false
+  - variable: labels
+    label: ""
+    group: Labels Configuration
+    schema:
+      type: list
+      default: []
+      items:
+        - variable: label
+          label: Label
+          schema:
+            type: dict
+            attrs:
+              - variable: key
+                label: Key
+                schema:
+                  type: string
+                  required: true
+              - variable: value
+                label: Value
+                schema:
+                  type: string
+                  required: true
+              - variable: containers
+                label: Containers
+                description: Containers where the label should be applied
+                schema:
+                  type: list
+                  items:
+                    - variable: container
+                      label: Container
+                      schema:
+                        type: string
+                        required: true
+                        enum:
+                          - value: freeports-backend
+                            description: freeports-backend
+  - variable: resources
+    label: ""
+    group: Resources Configuration
+    schema:
+      type: dict
+      attrs:
+        - variable: limits
+          label: Limits
+          schema:
+            type: dict
+            attrs:
+              - variable: cpus
+                label: CPUs
+                description: CPUs limit for Freeports Backend.
+                schema:
+                  type: int
+                  default: 2
+                  required: true
+              - variable: memory
+                label: Memory (in MB)
+                description: Memory limit for Freeports Backend.
+                schema:
+                  type: int
+                  default: 2048
+                  required: true

@@ -1,0 +1,6 @@
+4:
+  maturity: '2030-01-01'
+  interest_rate: 0.01
+8:
+  maturity: '2029-06-30'
+  interest_rate: 0.02

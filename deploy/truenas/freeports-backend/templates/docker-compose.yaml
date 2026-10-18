@@ -1,0 +1,41 @@
+{% set tpl = ix_lib.base.render.Render(values) %}
+
+{% set c1 = tpl.add_container(values.consts.freeports_container_name, "image") %}
+{# The image is built locally and loaded on the NAS: pulling it would fail. #}
+{% do c1.set_pull_policy("never") %}
+{% do c1.set_user(values.run_as.user, values.run_as.group) %}
+{% do c1.set_read_only(true) %}
+{% do c1.add_storage("/tmp", {"type": "tmpfs"}) %}
+{# The node answers the open requests before it stops on SIGTERM. #}
+{% do c1.set_grace_period(30) %}
+{% do c1.healthcheck.set_test("wget", {"port": values.network.web_port.port_number, "path": "/health", "spider": false, "busybox": true}) %}
+
+{% do c1.environment.add_env("FREEPORTS_BACKEND_PORT", values.network.web_port.port_number) %}
+{% do c1.environment.add_env("FREEPORTS_BACKEND_THREADS", values.freeports.threads) %}
+{% do c1.environment.add_env("FREEPORTS_BACKEND_VERBOSITY", values.freeports.verbosity) %}
+{% if values.freeports.formats_repo_url %}
+  {% do c1.environment.add_env("FREEPORTS_BACKEND_FORMATS_REPO_URL", values.freeports.formats_repo_url) %}
+{% endif %}
+{% if values.freeports.cors_origin %}
+  {% do c1.environment.add_env("FREEPORTS_BACKEND_CORS_ORIGIN", values.freeports.cors_origin) %}
+{% endif %}
+
+{# Each source: a host path mounted read-only under /data, or a URL given as it is. #}
+{% for name, directory, variable in [("output", "output", "FREEPORTS_BACKEND_OUTPUT"), ("input_db", "input-db", "FREEPORTS_BACKEND_INPUT_DB"), ("additional", "additional", "FREEPORTS_BACKEND_ADDITIONAL")] %}
+  {% set source = values.freeports[name] %}
+  {% if source.type == "host_path" %}
+    {% set mount_path = "/data/" ~ directory %}
+    {% do c1.add_storage(mount_path, {"type": "host_path", "read_only": true, "host_path_config": {"path": source.host_path}}) %}
+    {% do c1.environment.add_env(variable, mount_path) %}
+  {% elif source.type == "url" %}
+    {% do c1.environment.add_env(variable, source.url) %}
+  {% endif %}
+{% endfor %}
+
+{% do c1.environment.add_user_envs(values.freeports.additional_envs) %}
+{% do c1.add_port(values.network.web_port) %}
+
+{% do tpl.portals.add(values.network.web_port) %}
+{% do tpl.notes.set_body("The node's root page lists every endpoint, the run it serves and every warning about its data; the same warnings are in the app's logs.") %}
+
+{{ tpl.render() | tojson }}

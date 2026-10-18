@@ -1,0 +1,7 @@
+schema: v0.0.0
+info:
+  description: "freeports-backend tiny fixture"
+  version: v1.0.0
+sha256:
+  companies: e9cc85392fbdcb554e9f412326ef21a20d9fccb1199273615be6788097dfbcd9
+  lists: 323494d43e2b18f8aa9e8ae2ac20525cd3c3e10acc59925c125aa07bd77c8394

@@ -1,1 +1,7 @@
 /target
+AGENTS.md
+CLAUDE.md
+targets/
+agent-memory/
+.claude/
+/dist

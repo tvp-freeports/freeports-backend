@@ -1,0 +1,7 @@
+schema: v0.0.0
+info:
+  description: "freeports-backend test fixture (formats repository test input-db)"
+  version: v0.0.1
+sha256:
+  companies: e6b91ed494c6cc686468b12108391eaab5e8bb464d6fce6fd048633de56accac
+  lists: 3e149e12579bfe516bd23f5371a6c4323219c9dfa80f8a42a36caab1a9df1eaa

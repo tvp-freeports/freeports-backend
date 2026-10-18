@@ -1,0 +1,32 @@
+resources:
+  limits:
+    cpus: 2.0
+    memory: 2048
+
+freeports:
+  output:
+    type: host_path
+    host_path: /opt/tests/freeports/output
+  input_db:
+    type: host_path
+    host_path: /opt/tests/freeports/input-db
+  additional:
+    type: host_path
+    host_path: /opt/tests/freeports/additional
+  formats_repo_url: https://github.com/example/formats
+  cors_origin: https://portlight.example.org
+  threads: "2"
+  verbosity: debug
+  additional_envs: []
+
+run_as:
+  user: 568
+  group: 568
+
+network:
+  host_network: false
+  web_port:
+    bind_mode: published
+    port_number: 8080
+
+labels: []

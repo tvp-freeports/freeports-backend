@@ -1,0 +1,17 @@
+{
+  "schema": "v1",
+  "generated_at": "2026-01-31T10:00:00Z",
+  "freeports_version": "0.0.0-fixture",
+  "target_lists": ["L1", "L9"],
+  "market_values": { "date": "2026-01-31", "currency": "EUR" },
+  "formats_repo": {
+    "url": "https://github.com/example/formats",
+    "description": "tiny fixture formats",
+    "version": "v0.1.0",
+    "validation_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+  },
+  "input_db": {
+    "version": "v1.0.0",
+    "sha256": { "companies": "e9cc85392fbdcb554e9f412326ef21a20d9fccb1199273615be6788097dfbcd9", "lists": "323494d43e2b18f8aa9e8ae2ac20525cd3c3e10acc59925c125aa07bd77c8394" }
+  }
+}

@@ -13,6 +13,8 @@ All endpoints are `GET`, read-only, and answer JSON unless stated otherwise. Err
 /health                             liveness/readiness probe
 /openapi.json                       machine-readable contract of everything below
 /traceability                       what produced the data (view)
+/grants                             who vouches for the parts behind the run (view)
+/grants/{part}                      one part's grants, whole (view)
 /lists                              ┐
 /reports                            │
 /funds                              │
@@ -28,8 +30,10 @@ All endpoints are `GET`, read-only, and answer JSON unless stated otherwise. Err
 /data/output/{table}                ┐ tables exactly as read,
 /data/additional/{table}            │ with the query grammar below
 /data/input-db/{table}              ┘
-/data/additional/run                ┐ documents exactly as read, as JSON:
-/data/input-db/metadata             ┘ run.json, metadata.yaml
+/data/output/run                    ┐ documents exactly as read, as JSON:
+/data/additional/additional         │ run.json, additional.json,
+/data/input-db/metadata             ┘ metadata.yaml
+/data/output/replay                 replay.json, byte for byte
 ```
 
 ## Root page `/`
@@ -38,7 +42,8 @@ A self-contained HTML page (no external assets, light and dark) that confirms th
 documents the API:
 
 - **status**: node version, uptime, the run as `/traceability` shows it (target lists, market
-  values, format repository, input database and whether it is the run's), the three sources, the
+  values, engine, format repository, input database and whether it is the run's, the output files
+  checked, the signatures), the three sources, the
   additional files present and absent, every warning raised at load, each table with its row and
   column counts;
 - **documentation**: every endpoint of the contract with its one-line purpose and a live example,
@@ -69,12 +74,12 @@ objects, since their columns are those of the files (`/data` lists them).
 
 Views are computed from a model built once at startup, with the formulas of
 [metrics.md](metrics.md). Their field names are `snake_case` English and form a stable contract,
-unlike the tables of `/data`, whose column names are those of the files. An unknown value is
+as are the column names of the tables of `/data` (below). An unknown value is
 `null`, never a missing field.
 
 **One optional parameter on every view:** `lists=<name>,<name>,…` restricts "listed" to
-companies in those lists. Default: all `target_lists` of the run (every list of the input database
-when `run.json` is absent). A list outside `target_lists` is a `400`, because the output only
+companies in those lists. Default: all target lists of the run's jobs (every list of the input
+database when `run.json` is absent). A list outside `target_lists` is a `400`, because the output only
 contains holdings of companies in the target lists and any other list would give silently
 incomplete numbers. Any other parameter is a `400` pointing at `/data`, where filtering and
 sorting live.
@@ -123,7 +128,11 @@ the PDF the number was read from.
 
 ## Traceability
 
-`/data/additional/run` returns `run.json` exactly as recorded (`404` if absent).
+`/data/output/run` returns `run.json` exactly as recorded, validation documents included (`404` if
+absent): the record to download and check with `freeports-validate --repo run.json check-grants
+--all`. A forced replication also grants the replay's report, `replay.json`, beside the record:
+`/data/output/replay` returns it byte for byte (`404` if absent), to be downloaded beside
+`run.json` before the check.
 
 `/traceability` is the view the frontends display:
 
@@ -132,30 +141,100 @@ the PDF the number was read from.
   "recorded": true,
   "target_lists": [ { "name": "OHCHR25", "institution": "UN", "date": "2025-09-26" } ],
   "market_values": { "date": "2025-06-30", "currency": "EUR" },
-  "formats_repo": { "url": "https://github.com/…", "description": "Italy - 5 top groups", "version": "v0.0.2", "validation_sha256": "d304ed…" },
-  "input_db": { "description": "…", "version": "v0.0.0", "sha256": { "companies": "…", "lists": "…" }, "consistent": true },
-  "freeports_version": "0.9.0",
-  "generated_at": "2026-09-06T15:21:00Z",
+  "engine": { "version": "0.2.0", "api_version": "1.0", "modified": false },
+  "formats_repo": { "url": "https://github.com/…", "description": "Italy - 5 top groups", "version": "v0.1.0", "requires_api": "1.0", "validation_sha256": "2f1543…", "modified": false },
+  "input_db": { "description": "…", "version": "v1.0.0", "sha256": { "companies": "…", "lists": "…" }, "consistency": "verified" },
+  "outputs_verified": [ "assets_managers.csv", "funds.csv", … ],
+  "generated_at": "2026-10-19T15:21:00Z",
+  "signatures": [
+    { "role": "production", "signer": { "name": "…", "email": "…", "key": "<40 hex>" }, "verdict": null, "methodology": { "name": "run production", "sha256": "…", "origin": "internal", "carried_sha256": "…" } },
+    { "role": "replication", "signer": { … }, "verdict": "identical", "methodology": { … } }
+  ],
+  "grants": [ { "part": "formats_repo", "version": "v0.1.0", "consistency": "verified", … } ],
   "sources": { "output": "…", "additional": "…", "input_db": "…" },
-  "additional_files": { "run.json": true, "adjusted_values.csv": false, … },
+  "additional_files": { "additional.json": true, "adjusted_values.csv": false, … },
   "warnings": [ … ]
 }
 ```
 
-The format repository is identified by the `info` block of its `package.yaml` as recorded in
-`run.json` (description, version, `validation_sha256`), never by a git commit; `url` is the
-`formats_repo_url` setting, or the recorded URL when the setting is absent.
-
-- `input_db` is the input database served, as its `metadata.yaml` declares it. `consistent` is
-  `true` when `run.json` records the same version and fingerprints — a node whose input database
-  differs refuses to start, so it is never `false` — and `null` when the run does not record them.
-- Without `run.json`, `recorded` is `false`; `market_values`, `freeports_version` and
-  `generated_at` are `null`, `target_lists` holds every list of the input database, and
-  `formats_repo` is `null` unless the `formats_repo_url` setting gives a URL (then only `url` is
-  known).
+- `engine`, `formats_repo` and `generated_at` are copied from `run.json`. The format repository is
+  identified by the `info` block of its `package.yaml` (description, version, `requires_api`,
+  `validation_sha256`), never by a git commit; `url` is the `formats_repo_url` setting, or the
+  recorded URL when the setting is absent. `modified` says the run used a tree whose files are not
+  the ones its version declares.
+- `input_db` is the input database served, as its `metadata.yaml` declares it. `consistency` is
+  `verified` when its files hash to the fingerprints the run computed, `declared` when only its
+  `metadata.yaml` says it is the run's (a warning says why), and `null` when the run does not
+  record its input database; a node whose input database differs refuses to start, so there is no
+  third value ([data-sources.md](data-sources.md#consistency-check-at-startup)).
+- `outputs_verified` names the output files found identical to the ones the run wrote: every file
+  served but the log, since a node whose output differs refuses to start.
+- `signatures` are the grants of `run.json` in the validation documents the record carries — who
+  produced the run and who replicated it — **as recorded, not verified by the node**, and without
+  the signature itself. `role` comes from the methodology the signer vouches under: `run
+  production` is `production`, `run replication` and `run replication forced` are `replication`
+  with a `verdict` of `identical` or `forced` (the replay differed, and the signer vouched for it
+  all the same); any other methodology is its own role, with no verdict. The methodology's
+  `origin` is `internal` when the record carries its text, the one a check reads first; `null`
+  when a checker reads it from their own sources. `carried_sha256` is the sha256 of the text the
+  record carries under that name (`null` when it carries none): the text is whatever the record's
+  producer put there, so its hash is what shows a text other than the engine's. The date of a signature
+  is in the output's grants (`signed_at`, below). The record served at `/data/output/run` carries
+  the documents whole.
+- `grants`: one summary per part whose grants the node serves, as `/grants` answers it (below);
+  empty when none.
+- `market_values` comes from `additional.json`, `null` when it is absent.
+- Without `run.json`, `recorded` is `false`; `engine`, `formats_repo` (unless the
+  `formats_repo_url` setting gives a URL — then only `url` is known), `generated_at` and
+  `input_db.consistency` are `null`, `outputs_verified` and `signatures` are empty, and
+  `target_lists` holds every list of the input database.
 - `sources.additional` is `null` for a node without additional source; `additional_files` names
-  every file of the additional source in catalogue order, `run.json` first.
+  every file of the additional source in catalogue order, `additional.json` first.
 - `warnings` are those of the load, the same the node logs at startup.
+
+## Grants
+
+Who vouches for the files of the parts behind the run — the formats repository, the engine, the
+input database, and the run record itself (`output`) — under which methodology, and whether it held: the read-only face of
+`freeports-validate`'s grants, as an extension of `/traceability` (*Accountability* in the engine's
+documentation says why it matters). A node shows the grants of the parts its deployer collected
+([data-sources.md](data-sources.md#grants)); none is required.
+
+`/grants` answers one summary per part served, the same `/traceability` carries in `grants`:
+
+```json
+{ "data": [ {
+  "part": "formats_repo", "version": "v0.1.0", "collected_at": "2026-10-20T07:04:00Z",
+  "consistency": "verified", "status": "passing",
+  "totals": { "contributors": 1, "methodologies": 1, "grants": 519, "files": 519 },
+  "coverage": { "candidates": 896, "granted": 519, "ratio": 0.579 },
+  "contributors": ["…"], "methodologies": ["basic check"], "not_holding": 0
+} ] }
+```
+
+`/grants/{part}` (`formats_repo`, `engine`, `input_db`, `output`; `404` for a part not served) answers that
+summary plus the whole model: `general_methodology`, `contributors` (one per validation document:
+where it is, key, signature and when it was made, version, whether it counts), `methodologies`
+(name, published URI, hash, `origin`, declared paths with their glosses, adoptions, candidates),
+and every `grant` (path, recorded hash, methodology, contributor, `state`
+`current`/`changed`/`missing`, `in_scope`). A methodology's `origin` is where `collect` read its
+text: `internal` when the part carries it itself — then `location` says where in it, such as
+`run.json › methodologies › run_production` — or `network`, `cache`, `local`. The output has no
+`version` (`null`); its documents are inside `run.json`, so their `location` is that file and the
+keys under it (`validation`, `documents`, the document's key).
+
+- **As collected, not verified.** The states, signatures and keys are what `freeports-validate
+  collect` found when the deployer ran it, at `collected_at`, with the deployer's keyring. The node
+  checks none of it — as with the run's signatures. `freeports-validate check-grants --all` at the
+  part's root, at that version, checks it all.
+- **Tied to the run.** `consistency` is `verified` when the files the grants cover, by the hashes
+  they recorded, give the run's `formats_repo.validation_sha256`; `declared` when only the declared
+  version is the run's (a warning says why); `null` without `run.json`. A file of another version
+  refuses to start. The output's are `verified` when they are the documents and grants the served
+  `run.json` carries, and refuse to start otherwise.
+- **No local path.** The collect output carries the deployer's paths (`repository.root`,
+  `sources`, a page read from a file): they are not served, and the file is not under `/data`. A
+  methodology's `uri` is kept only when it is published over HTTP.
 
 ## Data: tables and documents as read
 
@@ -163,17 +242,37 @@ Everything a node serves is also available as read, under `/data` — the views 
 shortcuts over it, and anything they do not show can be composed here. The segment is `/data`,
 not a name with a leading underscore, because it is an ordinary, stable part of the API.
 
-`/data` is the index: for each table its class, name, path, columns with their type (`integer`,
-`number`, `text`), row count and source file; for each document its path and source file. Tables
+`/data` is the index: for each table its class, name, path, columns with their name, the header the
+file gives them and their type (`integer`, `number`, `text`), row count and source file; for each document its path and source file. Tables
 of a source that is not configured, and optional files that are absent, are not listed.
 
-`/data/{class}/{table}` returns the table as an array of row objects, columns named and ordered
-as in the file, an empty cell as `null`. Tables: every CSV of the catalogue by its file name
-without extension ([data-sources.md](data-sources.md); `.log.csv` is `log`), plus
-`output/investments_add_infos` (`Investment ID`, `maturity`, `interest_rate`, from the YAML).
+`/data/{class}/{table}` returns the table as an array of row objects, columns in the catalogue's
+order, an empty cell as `null`. Tables: every CSV of the catalogue by its file name without
+extension ([data-sources.md](data-sources.md); `.log.csv` is `log`), plus
+`output/investments_add_infos` (`investment_id`, `maturity`, `interest_rate`, from the YAML).
 
-`/data/additional/run` and `/data/input-db/metadata` return `run.json` and `metadata.yaml` as
-JSON, exactly as written; they take no parameters.
+**Column names.** Under `/data` a column is named after its file header in `snake_case`, so it can
+be written in a URL and read as an identifier, like the fields of the views: lowercase, `%` read as
+`pct`, every run of other characters one `_`.
+
+| File header | Name under `/data` |
+|---|---|
+| `ID` | `id` |
+| `Fund ID` | `fund_id` |
+| `Market value` | `market_value` |
+| `Nominal/Quantity` | `nominal_quantity` |
+| `% net assets` | `pct_net_assets` |
+| `Managment company ID` | `managment_company_id` (the engine's spelling) |
+
+The rule is the same for every column, including the extra ones of `banking_groups.csv`; the index
+lists both names of every column. Every query parameter, every JSON field and every error uses these
+names; only the CSV answer keeps the files' headers (below).
+
+`/data/output/run`, `/data/additional/additional` and `/data/input-db/metadata` return `run.json`,
+`additional.json` and `metadata.yaml` as JSON, exactly as written, each named after its file; they
+take no parameters. `/data/output/replay` returns `replay.json` byte for byte, because a grant
+covers its bytes; it takes no parameters either, and is not in the index, since the node reads
+nothing in it.
 
 | Answer | When |
 |---|---|
@@ -192,11 +291,11 @@ none.
 
 | Parameter | Form | Example |
 |---|---|---|
-| *any column* | `<column>=[not.]<op>.<value>`, repeatable, all ANDed | `Currency=eq.EUR` |
-| `select` | `<item>,<item>,…`; an item is `[<alias>:]<column>` or `[<alias>:][<column>.]<fn>()` | `select=Investee,value:Market value` |
-| `order` | `<column>[.asc\|.desc][.nullsfirst\|.nullslast],…` | `order=Market value.desc,Investee` |
+| *any column* | `<column>=[not.]<op>.<value>`, repeatable, all ANDed | `currency=eq.EUR` |
+| `select` | `<item>,<item>,…`; an item is `[<alias>:]<column>` or `[<alias>:][<column>.]<fn>()` | `select=investee,value:market_value` |
+| `order` | `<column>[.asc\|.desc][.nullsfirst\|.nullslast],…` | `order=market_value.desc,investee` |
 | `limit`, `offset` | whole number | `limit=50&offset=100` |
-| `join` | `<class>/<table>:<left column>=<right column>`, repeatable | `join=output/funds:Fund ID=ID` |
+| `join` | `<class>/<table>:<left column>=<right column>`, repeatable | `join=output/funds:fund_id=id` |
 | `join_how` | `inner` (default) or `left`, for every `join` | `join_how=left` |
 
 **Filters.** Any parameter that is not one of the names above is a filter on the column it
@@ -204,14 +303,14 @@ names. Operators: `eq`, `neq`, `gt`, `gte`, `lt`, `lte`; `like` and `ilike` (cas
 where `*` matches any text and the pattern must match the whole value; `in.(a,b,c)`, with double
 quotes around a value that contains a comma or a parenthesis; `is.null`. `not.` before any
 operator negates it (`not.in.(EUR,USD)`, `not.is.null`). The value is read as the column's type,
-so `Fund ID=eq.4` compares integers and `Fund ID=eq.four` is a `400`. As in SQL, an empty cell
+so `fund_id=eq.4` compares integers and `fund_id=eq.four` is a `400`. As in SQL, an empty cell
 matches no comparison — not `neq`, not a negated one; only `is.null` finds it. Text compares byte
 by byte, so ISO dates order correctly.
 
 **Select and aggregates.** Without `select`, every column. Aggregates: `sum()`, `avg()`, `min()`,
 `max()`, `count()`; `<column>.count()` counts the cells with a value, `count()` alone counts
 rows. As in PostgREST, when `select` contains an aggregate, its plain columns are the groups:
-`select=Fund ID,Market value.sum()` is the total per fund. An aggregate is named after its
+`select=fund_id,market_value.sum()` is the total per fund. An aggregate is named after its
 function (`sum`) unless it has an alias; two output columns with one name are a `400` asking for
 an alias. Groups come in order of first appearance, an empty cell forming its own group.
 
@@ -222,7 +321,7 @@ columns `select` produced, aliases included.
 **Joins.** Each `join` adds the columns of another table, of any class, matching the left column
 (of the table so far) with the right column; the two must have the same type. A joined column
 keeps its name unless the table already has one by that name; then it is `<table>.<name>`
-(`funds.ID`, `funds.Report`), and that is how filters, `select` and `order` refer to it. A table
+(`funds.id`, `funds.report`), and that is how filters, `select` and `order` refer to it. A table
 can be joined once.
 
 **Order of application:** join → filters → select (with grouping) → order → offset/limit.
@@ -232,32 +331,33 @@ header, with the total number of rows that matched before `offset`/`limit` (`*/<
 row is returned). There is no default limit: the tables are in memory and a run's largest table
 is a few tens of thousands of rows.
 
-**CSV.** With `Accept: text/csv` the answer is CSV, header line first, empty cells empty — the
-same text as the source file for an unfiltered table.
+**CSV.** With `Accept: text/csv` the answer is CSV, header line first, empty cells empty. The header
+line carries the **files' headers** (`Fund ID`, and `funds.Report` for a joined column), so an
+unfiltered table is the same text as its source file; aliases and aggregates keep their names.
 
 **Not supported** (`400` or unknown parameter read as a filter): PostgREST's `or=`/`and=`,
 resource embedding, casts (`::`), JSON operators, full-text search, `Prefer` and `Range` headers.
 
-Examples (spaces written as such; a client encodes them as `%20`):
+Examples:
 
 ```text
 # holdings of one fund, largest first
-/data/output/investments?Fund ID=eq.4&order=Market value.desc
+/data/output/investments?fund_id=eq.4&order=market_value.desc
 
 # total market value and number of holdings per fund and currency
-/data/output/investments?select=Fund ID,Currency,total:Market value.sum(),count()
+/data/output/investments?select=fund_id,currency,total:market_value.sum(),count()
 
 # companies of a list
-/data/input-db/company_to_list?List name=eq.OHCHR25&select=Company name
+/data/input-db/company_to_list?list_name=eq.OHCHR25&select=company_name
 
 # holdings with their fund name
-/data/output/investments?join=output/funds:Fund ID=ID&select=Investee,fund:Name,Market value
+/data/output/investments?join=output/funds:fund_id=id&select=investee,fund:name,market_value
 
 # holdings of the companies in a list
-/data/output/investments?join=input-db/company_to_list:Investee=Company name&List name=eq.OHCHR25
+/data/output/investments?join=input-db/company_to_list:investee=company_name&list_name=eq.OHCHR25
 
 # a page of bonds whose name mentions a bank, in CSV
-curl -H 'Accept: text/csv' '…/data/output/investments?Financial instrument=eq.BOND&Investee=ilike.*bank*&limit=50'
+curl -H 'Accept: text/csv' '…/data/output/investments?financial_instrument=eq.BOND&investee=ilike.*bank*&limit=50'
 ```
 
 ## CORS

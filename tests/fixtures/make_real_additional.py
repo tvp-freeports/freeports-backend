@@ -49,19 +49,11 @@ funds = rows(OUT / "funds.csv")
 investments = rows(OUT / "investments.csv")
 assets = rows(OUT / "funds_assets.csv")
 
-(ADD / "run.json").write_text(json.dumps({
-    "schema": "v1",
-    "generated_at": "2025-10-05T11:58:00Z",
-    "freeports_version": "0.0.0-fixture",
-    "target_lists": ["TEST"],
+# The run record (`output/run.json`) is written by make_run_record.py.
+(ADD / "additional.json").write_text(json.dumps({
     "market_values": {"date": "2025-06-30", "currency": "EUR"},
-    "formats_repo": {
-        "url": "https://github.com/example/analysis_finance_reports_formats",
-        "description": "fixture formats repository",
-        "version": "v0.0.1",
-        "validation_sha256": "0" * 64,
-    },
-    "input_db": {"version": "v0.0.1", "sha256": sha},
+    # grants/formats_repo.json: the formats repository's real `collect` model (see README).
+    "grants": {"formats_repo": {"version": "v0.1.0", "collected_at": "2026-10-20T07:04:00Z"}},
 }, indent=2) + "\n")
 
 write(ADD / "reports.csv", ["Report", "Date", "Format"], [["report", "2025-06-30", "MEDIOLANUM-EN24"]])

@@ -11,7 +11,7 @@ use utoipa::openapi::{OpenApi as Document, RefOr};
 use utoipa::{Modify, OpenApi};
 
 use crate::error::ErrorBody;
-use crate::routes::{data, node, views};
+use crate::routes::{data, grants, node, views};
 
 #[derive(OpenApi)]
 #[openapi(
@@ -25,6 +25,8 @@ use crate::routes::{data, node, views};
         node::health,
         node::openapi,
         node::traceability,
+        grants::index,
+        grants::part,
         views::lists,
         views::reports,
         views::funds,
@@ -41,6 +43,8 @@ use crate::routes::{data, node, views};
         data::additional_table,
         data::input_db_table,
         data::run_document,
+        data::replay_document,
+        data::additional_document,
         data::metadata_document,
     ),
     components(schemas(ErrorBody)),

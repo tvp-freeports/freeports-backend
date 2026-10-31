@@ -12,6 +12,7 @@ use std::time::Duration;
 use serde_json::Value;
 
 use crate::catalog::Class;
+use crate::grants::Part;
 use crate::metrics::Selection;
 use crate::openapi;
 use crate::query::Tables;
@@ -41,6 +42,10 @@ struct Examples {
     list: Option<String>,
     additional_table: Option<String>,
     run: bool,
+    replay: bool,
+    additional_info: bool,
+    /// The first part whose grants the node serves.
+    grants: Option<&'static str>,
     /// A word of a held company's name, for the `ilike` example.
     word: Option<String>,
 }
@@ -78,6 +83,9 @@ impl Examples {
                 .first()
                 .map(|n| (*n).to_owned()),
             run: state.dataset.run_document.is_some(),
+            replay: state.dataset.replay_document.is_some(),
+            additional_info: state.dataset.additional_document.is_some(),
+            grants: state.dataset.grants.first().map(|g| g.part.name()),
             word,
         }
     }
@@ -126,8 +134,21 @@ impl Examples {
                 ),
                 &[("limit", "20")],
             ),
-            "/data/additional/run" if !self.run => {
-                return Err(unavailable("`run.json` is not in the additional source"));
+            "/grants/{part}" => Link::segments(&[
+                "grants",
+                self.grants
+                    .ok_or_else(|| unavailable("the additional source has no grants"))?,
+            ]),
+            "/data/output/run" if !self.run => {
+                return Err(unavailable("`run.json` is not in the output source"));
+            }
+            "/data/output/replay" if !self.replay => {
+                return Err(unavailable("`replay.json` is not in the output source"));
+            }
+            "/data/additional/additional" if !self.additional_info => {
+                return Err(unavailable(
+                    "`additional.json` is not in the additional source",
+                ));
             }
             _ => Link::path(template),
         })
@@ -143,8 +164,8 @@ impl Examples {
                 Link::query(
                     investments,
                     &[
-                        ("Fund ID", &format!("eq.{id}")),
-                        ("order", "Market value.desc"),
+                        ("fund_id", &format!("eq.{id}")),
+                        ("order", "market_value.desc"),
                     ],
                 ),
             ));
@@ -155,7 +176,7 @@ impl Examples {
                 investments,
                 &[(
                     "select",
-                    "Fund ID,Currency,total:Market value.sum(),count()",
+                    "fund_id,currency,total:market_value.sum(),count()",
                 )],
             ),
         ));
@@ -165,8 +186,8 @@ impl Examples {
                 Link::query(
                     "data/input-db/company_to_list",
                     &[
-                        ("List name", &format!("eq.{list}")),
-                        ("select", "Company name"),
+                        ("list_name", &format!("eq.{list}")),
+                        ("select", "company_name"),
                     ],
                 ),
             ));
@@ -176,8 +197,8 @@ impl Examples {
             Link::query(
                 investments,
                 &[
-                    ("join", "output/funds:Fund ID=ID"),
-                    ("select", "Investee,fund:Name,Market value"),
+                    ("join", "output/funds:fund_id=id"),
+                    ("select", "investee,fund:name,market_value"),
                     ("limit", "20"),
                 ],
             ),
@@ -188,8 +209,8 @@ impl Examples {
                 Link::query(
                     investments,
                     &[
-                        ("join", "input-db/company_to_list:Investee=Company name"),
-                        ("List name", &format!("eq.{list}")),
+                        ("join", "input-db/company_to_list:investee=company_name"),
+                        ("list_name", &format!("eq.{list}")),
                         ("limit", "20"),
                     ],
                 ),
@@ -203,7 +224,7 @@ impl Examples {
                 ),
                 Link::query(
                     investments,
-                    &[("Investee", &format!("ilike.*{word}*")), ("limit", "20")],
+                    &[("investee", &format!("ilike.*{word}*")), ("limit", "20")],
                 ),
             ));
         }
@@ -343,7 +364,7 @@ fn run(html: &mut String, t: &Traceability) {
     html.push_str("<section id=\"run\">\n<h2>Run</h2>\n");
     if !t.recorded {
         html.push_str(
-            "<p class=\"note\">No <code>run.json</code>: what produced the output is not \
+            "<p class=\"note\">No <code>run.json</code> in the output: what produced it is not \
              recorded, and every list of the input database counts as a target list.</p>\n",
         );
     }
@@ -379,6 +400,20 @@ fn run(html: &mut String, t: &Traceability) {
         ),
     );
     row(
+        "Engine",
+        t.engine.as_ref().map_or_else(
+            || "—".to_owned(),
+            |e| {
+                format!(
+                    "freeports {}, plugin API {}{}",
+                    escape(&e.version),
+                    escape(&e.api_version),
+                    if e.modified { " (modified)" } else { "" }
+                )
+            },
+        ),
+    );
+    row(
         "Format repository",
         t.formats_repo.as_ref().map_or_else(
             || "—".to_owned(),
@@ -390,17 +425,22 @@ fn run(html: &mut String, t: &Traceability) {
                     .collect::<Vec<_>>()
                     .join(" ");
                 let name = if name.is_empty() { "—".into() } else { name };
-                match &r.url {
+                let name = match &r.url {
                     Some(url) => format!("<a href=\"{}\">{name}</a>", escape(url)),
                     None => name,
+                };
+                if r.modified == Some(true) {
+                    format!("{name} (modified)")
+                } else {
+                    name
                 }
             },
         ),
     );
     let db = &t.input_db;
-    let consistency = match db.consistent {
-        Some(true) => "the one the run used",
-        Some(false) => "not the one the run used",
+    let consistency = match db.consistency {
+        Some("verified") => "the one the run used, verified by its files",
+        Some(_) => "the one the run used by its declaration, not verified",
         None => "the run does not record which one it used",
     };
     row(
@@ -411,7 +451,84 @@ fn run(html: &mut String, t: &Traceability) {
             escape(&db.version)
         ),
     );
-    row("freeports", or_dash(t.freeports_version.as_deref()));
+    row(
+        "Output",
+        if t.recorded {
+            format!(
+                "{} files identical to the ones the run wrote · <a href=\"data/output/run\">\
+                 run.json</a>",
+                t.outputs_verified.len()
+            )
+        } else {
+            "not checked".to_owned()
+        },
+    );
+    let signatures: Vec<String> = t
+        .signatures
+        .iter()
+        .map(|s| {
+            format!(
+                "{} by {} &lt;{}&gt;{}",
+                escape(&s.role),
+                escape(&s.signer.name),
+                escape(&s.signer.email),
+                s.verdict
+                    .as_deref()
+                    .map_or_else(String::new, |v| format!(" ({})", escape(v)))
+            )
+        })
+        .collect();
+    row(
+        "Signatures",
+        if signatures.is_empty() {
+            "—".to_owned()
+        } else {
+            format!(
+                "{} <span class=\"note\">(as recorded, not verified by this node)</span>",
+                signatures.join("; ")
+            )
+        },
+    );
+    let grants: Vec<String> = t
+        .grants
+        .iter()
+        .map(|g| {
+            let consistency = match g.consistency {
+                Some("verified") if g.part == Part::Output => {
+                    "those of the documents the run.json served carries"
+                }
+                Some("verified") => "the run's, verified by the files they cover",
+                Some(_) => "the run's by their declared version, not verified",
+                None => "not tied to a run",
+            };
+            format!(
+                "<a href=\"grants/{part}\"><code>{part}</code></a>{version}: {grants} grants by \
+                 {contributors} contributors, {not_holding} not holding, collected {at} — \
+                 {consistency}",
+                part = g.part,
+                version = g
+                    .version
+                    .as_deref()
+                    .map_or_else(String::new, |v| format!(" {}", escape(v))),
+                grants = g.totals.grants,
+                contributors = g.totals.contributors,
+                not_holding = g.not_holding,
+                at = escape(&g.collected_at),
+            )
+        })
+        .collect();
+    row(
+        "Grants",
+        if grants.is_empty() {
+            "—".to_owned()
+        } else {
+            format!(
+                "{} <span class=\"note\">(states and signatures as collected, not verified by \
+                 this node)</span>",
+                grants.join("; ")
+            )
+        },
+    );
     row("Generated at", or_dash(t.generated_at.as_deref()));
     row("Output source", escape(&t.sources.output));
     row(
@@ -549,7 +666,8 @@ fn envelope(html: &mut String, doc: &Value, shown: &mut HashSet<String>) {
         .into_iter()
         .flatten()
         .filter_map(|(_, item)| answer(doc, &item["get"]))
-        .find(|s| s["properties"]["data"].is_object())
+        // `/grants` also answers a `data`, without the envelope around it.
+        .find(|s| s["properties"]["data"].is_object() && s["properties"]["coverage"].is_object())
     else {
         return;
     };

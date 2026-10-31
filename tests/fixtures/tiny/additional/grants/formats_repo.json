@@ -1,0 +1,478 @@
+{
+  "repository": {
+    "root": "/home/deployer/formats/repo",
+    "name": "repo"
+  },
+  "sources": [
+    "/home/deployer/formats/pages/*.rst",
+    "http://127.0.0.1:9/*.rst"
+  ],
+  "general_methodology": {
+    "state": "resolved",
+    "uri": "/home/deployer/formats/pages/general_methodology.rst",
+    "sha256": "895163d07c3411d14a6baf5141258dd2ad469a9e4d723e7a3b7cda421013009f",
+    "origin": "local"
+  },
+  "contributors": [
+    {
+      "name": "Alice Example",
+      "email": "alice@example.org",
+      "pubkey_id": "114029BD9102A349C4D33D077FC83B031ACBBAA0",
+      "document": "validation/alice_example.yaml",
+      "schema": "valid",
+      "signature": "valid",
+      "signer_key": "valid",
+      "version": "current",
+      "counted": true,
+      "grants": 3,
+      "methodologies": [
+        "basic check",
+        "golden standard"
+      ],
+      "location": {
+        "file": "validation/alice_example.yaml",
+        "keys": []
+      },
+      "signed_by": null,
+      "signed_at": null
+    },
+    {
+      "name": "Bob Example",
+      "email": "bob@example.org",
+      "pubkey_id": "77B5A0F4DFFAF9073FC0987334EC68EA14224CF2",
+      "document": "validation/bob_example.yaml",
+      "schema": "valid",
+      "signature": "valid",
+      "signer_key": "valid",
+      "version": "current",
+      "counted": true,
+      "grants": 4,
+      "methodologies": [
+        "basic check"
+      ],
+      "location": {
+        "file": "validation/bob_example.yaml",
+        "keys": []
+      },
+      "signed_by": null,
+      "signed_at": null
+    },
+    {
+      "name": "Carol Example",
+      "email": "carol@elsewhere.example",
+      "pubkey_id": "1E550482F76F3D4A4CEEDDCED69CD5E3FB8969E4",
+      "document": "validation/carol_example.yaml",
+      "schema": "valid",
+      "signature": "invalid",
+      "signer_key": null,
+      "version": "current",
+      "counted": false,
+      "grants": 2,
+      "methodologies": [
+        "golden standard",
+        "remote review"
+      ],
+      "location": {
+        "file": "validation/carol_example.yaml",
+        "keys": []
+      },
+      "signed_by": null,
+      "signed_at": null
+    },
+    {
+      "name": "Dave Example",
+      "email": "dave@example.org",
+      "pubkey_id": "55D4FE59CC8B462B77CDC33FA38D0BC8D0B04C87",
+      "document": "validation/dave_example.yaml",
+      "schema": "valid",
+      "signature": "invalid",
+      "signer_key": null,
+      "version": "current",
+      "counted": false,
+      "grants": 1,
+      "methodologies": [
+        "basic check"
+      ],
+      "location": {
+        "file": "validation/dave_example.yaml",
+        "keys": []
+      },
+      "signed_by": null,
+      "signed_at": null
+    },
+    {
+      "name": "Erin Example",
+      "email": "erin@example.org",
+      "pubkey_id": "E3EC400025D73A74B9C938EEF5CD36D92CF5771D",
+      "document": "validation/erin_example.yaml",
+      "schema": "valid",
+      "signature": "valid",
+      "signer_key": "valid",
+      "version": "stale",
+      "counted": false,
+      "grants": 1,
+      "methodologies": [
+        "basic check"
+      ],
+      "location": {
+        "file": "validation/erin_example.yaml",
+        "keys": []
+      },
+      "signed_by": null,
+      "signed_at": null
+    },
+    {
+      "name": "Frank Example",
+      "email": "frank@example.org",
+      "pubkey_id": "9CEBB87BC7934842A59E5BC0B4E630F3F11D73AD",
+      "document": "validation/frank_example.yaml",
+      "schema": "valid",
+      "signature": "valid",
+      "signer_key": "valid",
+      "version": "current",
+      "counted": true,
+      "grants": 1,
+      "methodologies": [
+        "agreement and good faith"
+      ],
+      "location": {
+        "file": "validation/frank_example.yaml",
+        "keys": []
+      },
+      "signed_by": null,
+      "signed_at": null
+    },
+    {
+      "name": "Gina Example",
+      "email": "gina@example.org",
+      "pubkey_id": "EA48B7445E948D0392E89858DC412664C7F3A8F9",
+      "document": "validation/gina_example.yaml",
+      "schema": "valid",
+      "signature": "valid",
+      "signer_key": "expired",
+      "version": "current",
+      "counted": true,
+      "grants": 1,
+      "methodologies": [
+        "golden standard"
+      ],
+      "location": {
+        "file": "validation/gina_example.yaml",
+        "keys": []
+      },
+      "signed_by": null,
+      "signed_at": null
+    },
+    {
+      "name": "Hank Example",
+      "email": "hank@example.org",
+      "pubkey_id": "34E940BCC15BA813D2C48B1E2864BC580BDAA72C",
+      "document": "validation/hank_example.yaml",
+      "schema": "valid",
+      "signature": "valid",
+      "signer_key": "revoked",
+      "version": "current",
+      "counted": true,
+      "grants": 1,
+      "methodologies": [
+        "basic check"
+      ],
+      "location": {
+        "file": "validation/hank_example.yaml",
+        "keys": []
+      },
+      "signed_by": null,
+      "signed_at": null
+    }
+  ],
+  "methodologies": [
+    {
+      "name": "basic check",
+      "state": "resolved",
+      "uri": "/home/deployer/formats/pages/methodologies/basic_check.rst",
+      "sha256": "9148612d093993a7bb942c1b100a4a578d8b24cba38b5672599551b9682550ee",
+      "origin": "local",
+      "declares_paths": true,
+      "patterns": [
+        {
+          "pattern": "tests/formats/**/out/*.csv",
+          "prose": "The reference output of a format's test suite."
+        }
+      ],
+      "adoptions": [
+        {
+          "contributor": "Alice Example",
+          "document": "validation/alice_example.yaml",
+          "sha256": "9148612d093993a7bb942c1b100a4a578d8b24cba38b5672599551b9682550ee",
+          "state": "current"
+        },
+        {
+          "contributor": "Bob Example",
+          "document": "validation/bob_example.yaml",
+          "sha256": "9148612d093993a7bb942c1b100a4a578d8b24cba38b5672599551b9682550ee",
+          "state": "current"
+        },
+        {
+          "contributor": "Dave Example",
+          "document": "validation/dave_example.yaml",
+          "sha256": "9148612d093993a7bb942c1b100a4a578d8b24cba38b5672599551b9682550ee",
+          "state": "current"
+        },
+        {
+          "contributor": "Erin Example",
+          "document": "validation/erin_example.yaml",
+          "sha256": "9148612d093993a7bb942c1b100a4a578d8b24cba38b5672599551b9682550ee",
+          "state": "current"
+        },
+        {
+          "contributor": "Hank Example",
+          "document": "validation/hank_example.yaml",
+          "sha256": "9148612d093993a7bb942c1b100a4a578d8b24cba38b5672599551b9682550ee",
+          "state": "current"
+        }
+      ],
+      "grants": 9,
+      "coverage": {
+        "candidates": 6,
+        "granted": 4,
+        "ratio": 0.6666666666666666
+      },
+      "candidates": [
+        "tests/formats/ALPHA-EN24/out/funds_assets.csv",
+        "tests/formats/ALPHA-EN24/out/funds.csv",
+        "tests/formats/ALPHA-EN24/out/investments.csv",
+        "tests/formats/BETA-IT24/out/funds.csv",
+        "tests/formats/BETA-IT24/out/investments.csv",
+        "tests/formats/GAMMA-EN25/out/funds.csv"
+      ],
+      "matches_nothing": false
+    },
+    {
+      "name": "golden standard",
+      "state": "resolved",
+      "uri": "/home/deployer/formats/pages/methodologies/golden_standard.rst",
+      "sha256": "9b844250819945b4f24faeff1d093568655b924e078d6fe4427345f816d04f13",
+      "origin": "local",
+      "declares_paths": false,
+      "patterns": [],
+      "adoptions": [
+        {
+          "contributor": "Alice Example",
+          "document": "validation/alice_example.yaml",
+          "sha256": "9b844250819945b4f24faeff1d093568655b924e078d6fe4427345f816d04f13",
+          "state": "current"
+        },
+        {
+          "contributor": "Carol Example",
+          "document": "validation/carol_example.yaml",
+          "sha256": "9b844250819945b4f24faeff1d093568655b924e078d6fe4427345f816d04f13",
+          "state": "current"
+        },
+        {
+          "contributor": "Gina Example",
+          "document": "validation/gina_example.yaml",
+          "sha256": "9b844250819945b4f24faeff1d093568655b924e078d6fe4427345f816d04f13",
+          "state": "current"
+        }
+      ],
+      "grants": 3,
+      "coverage": null,
+      "candidates": null,
+      "matches_nothing": null
+    },
+    {
+      "name": "remote review",
+      "state": "unreachable",
+      "uri": null,
+      "sha256": null,
+      "origin": null,
+      "declares_paths": null,
+      "patterns": [],
+      "adoptions": [
+        {
+          "contributor": "Carol Example",
+          "document": "validation/carol_example.yaml",
+          "sha256": "d8308093577828b1eac12df2c855e781c27c907c2ab711c61a230f48a66946a3",
+          "state": "unknown"
+        }
+      ],
+      "grants": 1,
+      "coverage": null,
+      "candidates": null,
+      "matches_nothing": null
+    },
+    {
+      "name": "agreement and good faith",
+      "state": "resolved",
+      "uri": "/home/deployer/formats/pages/methodologies/agreement_and_good_faith.rst",
+      "sha256": "30239eb21867286bd3dc9c665be77d7259b46f3e7869cef3d80c253301561a09",
+      "origin": "local",
+      "declares_paths": true,
+      "patterns": [
+        {
+          "pattern": "docs/",
+          "prose": "Prose assertions."
+        }
+      ],
+      "adoptions": [
+        {
+          "contributor": "Frank Example",
+          "document": "validation/frank_example.yaml",
+          "sha256": "361447a388b66121e90221cf643f251584ac0697490cf64ed810822a43259083",
+          "state": "changed"
+        }
+      ],
+      "grants": 1,
+      "coverage": {
+        "candidates": 2,
+        "granted": 1,
+        "ratio": 0.5
+      },
+      "candidates": [
+        "docs/claim.md",
+        "docs/notes.md"
+      ],
+      "matches_nothing": false
+    }
+  ],
+  "grants": [
+    {
+      "path": "tests/formats/ALPHA-EN24/out/funds.csv",
+      "sha256": "486df527cd6499fefff637c2c9f28cbfefa4049f7ee02d441692c46d4f082a33",
+      "methodology": "basic check",
+      "contributor": "Alice Example",
+      "document": "validation/alice_example.yaml",
+      "state": "current",
+      "in_scope": true
+    },
+    {
+      "path": "tests/formats/ALPHA-EN24/out/investments.csv",
+      "sha256": "f483b06532edf85127d34d292b7556571f92a3b7aa2214f91f077517ae2399ee",
+      "methodology": "basic check",
+      "contributor": "Alice Example",
+      "document": "validation/alice_example.yaml",
+      "state": "current",
+      "in_scope": true
+    },
+    {
+      "path": "docs/notes.md",
+      "sha256": "f1e42bd75363418aeeb0b9a34601adca91c71316e52b7a6b04c18f26bd153cdc",
+      "methodology": "golden standard",
+      "contributor": "Alice Example",
+      "document": "validation/alice_example.yaml",
+      "state": "current",
+      "in_scope": true
+    },
+    {
+      "path": "tests/formats/BETA-IT24/out/funds.csv",
+      "sha256": "103c976b7bd2fa0441ba7fbc5a629dd00c079f566a6d98faf27d2e66a1f12b47",
+      "methodology": "basic check",
+      "contributor": "Bob Example",
+      "document": "validation/bob_example.yaml",
+      "state": "changed",
+      "in_scope": true
+    },
+    {
+      "path": "tests/formats/BETA-IT24/out/investments.csv",
+      "sha256": "fdee67dee687501cd7c5a2188614fd91c62811f53d388e7a6db565a00d69ef1f",
+      "methodology": "basic check",
+      "contributor": "Bob Example",
+      "document": "validation/bob_example.yaml",
+      "state": "current",
+      "in_scope": true
+    },
+    {
+      "path": "tests/formats/BETA-IT24/out/obsolete.csv",
+      "sha256": "6fa31be2cfc3e4f07f081dca9d37434654c906afca34f5be1b849c4cf0d29b03",
+      "methodology": "basic check",
+      "contributor": "Bob Example",
+      "document": "validation/bob_example.yaml",
+      "state": "missing",
+      "in_scope": true
+    },
+    {
+      "path": "tests/formats/BETA-IT24/pages/investments/3-results.json",
+      "sha256": "31851727f99a25b3937454c6cf95bd6ec9f602351ca1572375f7f1bdd3baef64",
+      "methodology": "basic check",
+      "contributor": "Bob Example",
+      "document": "validation/bob_example.yaml",
+      "state": "current",
+      "in_scope": false
+    },
+    {
+      "path": "tests/formats/ALPHA-EN24/out/investments.csv",
+      "sha256": "f483b06532edf85127d34d292b7556571f92a3b7aa2214f91f077517ae2399ee",
+      "methodology": "golden standard",
+      "contributor": "Carol Example",
+      "document": "validation/carol_example.yaml",
+      "state": "current",
+      "in_scope": true
+    },
+    {
+      "path": "tests/formats/BETA-IT24/out/investments.csv",
+      "sha256": "fdee67dee687501cd7c5a2188614fd91c62811f53d388e7a6db565a00d69ef1f",
+      "methodology": "remote review",
+      "contributor": "Carol Example",
+      "document": "validation/carol_example.yaml",
+      "state": "current",
+      "in_scope": null
+    },
+    {
+      "path": "tests/formats/ALPHA-EN24/out/funds.csv",
+      "sha256": "486df527cd6499fefff637c2c9f28cbfefa4049f7ee02d441692c46d4f082a33",
+      "methodology": "basic check",
+      "contributor": "Dave Example",
+      "document": "validation/dave_example.yaml",
+      "state": "current",
+      "in_scope": true
+    },
+    {
+      "path": "tests/formats/ALPHA-EN24/out/funds_assets.csv",
+      "sha256": "3c1d742e22eb6bdc79701b0112c083455b3a1538ed750ac9f566a8477477eb4d",
+      "methodology": "basic check",
+      "contributor": "Erin Example",
+      "document": "validation/erin_example.yaml",
+      "state": "current",
+      "in_scope": true
+    },
+    {
+      "path": "docs/claim.md",
+      "sha256": "e3914586912ed96a6ff06f4c888303624fda800525b0ded0160354a4e4213912",
+      "methodology": "agreement and good faith",
+      "contributor": "Frank Example",
+      "document": "validation/frank_example.yaml",
+      "state": "current",
+      "in_scope": true
+    },
+    {
+      "path": "docs/claim.md",
+      "sha256": "e3914586912ed96a6ff06f4c888303624fda800525b0ded0160354a4e4213912",
+      "methodology": "golden standard",
+      "contributor": "Gina Example",
+      "document": "validation/gina_example.yaml",
+      "state": "current",
+      "in_scope": true
+    },
+    {
+      "path": "tests/formats/BETA-IT24/out/investments.csv",
+      "sha256": "fdee67dee687501cd7c5a2188614fd91c62811f53d388e7a6db565a00d69ef1f",
+      "methodology": "basic check",
+      "contributor": "Hank Example",
+      "document": "validation/hank_example.yaml",
+      "state": "current",
+      "in_scope": true
+    }
+  ],
+  "coverage": {
+    "candidates": 8,
+    "granted": 5,
+    "ratio": 0.625
+  },
+  "totals": {
+    "contributors": 8,
+    "methodologies": 4,
+    "grants": 14,
+    "files": 9
+  },
+  "status": "failing"
+}

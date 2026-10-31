@@ -1,0 +1,129 @@
+{
+  "schema": "v3",
+  "generated_at": "2025-10-05T11:58:00Z",
+  "duration_s": 1.5,
+  "engine": {
+    "version": "0.0.0-fixture",
+    "api_version": "1.0",
+    "modified": false,
+    "fingerprints": {
+      "declared": {
+        "core": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "dependencies": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "plugin_api": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "computed": {
+        "core": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "dependencies": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "plugin_api": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      }
+    },
+    "build_profile": "release",
+    "python": "3.12.0",
+    "pymupdf": "1.27.2.3",
+    "platform": {
+      "os": "linux",
+      "arch": "x86_64"
+    }
+  },
+  "formats_repo": {
+    "url": "https://github.com/example/analysis_finance_reports_formats",
+    "description": "fixture formats repository",
+    "version": "v0.1.0",
+    "requires_api": "1.0",
+    "validation_sha256": "2f1543dd5c86b7806daed51e61a3b310960819d2b94bf8e4d16b8b3495d7f762",
+    "modified": false,
+    "fingerprints": {
+      "declared": {
+        "content": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "metadata": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "tests": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      },
+      "computed": {
+        "content": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "metadata": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "tests": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    }
+  },
+  "input_db": {
+    "url": null,
+    "description": "freeports-backend test fixture (formats repository test input-db)",
+    "version": "v0.0.1",
+    "modified": false,
+    "fingerprints": {
+      "declared": {
+        "companies": "e6b91ed494c6cc686468b12108391eaab5e8bb464d6fce6fd048633de56accac",
+        "lists": "3e149e12579bfe516bd23f5371a6c4323219c9dfa80f8a42a36caab1a9df1eaa"
+      },
+      "computed": {
+        "companies": "e6b91ed494c6cc686468b12108391eaab5e8bb464d6fce6fd048633de56accac",
+        "lists": "3e149e12579bfe516bd23f5371a6c4323219c9dfa80f8a42a36caab1a9df1eaa"
+      }
+    }
+  },
+  "configuration": {
+    "out_profile": "regular",
+    "out_flags": {
+      "separate_out": false,
+      "archive": false
+    },
+    "non_functional": {
+      "parallelism": {
+        "jobs": "auto",
+        "pages": "auto"
+      },
+      "verbosity": "info",
+      "save_pdf": false
+    }
+  },
+  "jobs": [
+    {
+      "index": 0,
+      "status": "succeeded",
+      "configured_format": "MEDIOLANUM-EN24",
+      "format": "MEDIOLANUM-EN24",
+      "format_origin": "configuration",
+      "target_lists": [
+        "TEST"
+      ],
+      "documents": [
+        {
+          "name": "MEDIOLANUM-EN24",
+          "source": "MEDIOLANUM-EN24.pdf",
+          "sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+          "size": 1000,
+          "status": "read"
+        }
+      ]
+    }
+  ],
+  "outputs": {
+    "assets_managers.csv": "f3c433de52cfec57bc8bfc288cc5fd57feac004786ebc1c7b63a7497ad4831c7",
+    "funds.csv": "a261ad7a4928048a73b67f9e788a8ae74ead870e472836f29fa320610f0acb77",
+    "funds_assets.csv": "b2a9e2b184dc3edbdce367da5e0d99e6212167fc07ea3481298ceb1c0f899b7a",
+    "funds_change_name.csv": "fb92c7a8debf056d7a4bf3111988be1c981d7c1b65c0f30aa77fccf0bf0613d2",
+    "funds_esg_indicators.csv": "81db0e5a73a438cbf827036798d91fdcff0e29a64d767e6b6cc7cb863bc3a6ce",
+    "funds_sfdr_classification.csv": "595917539cd96498dfd83e65aa660bb0743ad80165c0337afe889b5677846d51",
+    "investments.csv": "b8de0ac8eed00bcdd23591439461ce2a8a933bb393e0890ada36c9534ef43cbc",
+    "investments_add_infos.yaml": "b2a4d5bfb4a8f15ebf0051dd9d82761431e59939242bb16fd187ee62e1ec7d39",
+    "investments_managers_to_funds.csv": "d31a951c7eb108276561ad55f4e311cebfa2a894be5f929567df3852f31ef8bf"
+  },
+  "validation": {
+    "methodologies": {
+      "run_production": {
+        "format": "rst",
+        "content": "..\n    WARNING:\n\n    The engine writes this text into every run record, among the methodologies the record\n    carries, the same for every run of one engine version. Every grant of a run record under\n    \"run production\" pins the hash of this text.\n\n==============\nRun Production\n==============\n\n**Purpose**\nThe run production methodology says what it means to vouch for a run record as the one who\nproduced it. A run record is the ``run.json`` that ``freeports --record`` writes beside a run's\noutputs: the engine, formats repository and input database the run used, identified by their\ncontent hashes, the hash of every document it read, its configuration, and the hash of every\noutput it wrote.\n\nThe claim is a grant of ``run.json`` in a validation document stored inside the record, under its\n``validation`` key. It covers the record's body, which is the file without its ``validation``: what\nthe record says, and nothing anybody has said about it.\n\nProduction\n==========\n\nThe signer vouches that:\n\n- they ran the run this record describes, with the components and documents it names;\n- the record is the one the engine wrote for that run, unedited;\n- the outputs they publish or hand over with this record are the outputs that run wrote.\n\nWhat it does not vouch for\n==========================\n\n- That the outputs are **correct**. A run record says which run produced the data; whether the\n  data is right is what the methodologies for test outputs, such as basic_check and\n  golden_standard, are about.\n- That the documents are authentic, complete or the latest edition of the reports they claim to\n  be.\n- Anything about a run whose record body differs from the one granted. A changed record is another\n  run, and every grant of it fails.\n\n**Trust Level**\nA production grant is the producer's word. What makes a run reproducible in fact rather than in\nprinciple is somebody else replicating it: see run replication.\n\nSupported paths\n===============\n\n``run.json``\n    The run record that carries this text, granted whole: the file without its ``validation``.\n"
+      },
+      "run_replication": {
+        "format": "rst",
+        "content": "..\n    WARNING:\n\n    The engine writes this text into every run record, among the methodologies the record\n    carries, the same for every run of one engine version. Every grant of a run record under\n    \"run replication\" pins the hash of this text.\n\n===============\nRun Replication\n===============\n\n**Purpose**\nThe run replication methodology says what it means to vouch for a run record as somebody who\nreplayed it. A run record is the ``run.json`` that ``freeports --record`` writes beside a run's\noutputs: the engine, formats repository and input database the run used, identified by their\ncontent hashes, the hash of every document it read, its configuration, and the hash of every\noutput it wrote.\n\nThe claim is a grant of ``run.json`` in a validation document stored inside the record, under its\n``validation`` key. It covers the record's body, which is the file without its ``validation``:\nwhat the record says, and nothing anybody has said about it.\n\nReplication\n===========\n\nThe signer vouches that:\n\n- they obtained the engine, the formats repository, the input database and the documents\n  themselves, independently of whoever produced the run;\n- they replayed this record with ``freeports replay``, and the replay compared every component and\n  document by its hash: the report they read is the one that replay wrote, for this record;\n- the replay's verdict was *identical*: the same inputs gave the same results, output file by\n  output file.\n\nWhat it does not vouch for\n==========================\n\n- That the outputs are **correct**. A run record says which run produced the data; whether the\n  data is right is what the methodologies for test outputs, such as basic_check and\n  golden_standard, are about.\n- That the documents are authentic, complete or the latest edition of the reports they claim to\n  be.\n- Anything about a run whose record body differs from the one granted. A changed record is another\n  run, and every grant of it fails.\n\n**Trust Level**\nA replication grant is checkable evidence: somebody else, with their own copy of everything, got the\nsame bytes. Several replication grants from independent signers make a run reproducible in fact\nrather than in principle.\n\nSupported paths\n===============\n\n``run.json``\n    The run record that carries this text, granted whole: the file without its ``validation``.\n"
+      },
+      "run_replication_forced": {
+        "format": "rst",
+        "content": "..\n    WARNING:\n\n    The engine writes this text into every run record, among the methodologies the record\n    carries, the same for every run of one engine version. Every grant of a run record under\n    \"run replication forced\" pins the hash of this text.\n\n===========================\nRun Replication, Forced\n===========================\n\n**Purpose**\nThe run replication forced methodology says what it means to vouch for a run record as somebody who\nreplayed it and did **not** get an identical result. A run record is the ``run.json`` that\n``freeports --record`` writes beside a run's outputs: the engine, formats repository and input\ndatabase the run used, identified by their content hashes, the hash of every document it read, its\nconfiguration, and the hash of every output it wrote.\n\nThe claim is a grant of ``run.json``, and of the replay's own report ``replay.json`` kept beside it,\nin a validation document stored inside the record, under its ``validation`` key. For ``run.json``\nit covers the record's body, which is the file without its ``validation``: what the record says,\nand nothing anybody has said about it.\n\nReplication, forced\n===================\n\nThe signer vouches that:\n\n- they obtained the engine, the formats repository, the input database and the documents\n  themselves, independently of whoever produced the run;\n- they replayed this record with ``freeports replay``, and the replay compared every component and\n  document by its hash: the report they read is the one that replay wrote, for this record;\n- the replay's verdict was **not** *identical*, and ``replay.json``, granted with the record, is the\n  replay's report of how it differed.\n\nIt vouches only for what that verdict says.\n\nWhat it does not vouch for\n==========================\n\n- That the outputs are **correct**. A run record says which run produced the data; whether the\n  data is right is what the methodologies for test outputs, such as basic_check and\n  golden_standard, are about.\n- That the documents are authentic, complete or the latest edition of the reports they claim to\n  be.\n- Anything about a run whose record body differs from the one granted. A changed record is another\n  run, and every grant of it fails.\n\n**Trust Level**\nA forced replication grant says that somebody else replayed the run and what they found, no more:\nit is evidence of a replay, not of a reproduction.\n\nSupported paths\n===============\n\n``run.json``\n    The run record that carries this text, granted whole: the file without its ``validation``.\n\n``replay.json``\n    The report of the replay that was not identical, as ``freeports replay`` wrote it.\n"
+      }
+    },
+    "documents": {}
+  }
+}

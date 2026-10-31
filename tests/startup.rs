@@ -202,7 +202,7 @@ fn the_setting_sizes_the_query_pool_too() {
     let mut stream = std::net::TcpStream::connect(("127.0.0.1", port)).unwrap();
     stream
         .write_all(
-            b"GET /data/output/investments?order=Market%20value.desc HTTP/1.1\r\nHost: node\r\n\
+            b"GET /data/output/investments?order=market_value.desc HTTP/1.1\r\nHost: node\r\n\
               Connection: close\r\n\r\n",
         )
         .unwrap();

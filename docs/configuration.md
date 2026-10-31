@@ -20,7 +20,7 @@ The configuration file is `freeports-backend.yaml` in the working directory, or 
 | output source | `--output` | `FREEPORTS_BACKEND_OUTPUT` | `sources.output` | **required** |
 | input-db source | `--input-db` | `FREEPORTS_BACKEND_INPUT_DB` | `sources.input_db` | **required** |
 | additional source | `--additional` | `FREEPORTS_BACKEND_ADDITIONAL` | `sources.additional` | none |
-| public format-repo URL | `--formats-repo-url` | `FREEPORTS_BACKEND_FORMATS_REPO_URL` | `formats_repo_url` | the URL in `run.json` |
+| public format-repo URL | `--formats-repo-url` | `FREEPORTS_BACKEND_FORMATS_REPO_URL` | `formats_repo_url` | the URL `run.json` records |
 | allowed CORS origins | `--cors-origin` (repeatable) | `FREEPORTS_BACKEND_CORS_ORIGIN` | `cors_origins` (list) | `["*"]` |
 | HTTP download cache | `--cache-dir` | `FREEPORTS_BACKEND_CACHE_DIR` | `cache_dir` | a temporary directory |
 | verbosity | `-v` / `-q` (counted) | `FREEPORTS_BACKEND_VERBOSITY` | `verbosity` | `info` |

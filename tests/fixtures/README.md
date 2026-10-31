@@ -16,6 +16,8 @@ Each fixture is a complete set of the three sources a node serves (`docs/data-so
 | `output/` | copy of `analysis_finance_reports_formats/tests/formats/MEDIOLANUM-EN24/out/` (formats repository commit `5bffce4`): 23 funds, 189 holdings, all in EUR |
 | `input-db/companies/`, `input-db/lists/` | copy of `analysis_finance_reports_formats/tests/input_db/` (same commit): one list, `TEST` |
 | `input-db/metadata.yaml` | written by `make_real_additional.py`, fingerprints computed with `fingerprint.sh` |
+| `output/run.json` | synthetic run record (schema `v3`), written by `make_run_record.py` with the hashes of the files beside it |
+| `output/replay.json` | synthetic replay report of that record, written by `make_run_record.py` |
 | `additional/` | synthetic, written by `make_real_additional.py` — the rules are in its comments |
 
 Deliberate gaps in `real/additional/`: investment 1 has no adjusted value; fund 22 has no fund
@@ -23,14 +25,46 @@ group; fund 23 has no adjusted net assets; `banking_groups_to_funds.csv` names F
 `adjusted_values.csv` Investment ID 9999, neither of which exists. The provident funds (6, 18–21)
 belong to two banking groups.
 
-To regenerate after changing the copied data: `python3 make_real_additional.py`.
+To regenerate after changing the copied data: `python3 make_real_additional.py`, then
+`python3 make_run_record.py`.
+
+## Run records
+
+`tiny/output/run.json` and `real/output/run.json` are written by `make_run_record.py`: the shape
+of a record `freeports --record` writes, with the sha256 of every output file but the log and the
+input-db fingerprints computed from the fixture's own files, so that both load as *verified*.
+Everything else in them (engine and formats-repository fingerprints, document hashes) is filler.
+`tiny`'s has two jobs — target lists `L1`, then `L1`+`L2`, so the target lists are a union — and
+the engine's three methodologies in its `validation`, read from the engine repository (`ENGINE`, by
+default the sibling of this repository), and two validation documents, a production and a
+replication, added by `sign_run_record.sh` with the commands a producer and a replicator use
+(`create-document`, `sign-document`, `grant`; throwaway keys, and no run repeated), which also
+collects `tiny/additional/grants/output.json`. **Rerun `python3
+make_run_record.py && ./sign_run_record.sh` after changing any output or input-db file of `tiny`
+or `real`** (`freeports-validate` and `jq` on the PATH): the node refuses a fixture whose record no
+longer matches, and the signatures are new at each run.
+
+Beside each record, `make_run_record.py` also writes `replay.json`, the report of an identical
+replay of it (`replay.schema.json` in the engine), which the node serves byte for byte; no
+document grants it. The deviations from a record (another input-db, a changed output, an unknown
+list, …) are built by the tests themselves, on a temporary copy of `tiny/output`.
+
+## Grants
+
+`real/additional/grants/formats_repo.json` is the output of `freeports-validate collect` at the root
+of the formats repository (519 grants), with the deployer's path replaced. `tiny/additional/grants/
+formats_repo.json` is built by hand in the shape `collect` writes — eight contributors, one `changed`
+and one `missing` grant, so that the node can only take it as declared — and
+`tiny/additional/grants/output.json` is collected by `sign_run_record.sh` (above). Each is described
+in its `additional.json`.
 
 `fingerprint.sh <input-db root> <companies|lists>` reproduces the `sha256` recipe of
 `metadata.yaml` (`analysis_finance_reports/docs/source/guides/devops/fingerprints.rst`).
 
 ## `tiny/`
 
-Target lists `L1`, `L2`; `L3` exists in the input-db but is not a target list.
+Target lists `L1`, `L2`; `L3` exists in the input-db but is not a target list. `additional.json`
+gives the market values: EUR, 2026-01-31.
 
 | Company | Lists |
 |---|---|
@@ -103,7 +137,5 @@ rule, on purpose.
 | Variant | Replaces | Expected |
 |---|---|---|
 | `empty-additional/` | `additional` | starts; every optional feature off, one warning per missing file |
-| `mismatch-additional/` | `additional` (only `run.json`, input-db version and sha256 changed) | refuses to start, naming both values |
-| `unknown-list-additional/` | `additional` (`target_lists` names `L9`) | refuses to start |
 | `orphans-additional/` | `additional` (Fund ID 77, Investment ID 88) | starts; orphan rows ignored and counted |
 | `bad-header-output/` | `output` (`Market Value` instead of `Market value`) | refuses to start, naming file, expected and found header |

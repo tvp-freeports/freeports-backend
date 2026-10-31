@@ -1,0 +1,202 @@
+{
+  "schema": "v3",
+  "generated_at": "2026-01-31T10:00:00Z",
+  "duration_s": 1.5,
+  "engine": {
+    "version": "0.0.0-fixture",
+    "api_version": "1.0",
+    "modified": false,
+    "fingerprints": {
+      "declared": {
+        "core": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "dependencies": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "plugin_api": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "computed": {
+        "core": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "dependencies": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "plugin_api": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      }
+    },
+    "build_profile": "release",
+    "python": "3.12.0",
+    "pymupdf": "1.27.2.3",
+    "platform": {
+      "os": "linux",
+      "arch": "x86_64"
+    }
+  },
+  "formats_repo": {
+    "url": "https://github.com/example/formats",
+    "description": "tiny fixture formats",
+    "version": "v0.1.0",
+    "requires_api": "1.0",
+    "validation_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "modified": false,
+    "fingerprints": {
+      "declared": {
+        "content": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "metadata": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "tests": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      },
+      "computed": {
+        "content": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "metadata": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "tests": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    }
+  },
+  "input_db": {
+    "url": null,
+    "description": "freeports-backend tiny fixture",
+    "version": "v1.0.0",
+    "modified": false,
+    "fingerprints": {
+      "declared": {
+        "companies": "e9cc85392fbdcb554e9f412326ef21a20d9fccb1199273615be6788097dfbcd9",
+        "lists": "323494d43e2b18f8aa9e8ae2ac20525cd3c3e10acc59925c125aa07bd77c8394"
+      },
+      "computed": {
+        "companies": "e9cc85392fbdcb554e9f412326ef21a20d9fccb1199273615be6788097dfbcd9",
+        "lists": "323494d43e2b18f8aa9e8ae2ac20525cd3c3e10acc59925c125aa07bd77c8394"
+      }
+    }
+  },
+  "configuration": {
+    "out_profile": "regular",
+    "out_flags": {
+      "separate_out": false,
+      "archive": false
+    },
+    "non_functional": {
+      "parallelism": {
+        "jobs": "auto",
+        "pages": "auto"
+      },
+      "verbosity": "info",
+      "save_pdf": false
+    }
+  },
+  "jobs": [
+    {
+      "index": 0,
+      "status": "succeeded",
+      "configured_format": "TINY-EN25",
+      "format": "TINY-EN25",
+      "format_origin": "configuration",
+      "target_lists": [
+        "L1"
+      ],
+      "documents": [
+        {
+          "name": "R1",
+          "source": "R1.pdf",
+          "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "size": 1000,
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "status": "succeeded",
+      "configured_format": "TINY-EN25",
+      "format": "TINY-EN25",
+      "format_origin": "configuration",
+      "target_lists": [
+        "L1",
+        "L2"
+      ],
+      "documents": [
+        {
+          "name": "R2",
+          "source": "R2.pdf",
+          "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+          "size": 1000,
+          "status": "read"
+        }
+      ]
+    }
+  ],
+  "outputs": {
+    "assets_managers.csv": "b7f88828c226daf060615513417bdb68e2e1f16d47ead28f8c1238e63779fb27",
+    "funds.csv": "26f7abd9de8c0fd35b04c6b5395bf115f8953b52c85470867f56886837e26687",
+    "funds_assets.csv": "a5392b0e6cbf0aa57c9f0b0cdf88dafea0116bc9b153c5bbc42c9f729f01b667",
+    "funds_change_name.csv": "5f91c76443ff5a5ac814aa2995b2223727c43f5b6a7444ceb00460cdf48bc498",
+    "funds_esg_indicators.csv": "81db0e5a73a438cbf827036798d91fdcff0e29a64d767e6b6cc7cb863bc3a6ce",
+    "funds_sfdr_classification.csv": "b6ff0f45ce1d41f8798959d1616b3ff87a3454772ca841adc7c641e81930bf02",
+    "investments.csv": "bc29cb422aa050bca3c68f997b8534b6a51c0da70536ba0ef6a6ceed14c078b7",
+    "investments_add_infos.yaml": "cd7e530681a91108a261fe4e4bc715f02d9afc0cd9a89f8df393d23c924a2aa6",
+    "investments_managers_to_funds.csv": "cc0233c4acfb5f2efbe5d8fc273fd413a0ec47fa51700418a317672d228bb939"
+  },
+  "validation": {
+    "methodologies": {
+      "run_production": {
+        "format": "rst",
+        "content": "..\n    WARNING:\n\n    The engine writes this text into every run record, among the methodologies the record\n    carries, the same for every run of one engine version. Every grant of a run record under\n    \"run production\" pins the hash of this text.\n\n==============\nRun Production\n==============\n\n**Purpose**\nThe run production methodology says what it means to vouch for a run record as the one who\nproduced it. A run record is the ``run.json`` that ``freeports --record`` writes beside a run's\noutputs: the engine, formats repository and input database the run used, identified by their\ncontent hashes, the hash of every document it read, its configuration, and the hash of every\noutput it wrote.\n\nThe claim is a grant of ``run.json`` in a validation document stored inside the record, under its\n``validation`` key. It covers the record's body, which is the file without its ``validation``: what\nthe record says, and nothing anybody has said about it.\n\nProduction\n==========\n\nThe signer vouches that:\n\n- they ran the run this record describes, with the components and documents it names;\n- the record is the one the engine wrote for that run, unedited;\n- the outputs they publish or hand over with this record are the outputs that run wrote.\n\nWhat it does not vouch for\n==========================\n\n- That the outputs are **correct**. A run record says which run produced the data; whether the\n  data is right is what the methodologies for test outputs, such as basic_check and\n  golden_standard, are about.\n- That the documents are authentic, complete or the latest edition of the reports they claim to\n  be.\n- Anything about a run whose record body differs from the one granted. A changed record is another\n  run, and every grant of it fails.\n\n**Trust Level**\nA production grant is the producer's word. What makes a run reproducible in fact rather than in\nprinciple is somebody else replicating it: see run replication.\n\nSupported paths\n===============\n\n``run.json``\n    The run record that carries this text, granted whole: the file without its ``validation``.\n"
+      },
+      "run_replication": {
+        "format": "rst",
+        "content": "..\n    WARNING:\n\n    The engine writes this text into every run record, among the methodologies the record\n    carries, the same for every run of one engine version. Every grant of a run record under\n    \"run replication\" pins the hash of this text.\n\n===============\nRun Replication\n===============\n\n**Purpose**\nThe run replication methodology says what it means to vouch for a run record as somebody who\nreplayed it. A run record is the ``run.json`` that ``freeports --record`` writes beside a run's\noutputs: the engine, formats repository and input database the run used, identified by their\ncontent hashes, the hash of every document it read, its configuration, and the hash of every\noutput it wrote.\n\nThe claim is a grant of ``run.json`` in a validation document stored inside the record, under its\n``validation`` key. It covers the record's body, which is the file without its ``validation``:\nwhat the record says, and nothing anybody has said about it.\n\nReplication\n===========\n\nThe signer vouches that:\n\n- they obtained the engine, the formats repository, the input database and the documents\n  themselves, independently of whoever produced the run;\n- they replayed this record with ``freeports replay``, and the replay compared every component and\n  document by its hash: the report they read is the one that replay wrote, for this record;\n- the replay's verdict was *identical*: the same inputs gave the same results, output file by\n  output file.\n\nWhat it does not vouch for\n==========================\n\n- That the outputs are **correct**. A run record says which run produced the data; whether the\n  data is right is what the methodologies for test outputs, such as basic_check and\n  golden_standard, are about.\n- That the documents are authentic, complete or the latest edition of the reports they claim to\n  be.\n- Anything about a run whose record body differs from the one granted. A changed record is another\n  run, and every grant of it fails.\n\n**Trust Level**\nA replication grant is checkable evidence: somebody else, with their own copy of everything, got the\nsame bytes. Several replication grants from independent signers make a run reproducible in fact\nrather than in principle.\n\nSupported paths\n===============\n\n``run.json``\n    The run record that carries this text, granted whole: the file without its ``validation``.\n"
+      },
+      "run_replication_forced": {
+        "format": "rst",
+        "content": "..\n    WARNING:\n\n    The engine writes this text into every run record, among the methodologies the record\n    carries, the same for every run of one engine version. Every grant of a run record under\n    \"run replication forced\" pins the hash of this text.\n\n===========================\nRun Replication, Forced\n===========================\n\n**Purpose**\nThe run replication forced methodology says what it means to vouch for a run record as somebody who\nreplayed it and did **not** get an identical result. A run record is the ``run.json`` that\n``freeports --record`` writes beside a run's outputs: the engine, formats repository and input\ndatabase the run used, identified by their content hashes, the hash of every document it read, its\nconfiguration, and the hash of every output it wrote.\n\nThe claim is a grant of ``run.json``, and of the replay's own report ``replay.json`` kept beside it,\nin a validation document stored inside the record, under its ``validation`` key. For ``run.json``\nit covers the record's body, which is the file without its ``validation``: what the record says,\nand nothing anybody has said about it.\n\nReplication, forced\n===================\n\nThe signer vouches that:\n\n- they obtained the engine, the formats repository, the input database and the documents\n  themselves, independently of whoever produced the run;\n- they replayed this record with ``freeports replay``, and the replay compared every component and\n  document by its hash: the report they read is the one that replay wrote, for this record;\n- the replay's verdict was **not** *identical*, and ``replay.json``, granted with the record, is the\n  replay's report of how it differed.\n\nIt vouches only for what that verdict says.\n\nWhat it does not vouch for\n==========================\n\n- That the outputs are **correct**. A run record says which run produced the data; whether the\n  data is right is what the methodologies for test outputs, such as basic_check and\n  golden_standard, are about.\n- That the documents are authentic, complete or the latest edition of the reports they claim to\n  be.\n- Anything about a run whose record body differs from the one granted. A changed record is another\n  run, and every grant of it fails.\n\n**Trust Level**\nA forced replication grant says that somebody else replayed the run and what they found, no more:\nit is evidence of a replay, not of a reproduction.\n\nSupported paths\n===============\n\n``run.json``\n    The run record that carries this text, granted whole: the file without its ``validation``.\n\n``replay.json``\n    The report of the replay that was not identical, as ``freeports replay`` wrote it.\n"
+      }
+    },
+    "documents": {
+      "fixture_producer": {
+        "version": "bd628eae5e929bb4bbba85f064f93d7a1fc8215f9f8df9696f0a8e3509531050",
+        "who": {
+          "name": "Fixture Producer",
+          "email": "producer@example.org",
+          "pubkey_id": "6E3574F8BE76925DB7C92F6D2C82872C3BB598D6"
+        },
+        "methodologies": [
+          {
+            "name": "run production",
+            "sha256": "11bc352e45efef5e43c4050609d87d797ea59b9a5e5ce44f7ad9993e898a6a0a"
+          }
+        ],
+        "data": [
+          {
+            "methodology": "run production",
+            "files": [
+              {
+                "path": "run.json",
+                "sha256": "afefc3fcd56a4906d06b651fedb441c33229eed3d8d5941408ba8fdc617b31c4"
+              }
+            ]
+          }
+        ],
+        "sign": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRuNXT4vnaSXbfJL20sgocsO7WY1gUCat/HswAKCRAsgocsO7WY\n1vZdAQCpG/6JZNpvijHTK4c3n/nERtkKthKv8nqC92SKUoBBlwD+JSKidEx/vwE4\nYhqDIa3JaOwMw9EPISTxVXTMSYSlJAA=\n=UwsD\n-----END PGP SIGNATURE-----"
+      },
+      "fixture_replicator": {
+        "version": "bd628eae5e929bb4bbba85f064f93d7a1fc8215f9f8df9696f0a8e3509531050",
+        "who": {
+          "name": "Fixture Replicator",
+          "email": "replicator@example.org",
+          "pubkey_id": "4F5FDBC0F825BD4CC93A55AB3BE108E286F4140F"
+        },
+        "methodologies": [
+          {
+            "name": "run replication",
+            "sha256": "bd75c0a3bedff3fee2ed32d04fa83e3698a911755ddd9f6a2afada3cbd0e2181"
+          }
+        ],
+        "data": [
+          {
+            "methodology": "run replication",
+            "files": [
+              {
+                "path": "run.json",
+                "sha256": "afefc3fcd56a4906d06b651fedb441c33229eed3d8d5941408ba8fdc617b31c4"
+              }
+            ]
+          }
+        ],
+        "sign": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRPX9vA+CW9TMk6Vas74QjihvQUDwUCat/HuwAKCRA74QjihvQU\nD9SYAQD91ZQTyI3+5KQvWXaqnAhyCGFXJ5WAtxEP7IeVBDDQNgD9ENWzJ7aDWfHJ\nK4iec6964reZgzxHyKlOEdWSNkZPigU=\n=1v9D\n-----END PGP SIGNATURE-----"
+      }
+    }
+  }
+}

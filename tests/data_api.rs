@@ -25,7 +25,11 @@ async fn node_with(fixture: &str, with_additional: bool, cors: CorsOrigins) -> S
         input_db: local(f.join("input-db")),
         additional: with_additional.then(|| local(f.join("additional"))),
     };
-    let data = dataset::load(&sources).await.unwrap();
+    node_on(&sources, cors).await
+}
+
+async fn node_on(sources: &Sources, cors: CorsOrigins) -> String {
+    let data = dataset::load(sources).await.unwrap();
     let options = Options {
         cors_origins: cors,
         ..Options::default()
@@ -91,11 +95,11 @@ mod index {
         assert_eq!(investments["path"], "/data/output/investments");
         assert_eq!(
             investments["columns"][0],
-            json!({"name": "ID", "type": "integer"})
+            json!({"name": "id", "header": "ID", "type": "integer"})
         );
         assert_eq!(
             investments["columns"][7],
-            json!({"name": "Market value", "type": "number"})
+            json!({"name": "market_value", "header": "Market value", "type": "number"})
         );
         assert!(
             investments["source"]
@@ -127,11 +131,18 @@ mod index {
             .iter()
             .map(|d| d["path"].as_str().unwrap().to_owned())
             .collect();
-        assert_eq!(names, ["/data/additional/run", "/data/input-db/metadata"]);
+        assert_eq!(
+            names,
+            [
+                "/data/output/run",
+                "/data/additional/additional",
+                "/data/input-db/metadata"
+            ]
+        );
     }
 
     #[tokio::test]
-    async fn without_an_additional_source_its_tables_and_run_are_absent() {
+    async fn without_an_additional_source_its_tables_and_document_are_absent() {
         let base = node_with("tiny", false, CorsOrigins::Any).await;
         let index = json(&base, "/data").await;
         assert!(
@@ -141,7 +152,7 @@ mod index {
                 .iter()
                 .all(|t| t["class"] != "additional")
         );
-        assert_eq!(index["documents"].as_array().unwrap().len(), 1);
+        assert_eq!(index["documents"].as_array().unwrap().len(), 2);
     }
 }
 
@@ -156,13 +167,13 @@ mod tables {
         assert_eq!(headers["content-range"], "0-9/10");
         let rows: Value = serde_json::from_str(&body).unwrap();
         assert_eq!(rows.as_array().unwrap().len(), 10);
-        // columns keep the file's order and names; an empty cell is null
+        // columns keep the file's order, named in snake_case; an empty cell is null
         assert!(body.starts_with(
-            r#"[{"ID":1,"Report":"R1","Report page":11,"Triggering text":"ALPHA INC","#
+            r#"[{"id":1,"report":"R1","report_page":11,"triggering_text":"ALPHA INC","#
         ));
-        assert_eq!(rows[1]["Triggering text"], "BETA CORP, CLASS A");
-        assert_eq!(rows[1]["Acquisition cost"], Value::Null);
-        assert_eq!(rows[0]["% net assets"], 0.005);
+        assert_eq!(rows[1]["triggering_text"], "BETA CORP, CLASS A");
+        assert_eq!(rows[1]["acquisition_cost"], Value::Null);
+        assert_eq!(rows[0]["pct_net_assets"], 0.005);
     }
 
     #[tokio::test]
@@ -170,23 +181,33 @@ mod tables {
         let base = node("tiny").await;
         let lists = json(&base, "/data/input-db/lists").await;
         assert_eq!(
-            column(&lists, "Name"),
+            column(&lists, "name"),
             [json!("L1"), json!("L2"), json!("L3")]
         );
         let reports = json(&base, "/data/additional/reports").await;
         assert_eq!(reports.as_array().unwrap().len(), 2);
         let infos = json(&base, "/data/output/investments_add_infos").await;
-        assert_eq!(column(&infos, "Investment ID"), ints(&[4, 8]));
+        assert_eq!(column(&infos, "investment_id"), ints(&[4, 8]));
     }
 
     #[tokio::test]
-    async fn a_filter_with_a_percent_encoded_column_name() {
+    async fn a_filter_on_a_column_named_in_snake_case() {
         let base = node("tiny").await;
-        let rows = json(&base, "/data/output/investments?Fund%20ID=eq.3").await;
-        assert_eq!(column(&rows, "ID"), ints(&[7, 8, 9, 10]));
-        // `+` is a space too, as in any form-encoded query
-        let rows = json(&base, "/data/output/investments?Fund+ID=eq.3").await;
-        assert_eq!(column(&rows, "ID"), ints(&[7, 8, 9, 10]));
+        let rows = json(&base, "/data/output/investments?fund_id=eq.3").await;
+        assert_eq!(column(&rows, "id"), ints(&[7, 8, 9, 10]));
+    }
+
+    #[tokio::test]
+    async fn a_file_header_is_not_a_column_name() {
+        let base = node("tiny").await;
+        let e = error(
+            &base,
+            "/data/output/investments?Fund%20ID=eq.3",
+            StatusCode::BAD_REQUEST,
+        )
+        .await;
+        assert!(e.contains("`Fund ID`"), "{e}");
+        assert!(e.contains("`fund_id`"), "{e}");
     }
 
     #[tokio::test]
@@ -195,11 +216,11 @@ mod tables {
         let (_, headers, body) = get(&base, "/data/output/investments?limit=3&offset=2").await;
         assert_eq!(headers["content-range"], "2-4/10");
         let rows: Value = serde_json::from_str(&body).unwrap();
-        assert_eq!(column(&rows, "ID"), ints(&[3, 4, 5]));
+        assert_eq!(column(&rows, "id"), ints(&[3, 4, 5]));
         let (_, headers, body) = get(&base, "/data/output/investments?offset=20").await;
         assert_eq!(headers["content-range"], "*/10");
         assert_eq!(body, "[]");
-        let (_, headers, _) = get(&base, "/data/output/investments?Currency=eq.USD").await;
+        let (_, headers, _) = get(&base, "/data/output/investments?currency=eq.USD").await;
         assert_eq!(headers["content-range"], "0-4/5");
     }
 
@@ -227,7 +248,7 @@ mod tables {
     async fn csv_keeps_quoting_and_empty_cells() {
         let base = node("tiny").await;
         let body = reqwest::Client::new()
-            .get(format!("{base}/data/output/investments?ID=eq.2"))
+            .get(format!("{base}/data/output/investments?id=eq.2"))
             .header("Accept", "text/csv")
             .send()
             .await
@@ -235,9 +256,39 @@ mod tables {
             .text()
             .await
             .unwrap();
+        // the header line is the file's, the names of the query are the API's
+        assert!(body.starts_with("ID,Report,Report page,"), "{body}");
         let line = body.lines().nth(1).unwrap();
         assert!(line.contains(r#""BETA CORP, CLASS A""#), "{line}");
         assert!(line.ends_with(",1,,"), "{line}");
+    }
+}
+
+mod csv_headers {
+    use super::*;
+
+    async fn csv(base: &str, path: &str) -> String {
+        reqwest::Client::new()
+            .get(format!("{base}{path}"))
+            .header("Accept", "text/csv")
+            .send()
+            .await
+            .unwrap()
+            .text()
+            .await
+            .unwrap()
+    }
+
+    #[tokio::test]
+    async fn joined_columns_take_the_files_headers_and_aliases_stay() {
+        let base = node("tiny").await;
+        let body = csv(
+            &base,
+            "/data/output/investments?join=output/funds:fund_id=id\
+             &select=investee,funds.report,fund:name&id=eq.1",
+        )
+        .await;
+        assert_eq!(body.lines().next().unwrap(), "Investee,funds.Report,fund");
     }
 }
 
@@ -250,10 +301,10 @@ mod examples {
         let base = node("tiny").await;
         let rows = json(
             &base,
-            "/data/output/investments?Fund%20ID=eq.1&order=Market%20value.desc",
+            "/data/output/investments?fund_id=eq.1&order=market_value.desc",
         )
         .await;
-        assert_eq!(column(&rows, "ID"), ints(&[2, 1, 3, 4]));
+        assert_eq!(column(&rows, "id"), ints(&[2, 1, 3, 4]));
     }
 
     #[tokio::test]
@@ -261,16 +312,16 @@ mod examples {
         let base = node("tiny").await;
         let rows = json(
             &base,
-            "/data/output/investments?select=Fund%20ID,Currency,total:Market%20value.sum(),count()",
+            "/data/output/investments?select=fund_id,currency,total:market_value.sum(),count()",
         )
         .await;
         assert_eq!(
             rows,
             json!([
-                {"Fund ID": 1, "Currency": "EUR", "total": 34000.0, "count": 3},
-                {"Fund ID": 1, "Currency": "USD", "total": 5000.0, "count": 1},
-                {"Fund ID": 2, "Currency": "EUR", "total": 10000.0, "count": 2},
-                {"Fund ID": 3, "Currency": "USD", "total": 11250.0, "count": 4},
+                {"fund_id": 1, "currency": "EUR", "total": 34000.0, "count": 3},
+                {"fund_id": 1, "currency": "USD", "total": 5000.0, "count": 1},
+                {"fund_id": 2, "currency": "EUR", "total": 10000.0, "count": 2},
+                {"fund_id": 3, "currency": "USD", "total": 11250.0, "count": 4},
             ])
         );
     }
@@ -280,12 +331,12 @@ mod examples {
         let base = node("tiny").await;
         let rows = json(
             &base,
-            "/data/input-db/company_to_list?List%20name=eq.L2&select=Company%20name",
+            "/data/input-db/company_to_list?list_name=eq.L2&select=company_name",
         )
         .await;
         assert_eq!(
             rows,
-            json!([{"Company name": "Beta"}, {"Company name": "Gamma"}])
+            json!([{"company_name": "Beta"}, {"company_name": "Gamma"}])
         );
     }
 
@@ -294,15 +345,15 @@ mod examples {
         let base = node("tiny").await;
         let rows = json(
             &base,
-            "/data/output/investments?join=output/funds:Fund%20ID=ID\
-             &select=Investee,fund:Name,Market%20value&ID=in.(1,7)",
+            "/data/output/investments?join=output/funds:fund_id=id\
+             &select=investee,fund:name,market_value&id=in.(1,7)",
         )
         .await;
         assert_eq!(
             rows,
             json!([
-                {"Investee": "Alpha", "fund": "FUND ONE", "Market value": 10000.0},
-                {"Investee": "Alpha", "fund": "FUND THREE", "Market value": 3000.0},
+                {"investee": "Alpha", "fund": "FUND ONE", "market_value": 10000.0},
+                {"investee": "Alpha", "fund": "FUND THREE", "market_value": 3000.0},
             ])
         );
     }
@@ -312,22 +363,22 @@ mod examples {
         let base = node("tiny").await;
         let rows = json(
             &base,
-            "/data/output/investments?join=input-db/company_to_list:Investee=Company%20name\
-             &List%20name=eq.L1&select=ID&order=ID",
+            "/data/output/investments?join=input-db/company_to_list:investee=company_name\
+             &list_name=eq.L1&select=id&order=id",
         )
         .await;
-        assert_eq!(column(&rows, "ID"), ints(&[1, 2, 5, 7, 8, 10]));
+        assert_eq!(column(&rows, "id"), ints(&[1, 2, 5, 7, 8, 10]));
     }
 
     #[tokio::test]
     async fn the_examples_answer_on_the_real_fixture() {
         let base = node("real").await;
         for path in [
-            "/data/output/investments?Fund%20ID=eq.4&order=Market%20value.desc",
-            "/data/output/investments?select=Fund%20ID,Currency,Market%20value.sum(),count()",
-            "/data/input-db/company_to_list?List%20name=eq.TEST&select=Company%20name",
-            "/data/output/investments?join=output/funds:Fund%20ID=ID&select=Investee,Name,Market%20value",
-            "/data/output/investments?Investee=ilike.*semicond*&limit=5",
+            "/data/output/investments?fund_id=eq.4&order=market_value.desc",
+            "/data/output/investments?select=fund_id,currency,market_value.sum(),count()",
+            "/data/input-db/company_to_list?list_name=eq.TEST&select=company_name",
+            "/data/output/investments?join=output/funds:fund_id=id&select=investee,name,market_value",
+            "/data/output/investments?investee=ilike.*semicond*&limit=5",
         ] {
             let rows = json(&base, path).await;
             assert!(!rows.as_array().unwrap().is_empty(), "{path}");
@@ -339,14 +390,22 @@ mod documents {
     use super::*;
 
     #[tokio::test]
-    async fn run_is_served_as_recorded() {
+    async fn run_is_served_as_recorded_with_its_validation_documents() {
         let base = node("tiny").await;
-        let served = json(&base, "/data/additional/run").await;
+        let served = json(&base, "/data/output/run").await;
         let file: Value = serde_json::from_slice(
-            &std::fs::read(fixtures().join("tiny/additional/run.json")).unwrap(),
+            &std::fs::read(fixtures().join("tiny/output/run.json")).unwrap(),
         )
         .unwrap();
         assert_eq!(served, file);
+        assert!(served["validation"]["documents"]["fixture_producer"]["sign"].is_string());
+    }
+
+    #[tokio::test]
+    async fn additional_is_served_as_written() {
+        let base = node("tiny").await;
+        let served = json(&base, "/data/additional/additional").await;
+        assert_eq!(served["market_values"]["currency"], "EUR");
     }
 
     #[tokio::test]
@@ -360,9 +419,54 @@ mod documents {
     #[tokio::test]
     async fn a_document_takes_no_parameters() {
         let base = node("tiny").await;
+        let e = error(&base, "/data/output/run?limit=1", StatusCode::BAD_REQUEST).await;
+        assert!(e.contains("is a document"), "{e}");
+    }
+
+    #[tokio::test]
+    async fn additional_without_an_additional_source_is_404() {
+        let base = node_with("tiny", false, CorsOrigins::Any).await;
+        let e = error(&base, "/data/additional/additional", StatusCode::NOT_FOUND).await;
+        assert_eq!(e, "`additional.json` is not in the additional source");
+    }
+
+    #[tokio::test]
+    async fn run_of_an_unrecorded_output_is_404() {
+        let output = tempfile::tempdir().unwrap();
+        for entry in std::fs::read_dir(fixtures().join("tiny/output")).unwrap() {
+            let entry = entry.unwrap();
+            if entry.file_name() != "run.json" {
+                std::fs::copy(entry.path(), output.path().join(entry.file_name())).unwrap();
+            }
+        }
+        let sources = Sources {
+            output: local(output.path().to_owned()),
+            input_db: local(fixtures().join("tiny/input-db")),
+            additional: None,
+        };
+        let base = node_on(&sources, CorsOrigins::Any).await;
+        let e = error(&base, "/data/output/run", StatusCode::NOT_FOUND).await;
+        assert_eq!(e, "`run.json` is not in the output source");
+    }
+
+    #[tokio::test]
+    async fn replay_is_served_byte_for_byte_since_a_grant_covers_its_bytes() {
+        let base = node("tiny").await;
+        let (status, headers, body) = get(&base, "/data/output/replay").await;
+        assert_eq!(status, StatusCode::OK, "{body}");
+        assert_eq!(headers["content-type"], "application/json");
+        assert_eq!(
+            body.as_bytes(),
+            std::fs::read(fixtures().join("tiny/output/replay.json")).unwrap()
+        );
+    }
+
+    #[tokio::test]
+    async fn replay_takes_no_parameters() {
+        let base = node("tiny").await;
         let e = error(
             &base,
-            "/data/additional/run?limit=1",
+            "/data/output/replay?limit=1",
             StatusCode::BAD_REQUEST,
         )
         .await;
@@ -370,10 +474,22 @@ mod documents {
     }
 
     #[tokio::test]
-    async fn run_without_an_additional_source_is_404() {
-        let base = node_with("tiny", false, CorsOrigins::Any).await;
-        let e = error(&base, "/data/additional/run", StatusCode::NOT_FOUND).await;
-        assert_eq!(e, "`run.json` is not in the additional source");
+    async fn replay_of_an_output_without_one_is_404() {
+        let output = tempfile::tempdir().unwrap();
+        for entry in std::fs::read_dir(fixtures().join("tiny/output")).unwrap() {
+            let entry = entry.unwrap();
+            if entry.file_name() != "replay.json" {
+                std::fs::copy(entry.path(), output.path().join(entry.file_name())).unwrap();
+            }
+        }
+        let sources = Sources {
+            output: local(output.path().to_owned()),
+            input_db: local(fixtures().join("tiny/input-db")),
+            additional: None,
+        };
+        let base = node_on(&sources, CorsOrigins::Any).await;
+        let e = error(&base, "/data/output/replay", StatusCode::NOT_FOUND).await;
+        assert_eq!(e, "`replay.json` is not in the output source");
     }
 }
 
@@ -412,11 +528,11 @@ mod errors {
         let base = node("tiny").await;
         let e = error(
             &base,
-            "/data/output/funds?Name=FUND",
+            "/data/output/funds?name=FUND",
             StatusCode::BAD_REQUEST,
         )
         .await;
-        assert!(e.contains("`Name=<op>.<value>`"), "{e}");
+        assert!(e.contains("`name=<op>.<value>`"), "{e}");
     }
 
     #[tokio::test]
@@ -429,7 +545,7 @@ mod errors {
         )
         .await;
         assert!(e.contains("`Nome`"), "{e}");
-        assert!(e.contains("`Managment company ID`"), "{e}");
+        assert!(e.contains("`managment_company_id`"), "{e}");
     }
 
     #[tokio::test]

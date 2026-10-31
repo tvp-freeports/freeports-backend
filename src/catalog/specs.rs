@@ -6,6 +6,8 @@ use super::{Class, TableSpec};
 pub const ADD_INFOS_FILE: &str = "investments_add_infos.yaml";
 pub const METADATA_FILE: &str = "metadata.yaml";
 pub const RUN_FILE: &str = "run.json";
+pub const REPLAY_FILE: &str = "replay.json";
+pub const ADDITIONAL_FILE: &str = "additional.json";
 
 pub static TABLES: &[TableSpec] = &[
     // output — written by `freeports`, every table always present (header-only when empty).
@@ -261,9 +263,9 @@ pub fn tables_of(class: Class) -> impl Iterator<Item = &'static TableSpec> {
     TABLES.iter().filter(move |t| t.class == class)
 }
 
-/// Every file name of the additional class, in catalogue order, `run.json` first.
+/// Every file name of the additional class, in catalogue order, `additional.json` first.
 pub fn additional_files() -> Vec<&'static str> {
-    std::iter::once(RUN_FILE)
+    std::iter::once(ADDITIONAL_FILE)
         .chain(tables_of(Class::Additional).map(|t| t.file))
         .collect()
 }
@@ -311,9 +313,9 @@ mod tests {
     }
 
     #[test]
-    fn additional_files_start_with_run_json() {
+    fn additional_files_start_with_additional_json() {
         let files = additional_files();
-        assert_eq!(files[0], "run.json");
+        assert_eq!(files[0], "additional.json");
         assert_eq!(files.len(), 7);
     }
 }

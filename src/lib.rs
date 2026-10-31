@@ -5,6 +5,7 @@ pub mod catalog;
 pub mod config;
 pub mod dataset;
 pub mod error;
+pub mod grants;
 pub mod logging;
 pub mod metrics;
 pub mod model;

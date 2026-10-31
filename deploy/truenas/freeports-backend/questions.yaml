@@ -77,7 +77,7 @@ questions:
                   required: true
         - variable: additional
           label: Additional Files
-          description: "The hand-made additional files (run.json, adjusted values, groups). Optional: without them the node serves the run as it is, with warnings."
+          description: "The hand-made additional files (additional.json, adjusted values, groups). Optional: without them the node serves the run as it is, with warnings."
           schema:
             type: dict
             attrs:

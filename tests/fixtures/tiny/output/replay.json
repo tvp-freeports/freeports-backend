@@ -1,0 +1,186 @@
+{
+  "schema": "v1",
+  "generated_at": "2026-01-31T10:00:00Z",
+  "verdict": "identical",
+  "inputs": {
+    "same": true,
+    "engine": {
+      "recorded_version": "0.0.0-fixture",
+      "version": "0.0.0-fixture",
+      "differing": []
+    },
+    "formats_repo": {
+      "recorded_version": "v0.1.0",
+      "version": "v0.1.0",
+      "differing": []
+    },
+    "input_db": {
+      "recorded_version": "v1.0.0",
+      "version": "v1.0.0",
+      "differing": []
+    },
+    "pymupdf": {
+      "recorded": "1.27.2.3",
+      "current": "1.27.2.3"
+    },
+    "documents": [
+      {
+        "job": 0,
+        "name": "R1",
+        "source": "R1.pdf",
+        "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "check": "found"
+      },
+      {
+        "job": 1,
+        "name": "R2",
+        "source": "R2.pdf",
+        "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+        "check": "found"
+      }
+    ]
+  },
+  "results": {
+    "same": true,
+    "replayed": 2,
+    "jobs": [],
+    "outputs": {
+      "same": 9,
+      "different": [],
+      "missing": [],
+      "extra": []
+    }
+  },
+  "record": {
+    "schema": "v3",
+    "generated_at": "2026-01-31T10:00:00Z",
+    "duration_s": 1.5,
+    "engine": {
+      "version": "0.0.0-fixture",
+      "api_version": "1.0",
+      "modified": false,
+      "fingerprints": {
+        "declared": {
+          "core": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "dependencies": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "plugin_api": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "computed": {
+          "core": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "dependencies": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "plugin_api": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "build_profile": "release",
+      "python": "3.12.0",
+      "pymupdf": "1.27.2.3",
+      "platform": {
+        "os": "linux",
+        "arch": "x86_64"
+      }
+    },
+    "formats_repo": {
+      "url": "https://github.com/example/formats",
+      "description": "tiny fixture formats",
+      "version": "v0.1.0",
+      "requires_api": "1.0",
+      "validation_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "modified": false,
+      "fingerprints": {
+        "declared": {
+          "content": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "metadata": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "tests": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "computed": {
+          "content": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "metadata": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "tests": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      }
+    },
+    "input_db": {
+      "url": null,
+      "description": "freeports-backend tiny fixture",
+      "version": "v1.0.0",
+      "modified": false,
+      "fingerprints": {
+        "declared": {
+          "companies": "e9cc85392fbdcb554e9f412326ef21a20d9fccb1199273615be6788097dfbcd9",
+          "lists": "323494d43e2b18f8aa9e8ae2ac20525cd3c3e10acc59925c125aa07bd77c8394"
+        },
+        "computed": {
+          "companies": "e9cc85392fbdcb554e9f412326ef21a20d9fccb1199273615be6788097dfbcd9",
+          "lists": "323494d43e2b18f8aa9e8ae2ac20525cd3c3e10acc59925c125aa07bd77c8394"
+        }
+      }
+    },
+    "configuration": {
+      "out_profile": "regular",
+      "out_flags": {
+        "separate_out": false,
+        "archive": false
+      },
+      "non_functional": {
+        "parallelism": {
+          "jobs": "auto",
+          "pages": "auto"
+        },
+        "verbosity": "info",
+        "save_pdf": false
+      }
+    },
+    "jobs": [
+      {
+        "index": 0,
+        "status": "succeeded",
+        "configured_format": "TINY-EN25",
+        "format": "TINY-EN25",
+        "format_origin": "configuration",
+        "target_lists": [
+          "L1"
+        ],
+        "documents": [
+          {
+            "name": "R1",
+            "source": "R1.pdf",
+            "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+            "size": 1000,
+            "status": "read"
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "status": "succeeded",
+        "configured_format": "TINY-EN25",
+        "format": "TINY-EN25",
+        "format_origin": "configuration",
+        "target_lists": [
+          "L1",
+          "L2"
+        ],
+        "documents": [
+          {
+            "name": "R2",
+            "source": "R2.pdf",
+            "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+            "size": 1000,
+            "status": "read"
+          }
+        ]
+      }
+    ],
+    "outputs": {
+      "assets_managers.csv": "b7f88828c226daf060615513417bdb68e2e1f16d47ead28f8c1238e63779fb27",
+      "funds.csv": "26f7abd9de8c0fd35b04c6b5395bf115f8953b52c85470867f56886837e26687",
+      "funds_assets.csv": "a5392b0e6cbf0aa57c9f0b0cdf88dafea0116bc9b153c5bbc42c9f729f01b667",
+      "funds_change_name.csv": "5f91c76443ff5a5ac814aa2995b2223727c43f5b6a7444ceb00460cdf48bc498",
+      "funds_esg_indicators.csv": "81db0e5a73a438cbf827036798d91fdcff0e29a64d767e6b6cc7cb863bc3a6ce",
+      "funds_sfdr_classification.csv": "b6ff0f45ce1d41f8798959d1616b3ff87a3454772ca841adc7c641e81930bf02",
+      "investments.csv": "bc29cb422aa050bca3c68f997b8534b6a51c0da70536ba0ef6a6ceed14c078b7",
+      "investments_add_infos.yaml": "cd7e530681a91108a261fe4e4bc715f02d9afc0cd9a89f8df393d23c924a2aa6",
+      "investments_managers_to_funds.csv": "cc0233c4acfb5f2efbe5d8fc273fd413a0ec47fa51700418a317672d228bb939"
+    }
+  }
+}

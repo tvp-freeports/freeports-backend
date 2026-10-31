@@ -16,9 +16,51 @@ pub fn fixture(name: &str) -> PathBuf {
 /// `None` for no additional source).
 pub fn dataset_with(fixture_name: &str, additional: Option<&Path>) -> Dataset {
     let f = fixture(fixture_name);
+    load(
+        &f.join("output"),
+        &f.join("input-db"),
+        additional,
+        fixture_name,
+    )
+}
+
+/// `tiny` without its run record: a copy of its output lacking `run.json`, with `additional`.
+pub fn tiny_unrecorded(additional: Option<&Path>) -> Dataset {
+    let output = tempfile::tempdir().unwrap();
+    copy_except(
+        &fixture("tiny").join("output"),
+        output.path(),
+        &["run.json"],
+    );
+    load(
+        output.path(),
+        &fixture("tiny").join("input-db"),
+        additional,
+        "tiny unrecorded",
+    )
+}
+
+/// Every file of `from` but `except` (directories whole), into `to`.
+pub fn copy_except(from: &Path, to: &Path, except: &[&str]) {
+    for entry in std::fs::read_dir(from).unwrap() {
+        let entry = entry.unwrap();
+        let name = entry.file_name().into_string().unwrap();
+        if except.contains(&name.as_str()) {
+            continue;
+        }
+        if entry.file_type().unwrap().is_dir() {
+            std::fs::create_dir(to.join(&name)).unwrap();
+            copy_except(&entry.path(), &to.join(&name), &[]);
+        } else {
+            std::fs::copy(entry.path(), to.join(&name)).unwrap();
+        }
+    }
+}
+
+fn load(output: &Path, input_db: &Path, additional: Option<&Path>, what: &str) -> Dataset {
     let sources = Sources {
-        output: SourceLocation::LocalDir(f.join("output")),
-        input_db: SourceLocation::LocalDir(f.join("input-db")),
+        output: SourceLocation::LocalDir(output.to_owned()),
+        input_db: SourceLocation::LocalDir(input_db.to_owned()),
         additional: additional.map(|p| SourceLocation::LocalDir(p.to_owned())),
     };
     tokio::runtime::Builder::new_current_thread()
@@ -26,7 +68,7 @@ pub fn dataset_with(fixture_name: &str, additional: Option<&Path>) -> Dataset {
         .build()
         .unwrap()
         .block_on(dataset::load(&sources))
-        .unwrap_or_else(|e| panic!("{fixture_name}: {e}"))
+        .unwrap_or_else(|e| panic!("{what}: {e}"))
 }
 
 pub fn dataset(fixture_name: &str) -> Dataset {
@@ -43,17 +85,11 @@ pub fn model(fixture_name: &str) -> Model {
 /// `tiny` with a copy of its additional directory lacking `except`.
 pub fn tiny_without(except: &[&str]) -> Model {
     let dir = tempfile::tempdir().unwrap();
-    for entry in std::fs::read_dir(fixture("tiny").join("additional")).unwrap() {
-        let entry = entry.unwrap();
-        let name = entry.file_name().into_string().unwrap();
-        if !except.contains(&name.as_str()) {
-            std::fs::copy(entry.path(), dir.path().join(&name)).unwrap();
-        }
-    }
+    copy_except(&fixture("tiny").join("additional"), dir.path(), except);
     Model::build(&dataset_with("tiny", Some(dir.path())))
 }
 
-/// `tiny` with no additional source at all.
+/// `tiny` with nothing but what is required: no run record, no additional source.
 pub fn tiny_bare() -> Model {
-    Model::build(&dataset_with("tiny", None))
+    Model::build(&tiny_unrecorded(None))
 }

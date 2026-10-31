@@ -1,0 +1,12 @@
+{
+  "market_values": {
+    "date": "2025-06-30",
+    "currency": "EUR"
+  },
+  "grants": {
+    "formats_repo": {
+      "version": "v0.1.0",
+      "collected_at": "2026-10-20T07:04:00Z"
+    }
+  }
+}

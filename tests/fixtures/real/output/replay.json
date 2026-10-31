@@ -1,0 +1,159 @@
+{
+  "schema": "v1",
+  "generated_at": "2025-10-05T11:58:00Z",
+  "verdict": "identical",
+  "inputs": {
+    "same": true,
+    "engine": {
+      "recorded_version": "0.0.0-fixture",
+      "version": "0.0.0-fixture",
+      "differing": []
+    },
+    "formats_repo": {
+      "recorded_version": "v0.1.0",
+      "version": "v0.1.0",
+      "differing": []
+    },
+    "input_db": {
+      "recorded_version": "v0.0.1",
+      "version": "v0.0.1",
+      "differing": []
+    },
+    "pymupdf": {
+      "recorded": "1.27.2.3",
+      "current": "1.27.2.3"
+    },
+    "documents": [
+      {
+        "job": 0,
+        "name": "MEDIOLANUM-EN24",
+        "source": "MEDIOLANUM-EN24.pdf",
+        "sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+        "check": "found"
+      }
+    ]
+  },
+  "results": {
+    "same": true,
+    "replayed": 1,
+    "jobs": [],
+    "outputs": {
+      "same": 9,
+      "different": [],
+      "missing": [],
+      "extra": []
+    }
+  },
+  "record": {
+    "schema": "v3",
+    "generated_at": "2025-10-05T11:58:00Z",
+    "duration_s": 1.5,
+    "engine": {
+      "version": "0.0.0-fixture",
+      "api_version": "1.0",
+      "modified": false,
+      "fingerprints": {
+        "declared": {
+          "core": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "dependencies": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "plugin_api": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "computed": {
+          "core": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "dependencies": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "plugin_api": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "build_profile": "release",
+      "python": "3.12.0",
+      "pymupdf": "1.27.2.3",
+      "platform": {
+        "os": "linux",
+        "arch": "x86_64"
+      }
+    },
+    "formats_repo": {
+      "url": "https://github.com/example/analysis_finance_reports_formats",
+      "description": "fixture formats repository",
+      "version": "v0.1.0",
+      "requires_api": "1.0",
+      "validation_sha256": "2f1543dd5c86b7806daed51e61a3b310960819d2b94bf8e4d16b8b3495d7f762",
+      "modified": false,
+      "fingerprints": {
+        "declared": {
+          "content": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "metadata": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "tests": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "computed": {
+          "content": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "metadata": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "tests": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      }
+    },
+    "input_db": {
+      "url": null,
+      "description": "freeports-backend test fixture (formats repository test input-db)",
+      "version": "v0.0.1",
+      "modified": false,
+      "fingerprints": {
+        "declared": {
+          "companies": "e6b91ed494c6cc686468b12108391eaab5e8bb464d6fce6fd048633de56accac",
+          "lists": "3e149e12579bfe516bd23f5371a6c4323219c9dfa80f8a42a36caab1a9df1eaa"
+        },
+        "computed": {
+          "companies": "e6b91ed494c6cc686468b12108391eaab5e8bb464d6fce6fd048633de56accac",
+          "lists": "3e149e12579bfe516bd23f5371a6c4323219c9dfa80f8a42a36caab1a9df1eaa"
+        }
+      }
+    },
+    "configuration": {
+      "out_profile": "regular",
+      "out_flags": {
+        "separate_out": false,
+        "archive": false
+      },
+      "non_functional": {
+        "parallelism": {
+          "jobs": "auto",
+          "pages": "auto"
+        },
+        "verbosity": "info",
+        "save_pdf": false
+      }
+    },
+    "jobs": [
+      {
+        "index": 0,
+        "status": "succeeded",
+        "configured_format": "MEDIOLANUM-EN24",
+        "format": "MEDIOLANUM-EN24",
+        "format_origin": "configuration",
+        "target_lists": [
+          "TEST"
+        ],
+        "documents": [
+          {
+            "name": "MEDIOLANUM-EN24",
+            "source": "MEDIOLANUM-EN24.pdf",
+            "sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+            "size": 1000,
+            "status": "read"
+          }
+        ]
+      }
+    ],
+    "outputs": {
+      "assets_managers.csv": "f3c433de52cfec57bc8bfc288cc5fd57feac004786ebc1c7b63a7497ad4831c7",
+      "funds.csv": "a261ad7a4928048a73b67f9e788a8ae74ead870e472836f29fa320610f0acb77",
+      "funds_assets.csv": "b2a9e2b184dc3edbdce367da5e0d99e6212167fc07ea3481298ceb1c0f899b7a",
+      "funds_change_name.csv": "fb92c7a8debf056d7a4bf3111988be1c981d7c1b65c0f30aa77fccf0bf0613d2",
+      "funds_esg_indicators.csv": "81db0e5a73a438cbf827036798d91fdcff0e29a64d767e6b6cc7cb863bc3a6ce",
+      "funds_sfdr_classification.csv": "595917539cd96498dfd83e65aa660bb0743ad80165c0337afe889b5677846d51",
+      "investments.csv": "b8de0ac8eed00bcdd23591439461ce2a8a933bb393e0890ada36c9534ef43cbc",
+      "investments_add_infos.yaml": "b2a4d5bfb4a8f15ebf0051dd9d82761431e59939242bb16fd187ee62e1ec7d39",
+      "investments_managers_to_funds.csv": "d31a951c7eb108276561ad55f4e311cebfa2a894be5f929567df3852f31ef8bf"
+    }
+  }
+}

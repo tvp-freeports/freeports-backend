@@ -18,9 +18,18 @@ fn fixtures() -> PathBuf {
 
 async fn node_with(fixture: &str, additional: Option<PathBuf>, options: Options) -> String {
     let f = fixtures().join(fixture);
+    node_on(f.join("output"), f.join("input-db"), additional, options).await
+}
+
+async fn node_on(
+    output: PathBuf,
+    input_db: PathBuf,
+    additional: Option<PathBuf>,
+    options: Options,
+) -> String {
     let sources = Sources {
-        output: SourceLocation::LocalDir(f.join("output")),
-        input_db: SourceLocation::LocalDir(f.join("input-db")),
+        output: SourceLocation::LocalDir(output),
+        input_db: SourceLocation::LocalDir(input_db),
         additional: additional.map(SourceLocation::LocalDir),
     };
     let data = dataset::load(&sources).await.unwrap();
@@ -36,8 +45,18 @@ async fn node(fixture: &str) -> String {
     node_with(fixture, Some(additional), Options::default()).await
 }
 
+/// `tiny` with nothing but what is required: no run record, no additional source.
 async fn bare() -> String {
-    node_with("tiny", None, Options::default()).await
+    let output = tempfile::tempdir().unwrap();
+    for entry in std::fs::read_dir(fixtures().join("tiny/output")).unwrap() {
+        let entry = entry.unwrap();
+        if entry.file_name() != "run.json" {
+            std::fs::copy(entry.path(), output.path().join(entry.file_name())).unwrap();
+        }
+    }
+    // The node reads everything at startup: the copy may go once it serves.
+    let input_db = fixtures().join("tiny/input-db");
+    node_on(output.path().to_owned(), input_db, None, Options::default()).await
 }
 
 async fn orphans() -> String {
@@ -153,14 +172,32 @@ mod traceability {
         );
         assert_eq!(t["formats_repo"]["version"], "v0.1.0");
         assert_eq!(t["input_db"]["version"], "v1.0.0");
-        assert_eq!(t["input_db"]["consistent"], true);
-        assert_eq!(t["freeports_version"], "0.0.0-fixture");
-        assert_eq!(t["additional_files"]["run.json"], true);
-        // `tiny` leaves one holding without an adjusted value on purpose.
+        assert_eq!(t["input_db"]["consistency"], "verified");
+        assert_eq!(t["engine"]["version"], "0.0.0-fixture");
+        assert_eq!(t["formats_repo"]["requires_api"], "1.0");
+        assert_eq!(t["outputs_verified"].as_array().unwrap().len(), 9);
+        assert_eq!(t["signatures"][0]["role"], "production");
+        assert_eq!(t["signatures"][1]["role"], "replication");
+        assert_eq!(t["signatures"][1]["verdict"], "identical");
+        assert_eq!(t["signatures"][1]["signer"]["name"], "Fixture Replicator");
+        assert_eq!(t["signatures"][1]["methodology"]["origin"], "internal");
+        assert_eq!(t["additional_files"]["additional.json"], true);
+        assert_eq!(t["grants"][0]["part"], "formats_repo");
+        assert_eq!(t["grants"][0]["consistency"], "declared");
+        assert_eq!(t["grants"][1]["part"], "output");
+        assert_eq!(t["grants"][1]["consistency"], "verified");
+        assert_eq!(t["grants"][1]["version"], Value::Null);
+        // `tiny`'s grants have a changed file, and one holding has no adjusted value, on purpose.
         let warnings = t["warnings"].as_array().unwrap();
-        assert_eq!(warnings.len(), 1);
+        assert_eq!(warnings.len(), 2);
         assert!(
             warnings[0]
+                .as_str()
+                .unwrap()
+                .contains("grants/formats_repo.json")
+        );
+        assert!(
+            warnings[1]
                 .as_str()
                 .unwrap()
                 .contains("adjusted_values.csv")
@@ -172,10 +209,13 @@ mod traceability {
                 "recorded",
                 "target_lists",
                 "market_values",
+                "engine",
                 "formats_repo",
                 "input_db",
-                "freeports_version",
+                "outputs_verified",
                 "generated_at",
+                "signatures",
+                "grants",
                 "sources",
                 "additional_files",
                 "warnings"
@@ -190,7 +230,10 @@ mod traceability {
         assert_eq!(t["recorded"], false);
         assert_eq!(t["market_values"], Value::Null);
         assert_eq!(t["formats_repo"], Value::Null);
-        assert_eq!(t["input_db"]["consistent"], Value::Null);
+        assert_eq!(t["engine"], Value::Null);
+        assert_eq!(t["input_db"]["consistency"], Value::Null);
+        assert_eq!(t["signatures"], serde_json::json!([]));
+        assert_eq!(t["outputs_verified"], serde_json::json!([]));
         assert_eq!(t["sources"]["additional"], Value::Null);
         assert_eq!(t["target_lists"].as_array().unwrap().len(), 3);
     }
@@ -213,6 +256,89 @@ mod traceability {
         let base = orphans().await;
         let t = ok_json(&base, "/traceability").await;
         assert!(!t["warnings"].as_array().unwrap().is_empty());
+    }
+
+    #[tokio::test]
+    async fn a_signature_shows_the_hash_of_the_text_the_record_carries() {
+        let base = node("tiny").await;
+        let t = ok_json(&base, "/traceability").await;
+        let methodology = &t["signatures"][0]["methodology"];
+        assert_eq!(methodology["carried_sha256"].as_str().unwrap().len(), 64);
+        assert_eq!(methodology["carried_sha256"], methodology["sha256"]);
+    }
+}
+
+mod grants {
+    use super::*;
+
+    #[tokio::test]
+    async fn the_index_and_each_part() {
+        let base = node("real").await;
+        let index = ok_json(&base, "/grants").await;
+        assert_eq!(index["data"][0]["part"], "formats_repo");
+        assert_eq!(index["data"][0]["consistency"], "verified");
+        assert_eq!(index["data"][0]["totals"]["grants"], 519);
+        let view = ok_json(&base, "/grants/formats_repo").await;
+        assert_eq!(view["summary"], index["data"][0]);
+        assert_eq!(view["grants"].as_array().unwrap().len(), 519);
+        assert!(view.get("repository").is_none() && view.get("sources").is_none());
+    }
+
+    #[tokio::test]
+    async fn the_output_has_the_documents_of_the_record() {
+        let base = node("tiny").await;
+        let view = ok_json(&base, "/grants/output").await;
+        assert_eq!(view["summary"]["part"], "output");
+        assert_eq!(view["summary"]["version"], Value::Null);
+        assert_eq!(view["summary"]["consistency"], "verified");
+        assert_eq!(view["summary"]["totals"]["grants"], 2);
+        let producer = &view["contributors"][0];
+        assert_eq!(producer["location"]["keys"][2], "fixture_producer");
+        assert!(producer["signed_at"].is_string());
+        let production = &view["methodologies"][0];
+        assert_eq!(production["name"], "run production");
+        assert_eq!(production["origin"], "internal");
+        assert_eq!(
+            production["location"],
+            "run.json › methodologies › run_production"
+        );
+        assert_eq!(view["grants"][0]["path"], "run.json");
+    }
+
+    #[tokio::test]
+    async fn no_local_path_is_served() {
+        let base = node("tiny").await;
+        let body = reqwest::get(format!("{base}/grants/formats_repo"))
+            .await
+            .unwrap()
+            .text()
+            .await
+            .unwrap();
+        assert!(!body.contains("/home/"), "{body}");
+    }
+
+    #[tokio::test]
+    async fn a_part_not_served_is_404() {
+        let base = node("tiny").await;
+        for part in ["engine", "website"] {
+            let response = reqwest::get(format!("{base}/grants/{part}")).await.unwrap();
+            assert_eq!(response.status(), StatusCode::NOT_FOUND, "{part}");
+            let body: Value = response.json().await.unwrap();
+            assert!(body["error"].as_str().unwrap().contains("formats_repo"));
+        }
+    }
+
+    #[tokio::test]
+    async fn a_node_without_grants_says_so() {
+        let base = bare().await;
+        assert_eq!(
+            ok_json(&base, "/grants").await["data"],
+            serde_json::json!([])
+        );
+        assert!(
+            text(&page(&base).await)
+                .contains("not on this node: the additional source has no grants")
+        );
     }
 }
 
@@ -393,8 +519,9 @@ mod root_page {
             ),
             "{text}"
         );
-        assert!(text.contains("not on this node: run.json is not in the additional source"));
-        assert!(text.contains("No run.json"));
+        assert!(text.contains("not on this node: run.json is not in the output source"));
+        assert!(text.contains("not on this node: additional.json is not in the additional source"));
+        assert!(text.contains("No run.json in the output"));
     }
 
     #[tokio::test]
@@ -419,7 +546,14 @@ mod root_page {
         assert!(text.contains(&format!("freeports-backend {}", env!("CARGO_PKG_VERSION"))));
         assert!(text.contains("Up for "));
         assert!(text.contains("tiny fixture formats v0.1.0"));
-        assert!(text.contains("freeports-backend tiny fixture v1.0.0 — the one the run used"));
+        assert!(text.contains(
+            "freeports-backend tiny fixture v1.0.0 — the one the run used, verified by its files"
+        ));
+        assert!(text.contains("freeports 0.0.0-fixture, plugin API 1.0"));
+        assert!(text.contains("9 files identical to the ones the run wrote"));
+        assert!(
+            text.contains("replication by Fixture Replicator <replicator@example.org> (identical)")
+        );
         assert!(html.contains("href=\"openapi.json\""));
         let index = ok_json(&base, "/data").await;
         for table in index["tables"].as_array().unwrap() {
@@ -454,9 +588,9 @@ mod root_page {
         let base = node("tiny").await;
         let text = text(&page(&base).await);
         assert!(
-            text.contains("/data/input-db/company_to_list?List name=eq.L1&select=Company name")
+            text.contains("/data/input-db/company_to_list?list_name=eq.L1&select=company_name")
         );
-        assert!(text.contains("/data/output/investments?Fund ID=eq.1&order=Market value.desc"));
+        assert!(text.contains("/data/output/investments?fund_id=eq.1&order=market_value.desc"));
     }
 
     #[tokio::test]

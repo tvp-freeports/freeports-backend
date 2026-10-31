@@ -1,6 +1,7 @@
 //! The HTTP surface of the node (`docs/api.md`).
 
 pub(crate) mod data;
+pub(crate) mod grants;
 pub(crate) mod node;
 pub(crate) mod views;
 
@@ -58,6 +59,8 @@ pub fn app(dataset: Arc<Dataset>, options: &Options) -> Router {
         .route("/health", get(node::health))
         .route("/openapi.json", get(node::openapi))
         .route("/traceability", get(node::traceability))
+        .route("/grants", get(grants::index))
+        .route("/grants/{part}", get(grants::part))
         .route("/lists", get(views::lists))
         .route("/reports", get(views::reports))
         .route("/funds", get(views::funds))
@@ -73,7 +76,12 @@ pub fn app(dataset: Arc<Dataset>, options: &Options) -> Router {
         .route("/data/output/{name}", get(data::output_table))
         .route("/data/additional/{name}", get(data::additional_table))
         .route("/data/input-db/{name}", get(data::input_db_table))
-        .route("/data/additional/run", get(data::run_document))
+        .route("/data/output/run", get(data::run_document))
+        .route("/data/output/replay", get(data::replay_document))
+        .route(
+            "/data/additional/additional",
+            get(data::additional_document),
+        )
         .route("/data/input-db/metadata", get(data::metadata_document))
         .route("/data/{class}/{name}", get(data::unknown_class))
         .with_state(state)

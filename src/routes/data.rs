@@ -9,14 +9,15 @@ use axum_extra::extract::QueryRejection;
 use serde_json::{Value, json};
 
 use super::AppState;
-use crate::catalog::{self, Class, METADATA_FILE, RUN_FILE};
+use crate::catalog::{self, ADDITIONAL_FILE, Class, METADATA_FILE, REPLAY_FILE, RUN_FILE};
 use crate::error::{ApiError, ErrorBody};
 use crate::query::{self, ApplyError, Tables, type_name};
 use crate::render;
 
 /// The documents of the catalogue, served as JSON under these names.
-const DOCUMENTS: [(Class, &str, &str); 2] = [
-    (Class::Additional, "run", RUN_FILE),
+const DOCUMENTS: [(Class, &str, &str); 3] = [
+    (Class::Output, "run", RUN_FILE),
+    (Class::Additional, "additional", ADDITIONAL_FILE),
     (Class::InputDb, "metadata", METADATA_FILE),
 ];
 
@@ -29,10 +30,17 @@ pub async fn index(State(state): State<AppState>) -> Json<Value> {
         .iter()
         .map(|((class, name), table)| {
             let columns: Vec<Value> = table
-                .frame
+                .api
                 .schema()
                 .iter()
-                .map(|(column, dtype)| json!({ "name": column.as_str(), "type": type_name(dtype) }))
+                .zip(table.frame.get_column_names())
+                .map(|((name, dtype), header)| {
+                    json!({
+                        "name": name.as_str(),
+                        "header": header.as_str(),
+                        "type": type_name(dtype),
+                    })
+                })
                 .collect();
             json!({
                 "class": class.segment(),
@@ -66,7 +74,8 @@ fn document<'a>(
     name: &str,
 ) -> Option<&'a crate::dataset::Document> {
     match (class, name) {
-        (Class::Additional, "run") => dataset.run_document.as_ref(),
+        (Class::Output, "run") => dataset.run_document.as_ref(),
+        (Class::Additional, "additional") => dataset.additional_document.as_ref(),
         (Class::InputDb, "metadata") => Some(&dataset.metadata_document),
         _ => None,
     }
@@ -152,15 +161,48 @@ pub async fn input_db_table(
     table(state, Class::InputDb, name, params, headers).await
 }
 
-/// `run.json` exactly as recorded, as JSON.
-#[utoipa::path(get, path = "/data/additional/run", tag = "data",
+/// `run.json` exactly as recorded, signatures included, as JSON.
+#[utoipa::path(get, path = "/data/output/run", tag = "data",
     responses((status = 200, body = Object), (status = 400, body = ErrorBody),
-        (status = 404, description = "`run.json` is not in the additional source", body = ErrorBody)))]
+        (status = 404, description = "`run.json` is not in the output source", body = ErrorBody)))]
 pub async fn run_document(
     State(state): State<AppState>,
     params: Params,
 ) -> Result<Response, ApiError> {
-    serve_document(&state, Class::Additional, "run", params)
+    serve_document(&state, Class::Output, "run", params)
+}
+
+/// `replay.json`, the report of a replay of the run, byte for byte: a forced replication grants
+/// it beside the record, by its hash. Not in the index, since the node reads nothing in it.
+#[utoipa::path(get, path = "/data/output/replay", tag = "data",
+    responses((status = 200, body = Object), (status = 400, body = ErrorBody),
+        (status = 404, description = "`replay.json` is not in the output source", body = ErrorBody)))]
+pub async fn replay_document(
+    State(state): State<AppState>,
+    params: Params,
+) -> Result<Response, ApiError> {
+    no_parameters(params, Class::Output, "replay")?;
+    match &state.dataset.replay_document {
+        Some(replay) => Ok((
+            [(header::CONTENT_TYPE, "application/json")],
+            replay.bytes.clone(),
+        )
+            .into_response()),
+        None => Err(ApiError::not_found(format!(
+            "`{REPLAY_FILE}` is not in the output source"
+        ))),
+    }
+}
+
+/// `additional.json` of the additional source, as JSON.
+#[utoipa::path(get, path = "/data/additional/additional", tag = "data",
+    responses((status = 200, body = Object), (status = 400, body = ErrorBody),
+        (status = 404, description = "`additional.json` is not in the additional source", body = ErrorBody)))]
+pub async fn additional_document(
+    State(state): State<AppState>,
+    params: Params,
+) -> Result<Response, ApiError> {
+    serve_document(&state, Class::Additional, "additional", params)
 }
 
 /// `metadata.yaml` of the input database, as JSON.
@@ -187,12 +229,7 @@ fn serve_document(
     name: &str,
     params: Params,
 ) -> Result<Response, ApiError> {
-    let Query(params) = params.map_err(|e| ApiError::bad_request(e.body_text()))?;
-    if !params.is_empty() {
-        return Err(ApiError::bad_request(format!(
-            "`/data/{class}/{name}` is a document, not a table: it takes no parameters"
-        )));
-    }
+    no_parameters(params, class, name)?;
     let (_, _, file) = DOCUMENTS
         .iter()
         .find(|(c, n, _)| *c == class && *n == name)
@@ -202,6 +239,17 @@ fn serve_document(
         None => Err(ApiError::not_found(format!(
             "`{file}` is not in the {class} source"
         ))),
+    }
+}
+
+fn no_parameters(params: Params, class: Class, name: &str) -> Result<(), ApiError> {
+    let Query(params) = params.map_err(|e| ApiError::bad_request(e.body_text()))?;
+    if params.is_empty() {
+        Ok(())
+    } else {
+        Err(ApiError::bad_request(format!(
+            "`/data/{class}/{name}` is a document, not a table: it takes no parameters"
+        )))
     }
 }
 
@@ -229,10 +277,14 @@ async fn table(
 
     let plan = query::parse(&params).map_err(|e| ApiError::bad_request(e.0))?;
     let csv = wants_csv(&headers);
+    let file_headers = csv.then(|| {
+        let joined = plan.joins.iter().map(|j| (j.class, j.table.as_str()));
+        file_headers(&dataset, (class, &name), joined)
+    });
     let offset = plan.offset;
     let worker = dataset.clone();
     let answer = tokio::task::spawn_blocking(move || {
-        let base = worker.table(class, &name).expect("checked above");
+        let base = worker.api_table(class, &name).expect("checked above");
         plan.apply(base, worker.as_ref())
     })
     .await
@@ -244,7 +296,21 @@ async fn table(
 
     let range = content_range(offset, answer.frame.height(), answer.total);
     let mut frame = answer.frame;
-    let mut response = if csv {
+    let mut response = if let Some(file_headers) = file_headers {
+        // The CSV carries the files' own headers: an unfiltered table is the source file again.
+        let names: Vec<String> = frame
+            .get_column_names()
+            .iter()
+            .map(|n| {
+                file_headers
+                    .get(n.as_str())
+                    .cloned()
+                    .unwrap_or_else(|| n.to_string())
+            })
+            .collect();
+        frame
+            .set_column_names(&names)
+            .map_err(|e| ApiError::internal(format!("cannot write CSV: {e}")))?;
         let bytes = render::frame_to_csv(&mut frame)
             .map_err(|e| ApiError::internal(format!("cannot write CSV: {e}")))?;
         ([(header::CONTENT_TYPE, "text/csv; charset=utf-8")], bytes).into_response()
@@ -256,6 +322,40 @@ async fn table(
         HeaderValue::from_str(&range).expect("digits, `-`, `*` and `/`"),
     );
     Ok(response)
+}
+
+/// The file header of every column a query on `base` and the `joined` tables can return, by its
+/// name under `/data`; a joined column renamed `<table>.<name>` maps to `<table>.<header>`.
+/// Aliases and aggregates are not in it and keep their names.
+fn file_headers<'a>(
+    dataset: &crate::dataset::Dataset,
+    base: (Class, &'a str),
+    joined: impl Iterator<Item = (Class, &'a str)>,
+) -> std::collections::HashMap<String, String> {
+    let mut map = std::collections::HashMap::new();
+    let pairs = |class, name| {
+        dataset
+            .tables
+            .get(&(class, name))
+            .into_iter()
+            .flat_map(|t| {
+                t.api
+                    .get_column_names()
+                    .into_iter()
+                    .zip(t.frame.get_column_names())
+            })
+            .map(|(api, header)| (api.to_string(), header.to_string()))
+            .collect::<Vec<_>>()
+    };
+    for (class, name) in joined {
+        for (api, header) in pairs(class, name) {
+            map.insert(format!("{name}.{api}"), format!("{name}.{header}"));
+            map.entry(api).or_insert(header);
+        }
+    }
+    // The base table's own columns win over a joined column of the same name.
+    map.extend(pairs(base.0, base.1));
+    map
 }
 
 /// CSV when the client asks for `text/csv`, as in PostgREST; JSON otherwise.

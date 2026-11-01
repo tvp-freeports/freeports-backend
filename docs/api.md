@@ -207,7 +207,7 @@ documentation says why it matters). A node shows the grants of the parts its dep
   "part": "formats_repo", "version": "v0.1.0", "collected_at": "2026-10-20T07:04:00Z",
   "consistency": "verified", "status": "passing",
   "totals": { "contributors": 1, "methodologies": 1, "grants": 519, "files": 519 },
-  "coverage": { "candidates": 896, "granted": 519, "ratio": 0.579 },
+  "coverage": { "candidates": 896, "granted": 519 },
   "contributors": ["…"], "methodologies": ["basic check"], "not_holding": 0
 } ] }
 ```
@@ -217,8 +217,9 @@ summary plus the whole model: `general_methodology`, `contributors` (one per val
 where it is, key, signature and when it was made, version, whether it counts), `methodologies`
 (name, published URI, hash, `origin`, declared paths with their glosses, adoptions, candidates),
 and every `grant` (path, recorded hash, methodology, contributor, `state`
-`current`/`changed`/`missing`, `in_scope`). A methodology's `origin` is where `collect` read its
-text: `internal` when the part carries it itself — then `location` says where in it, such as
+`current`/`changed`/`missing`, `in_scope`, `verdict` `holds`/`fails`/`unknown`). `coverage.granted`
+counts the candidates with a grant that holds. A methodology's `origin` is where `collect` read its
+text: `internal` when the part carries it itself — then `uri` says where in it, such as
 `run.json › methodologies › run_production` — or `network`, `cache`, `local`. The output has no
 `version` (`null`); its documents are inside `run.json`, so their `location` is that file and the
 keys under it (`validation`, `documents`, the document's key).
@@ -234,7 +235,7 @@ keys under it (`validation`, `documents`, the document's key).
   `run.json` carries, and refuse to start otherwise.
 - **No local path.** The collect output carries the deployer's paths (`repository.root`,
   `sources`, a page read from a file): they are not served, and the file is not under `/data`. A
-  methodology's `uri` is kept only when it is published over HTTP.
+  methodology's `uri` is kept only when it is published over HTTP or names a place in the part.
 
 ## Data: tables and documents as read
 

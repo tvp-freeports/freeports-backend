@@ -93,7 +93,6 @@ pub struct Model {
     pub methodologies: Vec<GrantMethodology>,
     pub grants: Vec<Grant>,
     pub coverage: GrantCoverage,
-    pub totals: GrantTotals,
     /// `passing`, `failing` or `inconclusive`, as `collect` concluded.
     pub status: String,
 }
@@ -129,9 +128,9 @@ pub struct Contributor {
     /// The document, relative to the part's root; inside a container, `<file> › <key>`.
     pub document: String,
     pub location: Location,
-    /// `valid` when the document has the protocol's shape.
+    /// `valid` when the document has the protocol's shape, else `invalid`.
     pub schema: String,
-    /// `valid`, `invalid`, `unsigned`, … — as the deployer's keyring found it.
+    /// `valid`, `invalid` or `missing` — as the deployer's keyring found it.
     pub signature: String,
     /// What the deployer's keyring said of the signing key: `valid`, `expired`, `revoked`, `null`
     /// when it did not have it.
@@ -143,11 +142,11 @@ pub struct Contributor {
     /// When the signature was made (RFC 3339), when it could be told.
     #[serde(default)]
     pub signed_at: Option<String>,
-    /// `current`, or `stale` when the document states an older general methodology.
+    /// `current`; `stale` when the document states another general methodology than the one read;
+    /// `unknown` when that text could not be reached.
     pub version: String,
-    /// Whether its grants count: a valid signature and a current version.
+    /// Whether its grants count: a valid schema, a valid signature and a version not `stale`.
     pub counted: bool,
-    pub grants: u64,
     /// The names of the methodologies it adopts.
     pub methodologies: Vec<String>,
 }
@@ -155,29 +154,21 @@ pub struct Contributor {
 #[derive(Debug, Clone, PartialEq, Deserialize, Serialize, ToSchema)]
 pub struct GrantMethodology {
     pub name: String,
-    /// Whether the paths it declares cover no file at all; `null` when it declares none.
-    pub matches_nothing: Option<bool>,
     pub state: String,
-    /// Where the text is published; `null` when it was read from the deployer's own files.
+    /// Where the text is published, or where the part carries it
+    /// (`run.json › methodologies › run_production`); `null` when it was read from the deployer's
+    /// own files.
     pub uri: Option<String>,
     pub sha256: Option<String>,
     /// `internal` (a text the part carries itself, read before any source), `network`, `cache`
     /// or `local`: where `collect` read it.
     pub origin: Option<String>,
-    /// Where a text the part carries is in it (`run.json › methodologies › run_production`);
-    /// `null` for any other origin, whose location is one of the deployer's paths or the `uri`.
-    #[serde(default)]
-    pub location: Option<String>,
-    /// Whether the page declares the paths its grants may cover.
-    #[serde(default)]
-    pub declares_paths: Option<bool>,
     /// The paths it declares, each with its author's gloss.
     #[serde(default)]
     pub patterns: Vec<Pattern>,
     /// Who adopted which version of the text.
     #[serde(default)]
     pub adoptions: Vec<Adoption>,
-    pub grants: u64,
     /// Of the files its declared paths cover, how many are granted under it.
     #[serde(default)]
     pub coverage: Option<GrantCoverage>,
@@ -199,7 +190,8 @@ pub struct Adoption {
     pub document: String,
     /// The hash of the text the contributor adopted.
     pub sha256: Option<String>,
-    /// `current`, or `changed` when the published text is no longer the one adopted.
+    /// `current`; `changed` when the published text is no longer the one adopted; `unknown` when
+    /// it could not be read.
     pub state: String,
 }
 
@@ -218,17 +210,19 @@ pub struct Grant {
     /// Whether the file is among the paths the methodology declares; `null` when that could not
     /// be looked at.
     pub in_scope: Option<bool>,
+    /// `holds`, `fails` or `unknown`: whether the grant stands, as `collect` concluded.
+    pub verdict: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Deserialize, Serialize, ToSchema)]
 pub struct GrantCoverage {
     pub candidates: u64,
+    /// How many of them have a grant that holds.
     pub granted: u64,
-    /// `granted / candidates`; `null` without candidates.
-    pub ratio: Option<f64>,
 }
 
-#[derive(Debug, Clone, PartialEq, Deserialize, Serialize, ToSchema)]
+/// What a summary counts of the model, so that it can be read without the model.
+#[derive(Debug, Clone, PartialEq, Serialize, ToSchema)]
 pub struct GrantTotals {
     pub contributors: u64,
     pub methodologies: u64,
@@ -280,9 +274,9 @@ pub fn parse(bytes: &[u8]) -> Result<Model, String> {
         published(&mut page.uri);
     }
     for methodology in &mut model.methodologies {
-        published(&mut methodology.uri);
+        // A text the part carries is named by its place in the part, which is no deployer's path.
         if methodology.origin.as_deref() != Some("internal") {
-            methodology.location = None;
+            published(&mut methodology.uri);
         }
     }
     Ok(model)
@@ -566,7 +560,18 @@ impl Grants {
             collected_at: self.declaration.collected_at.clone(),
             consistency: self.binding.map(Binding::name),
             status: self.model.status.clone(),
-            totals: self.model.totals.clone(),
+            totals: GrantTotals {
+                contributors: self.model.contributors.len() as u64,
+                methodologies: self.model.methodologies.len() as u64,
+                grants: self.model.grants.len() as u64,
+                files: self
+                    .model
+                    .grants
+                    .iter()
+                    .map(|g| g.path.as_str())
+                    .collect::<BTreeSet<_>>()
+                    .len() as u64,
+            },
             coverage: self.model.coverage.clone(),
             contributors: self
                 .model
@@ -655,7 +660,7 @@ mod tests {
             assert_eq!(production.name, "run production");
             assert_eq!(production.origin.as_deref(), Some("internal"));
             assert_eq!(
-                production.location.as_deref(),
+                production.uri.as_deref(),
                 Some("run.json › methodologies › run_production")
             );
             assert_eq!(
@@ -666,9 +671,34 @@ mod tests {
         }
 
         #[test]
-        fn the_location_of_a_text_read_from_the_deployers_files_is_not_kept() {
+        fn a_grant_says_whether_it_holds() {
             let m = model("tiny");
-            assert!(m.methodologies.iter().all(|m| m.location.is_none()));
+            assert!(m.grants.iter().any(|g| g.verdict == "holds"));
+            assert!(m.grants.iter().any(|g| g.verdict == "fails"));
+        }
+
+        #[test]
+        fn a_summary_counts_the_model() {
+            let m = output_model();
+            let grants = Grants {
+                part: Part::Output,
+                declaration: Declaration {
+                    version: None,
+                    collected_at: "2026-10-20T07:04:00Z".into(),
+                },
+                model: m,
+                binding: None,
+            };
+            let totals = grants.summary().totals;
+            assert_eq!(
+                (
+                    totals.contributors,
+                    totals.methodologies,
+                    totals.grants,
+                    totals.files
+                ),
+                (2, 3, 2, 1)
+            );
         }
 
         #[test]
@@ -692,8 +722,7 @@ mod tests {
         #[test]
         fn unknown_fields_are_ignored_and_missing_ones_refused() {
             let text = r#"{"contributors": [], "methodologies": [], "grants": [], "status": "passing",
-                "coverage": {"candidates": 0, "granted": 0, "ratio": null},
-                "totals": {"contributors": 0, "methodologies": 0, "grants": 0, "files": 0},
+                "coverage": {"candidates": 0, "granted": 0},
                 "general_methodology": null, "later": 1}"#;
             assert!(parse(text.as_bytes()).is_ok());
             assert!(parse(br#"{"contributors": []}"#).is_err());

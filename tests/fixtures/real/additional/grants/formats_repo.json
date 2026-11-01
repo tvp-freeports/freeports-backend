@@ -1,10 +1,8 @@
 {
   "repository": {
     "root": "/home/deployer/analysis_finance_reports_formats",
-    "name": "analysis_finance_reports_formats",
     "kind": "folder",
-    "container": "validation",
-    "key": "validation"
+    "container": "validation"
   },
   "sources": [
     "https://docs.freeports.org/en/stable/_sources/validation/*.rst.txt"
@@ -32,7 +30,6 @@
       "signed_at": "2026-10-25T12:59:39Z",
       "version": "current",
       "counted": true,
-      "grants": 519,
       "methodologies": [
         "basic check"
       ]
@@ -45,7 +42,6 @@
       "uri": "https://docs.freeports.org/en/stable/_sources/validation/methodologies/basic_check.rst.txt",
       "sha256": "2ca6cb2c718e9bacdadaffb9dc1587910efd9590743ae4acee5b9b1dd2c4ec77",
       "origin": "network",
-      "declares_paths": true,
       "patterns": [
         {
           "pattern": "tests/formats/**/out/*.csv",
@@ -60,7 +56,6 @@
           "prose": "The per-page fixtures of the same suite: the blocks the extraction saw and the result it\nreached for one page. A basic check here means the page was classified as the fixture says, and\nthat a person confirmed it by eye against the report it came from."
         }
       ],
-      "matches_nothing": false,
       "adoptions": [
         {
           "contributor": "Oreste Sciacqualegni",
@@ -69,11 +64,9 @@
           "state": "current"
         }
       ],
-      "grants": 519,
       "coverage": {
         "candidates": 896,
-        "granted": 519,
-        "ratio": 0.5792410714285714
+        "granted": 519
       },
       "candidates": [
         "tests/formats/AMUNDI-EN24/out/assets_managers.csv",
@@ -983,7 +976,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/1/pages/investments/255-txt_blks.json",
@@ -992,7 +986,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/AMUNDI-EN24/out/assets_managers.csv",
@@ -1001,7 +996,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/AMUNDI-EN24/out/funds_assets.csv",
@@ -1010,7 +1006,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/AMUNDI-EN24/out/funds_change_name.csv",
@@ -1019,7 +1016,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/AMUNDI-EN24/out/funds.csv",
@@ -1028,7 +1026,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/AMUNDI-EN24/out/funds_esg_indicators.csv",
@@ -1037,7 +1036,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/AMUNDI-EN24/out/funds_sfdr_classification.csv",
@@ -1046,7 +1046,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/AMUNDI-EN24/out/investments_add_infos.yaml",
@@ -1055,7 +1056,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/AMUNDI-EN24/out/investments.csv",
@@ -1064,7 +1066,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/AMUNDI-EN24/out/investments_managers_to_funds.csv",
@@ -1073,7 +1076,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/AMUNDI-EN24/out/.log.csv",
@@ -1082,7 +1086,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/AMUNDI-EN24/pages/investments/44-pdf_blks.json",
@@ -1091,7 +1096,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/AMUNDI-EN24/pages/investments/44-results.json",
@@ -1100,7 +1106,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/AMUNDI-EN24/pages/investments/44-txt_blks.json",
@@ -1109,7 +1116,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/AMUNDI-IT24/out/assets_managers.csv",
@@ -1118,7 +1126,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/AMUNDI-IT24/out/funds_assets.csv",
@@ -1127,7 +1136,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/AMUNDI-IT24/out/funds_change_name.csv",
@@ -1136,7 +1146,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/AMUNDI-IT24/out/funds.csv",
@@ -1145,7 +1156,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/AMUNDI-IT24/out/funds_esg_indicators.csv",
@@ -1154,7 +1166,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/AMUNDI-IT24/out/funds_sfdr_classification.csv",
@@ -1163,7 +1176,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/AMUNDI-IT24/out/investments_add_infos.yaml",
@@ -1172,7 +1186,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/AMUNDI-IT24/out/investments.csv",
@@ -1181,7 +1196,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/AMUNDI-IT24/out/investments_managers_to_funds.csv",
@@ -1190,7 +1206,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/AMUNDI-IT24/out/.log.csv",
@@ -1199,7 +1216,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/AMUNDI-IT24/pages/investments/559-pdf_blks.json",
@@ -1208,7 +1226,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/AMUNDI-IT24/pages/investments/559-results.json",
@@ -1217,7 +1236,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/AMUNDI-IT24/pages/investments/559-txt_blks.json",
@@ -1226,7 +1246,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA-EN23/out/assets_managers.csv",
@@ -1235,7 +1256,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA-EN23/out/funds_assets.csv",
@@ -1244,7 +1266,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA-EN23/out/funds_change_name.csv",
@@ -1253,7 +1276,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA-EN23/out/funds.csv",
@@ -1262,7 +1286,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA-EN23/out/funds_esg_indicators.csv",
@@ -1271,7 +1296,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA-EN23/out/funds_sfdr_classification.csv",
@@ -1280,7 +1306,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA-EN23/out/investments_add_infos.yaml",
@@ -1289,7 +1316,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA-EN23/out/investments.csv",
@@ -1298,7 +1326,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA-EN23/out/investments_managers_to_funds.csv",
@@ -1307,7 +1336,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA-EN23/out/.log.csv",
@@ -1316,7 +1346,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA-EN23/pages/fund_assets/59-pdf_blks.json",
@@ -1325,7 +1356,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA-EN23/pages/fund_assets/59-results.json",
@@ -1334,7 +1366,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA-EN23/pages/fund_assets/59-txt_blks.json",
@@ -1343,7 +1376,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA-EN23/pages/fund_assets/filter_data.json",
@@ -1352,7 +1386,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA-EN23/pages/investments/545-pdf_blks.json",
@@ -1361,7 +1396,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA-EN23/pages/investments/545-results.json",
@@ -1370,7 +1406,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA-EN23/pages/investments/545-txt_blks.json",
@@ -1379,7 +1416,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA-EN23/pages/manco/6-pdf_blks.json",
@@ -1388,7 +1426,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA-EN23/pages/manco/6-results.json",
@@ -1397,7 +1436,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA-EN23/pages/manco/6-txt_blks.json",
@@ -1406,7 +1446,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA-EN23/pages/manco/filter_data.json",
@@ -1415,7 +1456,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA-EN23/pages/year_events/499-pdf_blks.json",
@@ -1424,7 +1466,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA-EN23/pages/year_events/499-results.json",
@@ -1433,7 +1476,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA-EN23/pages/year_events/499-txt_blks.json",
@@ -1442,7 +1486,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA-EN23/pages/year_events/filter_data.json",
@@ -1451,7 +1496,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/1/out/assets_managers.csv",
@@ -1460,7 +1506,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/1/out/funds_assets.csv",
@@ -1469,7 +1516,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/1/out/funds_change_name.csv",
@@ -1478,7 +1526,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/1/out/funds.csv",
@@ -1487,7 +1536,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/1/out/funds_esg_indicators.csv",
@@ -1496,7 +1546,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/1/out/funds_sfdr_classification.csv",
@@ -1505,7 +1556,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/1/out/investments_add_infos.yaml",
@@ -1514,7 +1566,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/1/out/investments.csv",
@@ -1523,7 +1576,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/1/out/investments_managers_to_funds.csv",
@@ -1532,7 +1586,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/1/out/.log.csv",
@@ -1541,7 +1596,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/1/pages/investments/1449-pdf_blks.json",
@@ -1550,7 +1606,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/1/pages/investments/1449-results.json",
@@ -1559,7 +1616,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/1/pages/investments/1449-txt_blks.json",
@@ -1568,7 +1626,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/2/out/assets_managers.csv",
@@ -1577,7 +1636,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/2/out/funds_assets.csv",
@@ -1586,7 +1646,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/2/out/funds_change_name.csv",
@@ -1595,7 +1656,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/2/out/funds.csv",
@@ -1604,7 +1666,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/2/out/funds_esg_indicators.csv",
@@ -1613,7 +1676,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/2/out/funds_sfdr_classification.csv",
@@ -1622,7 +1686,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/2/out/investments_add_infos.yaml",
@@ -1631,7 +1696,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/2/out/investments.csv",
@@ -1640,7 +1706,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/2/out/investments_managers_to_funds.csv",
@@ -1649,7 +1716,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/2/out/.log.csv",
@@ -1658,7 +1726,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/2/pages/investments/35-pdf_blks.json",
@@ -1667,7 +1736,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/2/pages/investments/35-results.json",
@@ -1676,7 +1746,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/2/pages/investments/35-txt_blks.json",
@@ -1685,7 +1756,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/3/out/assets_managers.csv",
@@ -1694,7 +1766,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/3/out/funds_assets.csv",
@@ -1703,7 +1776,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/3/out/funds_change_name.csv",
@@ -1712,7 +1786,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/3/out/funds.csv",
@@ -1721,7 +1796,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/3/out/funds_esg_indicators.csv",
@@ -1730,7 +1806,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/3/out/funds_sfdr_classification.csv",
@@ -1739,7 +1816,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/3/out/investments_add_infos.yaml",
@@ -1748,7 +1826,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/3/out/investments.csv",
@@ -1757,7 +1836,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/3/out/investments_managers_to_funds.csv",
@@ -1766,7 +1846,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/3/out/.log.csv",
@@ -1775,7 +1856,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/3/pages/investments/13-pdf_blks.json",
@@ -1784,7 +1866,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/3/pages/investments/13-results.json",
@@ -1793,7 +1876,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/3/pages/investments/13-txt_blks.json",
@@ -1802,7 +1886,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/4/out/assets_managers.csv",
@@ -1811,7 +1896,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/4/out/funds_assets.csv",
@@ -1820,7 +1906,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/4/out/funds_change_name.csv",
@@ -1829,7 +1916,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/4/out/funds.csv",
@@ -1838,7 +1926,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/4/out/funds_esg_indicators.csv",
@@ -1847,7 +1936,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/4/out/funds_sfdr_classification.csv",
@@ -1856,7 +1946,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/4/out/investments_add_infos.yaml",
@@ -1865,7 +1956,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/4/out/investments.csv",
@@ -1874,7 +1966,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/4/out/investments_managers_to_funds.csv",
@@ -1883,7 +1976,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/4/out/.log.csv",
@@ -1892,7 +1986,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/4/pages/investments/12-pdf_blks.json",
@@ -1901,7 +1996,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/4/pages/investments/12-results.json",
@@ -1910,7 +2006,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/4/pages/investments/12-txt_blks.json",
@@ -1919,7 +2016,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/5/pages/merges/13-pdf_blks.json",
@@ -1928,7 +2026,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/5/pages/merges/13-results.json",
@@ -1937,7 +2036,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/5/pages/merges/13-txt_blks.json",
@@ -1946,7 +2046,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/5/pages/merges/14-pdf_blks.json",
@@ -1955,7 +2056,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/5/pages/merges/14-results.json",
@@ -1964,7 +2066,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/5/pages/merges/14-txt_blks.json",
@@ -1973,7 +2076,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SGR-IT24/5/pages/merges/filter_data.json",
@@ -1982,7 +2086,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SICAV-EN24/out/assets_managers.csv",
@@ -1991,7 +2096,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SICAV-EN24/out/funds_assets.csv",
@@ -2000,7 +2106,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SICAV-EN24/out/funds_change_name.csv",
@@ -2009,7 +2116,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SICAV-EN24/out/funds.csv",
@@ -2018,7 +2126,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SICAV-EN24/out/funds_esg_indicators.csv",
@@ -2027,7 +2136,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SICAV-EN24/out/funds_sfdr_classification.csv",
@@ -2036,7 +2146,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SICAV-EN24/out/investments_add_infos.yaml",
@@ -2045,7 +2156,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SICAV-EN24/out/investments.csv",
@@ -2054,7 +2166,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SICAV-EN24/out/investments_managers_to_funds.csv",
@@ -2063,7 +2176,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SICAV-EN24/out/.log.csv",
@@ -2072,7 +2186,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SICAV-EN24/pages/investments/23-pdf_blks.json",
@@ -2081,7 +2196,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SICAV-EN24/pages/investments/23-results.json",
@@ -2090,7 +2206,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ANIMA_SICAV-EN24/pages/investments/23-txt_blks.json",
@@ -2099,7 +2216,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ARCA-IT24/1/out/assets_managers.csv",
@@ -2108,7 +2226,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ARCA-IT24/1/out/funds_assets.csv",
@@ -2117,7 +2236,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ARCA-IT24/1/out/funds_change_name.csv",
@@ -2126,7 +2246,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ARCA-IT24/1/out/funds.csv",
@@ -2135,7 +2256,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ARCA-IT24/1/out/funds_esg_indicators.csv",
@@ -2144,7 +2266,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ARCA-IT24/1/out/funds_sfdr_classification.csv",
@@ -2153,7 +2276,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ARCA-IT24/1/out/investments_add_infos.yaml",
@@ -2162,7 +2286,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ARCA-IT24/1/out/investments.csv",
@@ -2171,7 +2296,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ARCA-IT24/1/out/investments_managers_to_funds.csv",
@@ -2180,7 +2306,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ARCA-IT24/1/out/.log.csv",
@@ -2189,7 +2316,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ARCA-IT24/1/pages/investments/21-pdf_blks.json",
@@ -2198,7 +2326,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ARCA-IT24/1/pages/investments/21-results.json",
@@ -2207,7 +2336,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ARCA-IT24/1/pages/investments/21-txt_blks.json",
@@ -2216,7 +2346,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ARCA-IT24/2/out/assets_managers.csv",
@@ -2225,7 +2356,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ARCA-IT24/2/out/funds_assets.csv",
@@ -2234,7 +2366,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ARCA-IT24/2/out/funds_change_name.csv",
@@ -2243,7 +2376,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ARCA-IT24/2/out/funds.csv",
@@ -2252,7 +2386,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ARCA-IT24/2/out/funds_esg_indicators.csv",
@@ -2261,7 +2396,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ARCA-IT24/2/out/funds_sfdr_classification.csv",
@@ -2270,7 +2406,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ARCA-IT24/2/out/investments_add_infos.yaml",
@@ -2279,7 +2416,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ARCA-IT24/2/out/investments.csv",
@@ -2288,7 +2426,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ARCA-IT24/2/out/investments_managers_to_funds.csv",
@@ -2297,7 +2436,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ARCA-IT24/2/out/.log.csv",
@@ -2306,7 +2446,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ARCA-IT24/2/pages/investments/19-pdf_blks.json",
@@ -2315,7 +2456,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ARCA-IT24/2/pages/investments/19-results.json",
@@ -2324,7 +2466,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ARCA-IT24/2/pages/investments/19-txt_blks.json",
@@ -2333,7 +2476,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ASTERIA-EN23/out/assets_managers.csv",
@@ -2342,7 +2486,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ASTERIA-EN23/out/funds_assets.csv",
@@ -2351,7 +2496,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ASTERIA-EN23/out/funds_change_name.csv",
@@ -2360,7 +2506,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ASTERIA-EN23/out/funds.csv",
@@ -2369,7 +2516,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ASTERIA-EN23/out/funds_esg_indicators.csv",
@@ -2378,7 +2526,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ASTERIA-EN23/out/funds_sfdr_classification.csv",
@@ -2387,7 +2536,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ASTERIA-EN23/out/investments_add_infos.yaml",
@@ -2396,7 +2546,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ASTERIA-EN23/out/investments.csv",
@@ -2405,7 +2556,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ASTERIA-EN23/out/investments_managers_to_funds.csv",
@@ -2414,7 +2566,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ASTERIA-EN23/out/.log.csv",
@@ -2423,7 +2576,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ASTERIA-EN23/pages/investments/22-pdf_blks.json",
@@ -2432,7 +2586,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ASTERIA-EN23/pages/investments/22-results.json",
@@ -2441,7 +2596,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ASTERIA-EN23/pages/investments/22-txt_blks.json",
@@ -2450,7 +2606,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ASTERIA-EN23/pages/investments/27-pdf_blks.json",
@@ -2459,7 +2616,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ASTERIA-EN23/pages/investments/27-results.json",
@@ -2468,7 +2626,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ASTERIA-EN23/pages/investments/27-txt_blks.json",
@@ -2477,7 +2636,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ASTERIA-EN24/out/assets_managers.csv",
@@ -2486,7 +2646,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ASTERIA-EN24/out/funds_assets.csv",
@@ -2495,7 +2656,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ASTERIA-EN24/out/funds_change_name.csv",
@@ -2504,7 +2666,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ASTERIA-EN24/out/funds.csv",
@@ -2513,7 +2676,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ASTERIA-EN24/out/funds_esg_indicators.csv",
@@ -2522,7 +2686,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ASTERIA-EN24/out/funds_sfdr_classification.csv",
@@ -2531,7 +2696,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ASTERIA-EN24/out/investments_add_infos.yaml",
@@ -2540,7 +2706,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ASTERIA-EN24/out/investments.csv",
@@ -2549,7 +2716,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ASTERIA-EN24/out/investments_managers_to_funds.csv",
@@ -2558,7 +2726,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ASTERIA-EN24/out/.log.csv",
@@ -2567,7 +2736,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ASTERIA-EN24/pages/investments/78-pdf_blks.json",
@@ -2576,7 +2746,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ASTERIA-EN24/pages/investments/78-results.json",
@@ -2585,7 +2756,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ASTERIA-EN24/pages/investments/78-txt_blks.json",
@@ -2594,7 +2766,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ASTERIA-EN24/pages/investments/79-pdf_blks.json",
@@ -2603,7 +2776,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ASTERIA-EN24/pages/investments/79-results.json",
@@ -2612,7 +2786,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ASTERIA-EN24/pages/investments/79-txt_blks.json",
@@ -2621,7 +2796,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/CARNE-EN23/out/assets_managers.csv",
@@ -2630,7 +2806,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/CARNE-EN23/out/funds_assets.csv",
@@ -2639,7 +2816,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/CARNE-EN23/out/funds_change_name.csv",
@@ -2648,7 +2826,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/CARNE-EN23/out/funds.csv",
@@ -2657,7 +2836,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/CARNE-EN23/out/funds_esg_indicators.csv",
@@ -2666,7 +2846,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/CARNE-EN23/out/funds_sfdr_classification.csv",
@@ -2675,7 +2856,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/CARNE-EN23/out/investments_add_infos.yaml",
@@ -2684,7 +2866,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/CARNE-EN23/out/investments.csv",
@@ -2693,7 +2876,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/CARNE-EN23/out/investments_managers_to_funds.csv",
@@ -2702,7 +2886,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/CARNE-EN23/out/.log.csv",
@@ -2711,7 +2896,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/CARNE-EN23/pages/fund_assets/19-pdf_blks.json",
@@ -2720,7 +2906,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/CARNE-EN23/pages/fund_assets/19-results.json",
@@ -2729,7 +2916,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/CARNE-EN23/pages/fund_assets/19-txt_blks.json",
@@ -2738,7 +2926,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/CARNE-EN23/pages/fund_assets/filter_data.json",
@@ -2747,7 +2936,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/CARNE-EN23/pages/investments/25-pdf_blks.json",
@@ -2756,7 +2946,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/CARNE-EN23/pages/investments/25-results.json",
@@ -2765,7 +2956,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/CARNE-EN23/pages/investments/25-txt_blks.json",
@@ -2774,7 +2966,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/CARNE-EN23/pages/manco/4-pdf_blks.json",
@@ -2783,7 +2976,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/CARNE-EN23/pages/manco/4-results.json",
@@ -2792,7 +2986,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/CARNE-EN23/pages/manco/4-txt_blks.json",
@@ -2801,7 +2996,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/CARNE-EN23/pages/manco/filter_data.json",
@@ -2810,7 +3006,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/DANSKEINVEST-EN24/out/assets_managers.csv",
@@ -2819,7 +3016,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/DANSKEINVEST-EN24/out/funds_assets.csv",
@@ -2828,7 +3026,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/DANSKEINVEST-EN24/out/funds_change_name.csv",
@@ -2837,7 +3036,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/DANSKEINVEST-EN24/out/funds.csv",
@@ -2846,7 +3046,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/DANSKEINVEST-EN24/out/funds_esg_indicators.csv",
@@ -2855,7 +3056,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/DANSKEINVEST-EN24/out/funds_sfdr_classification.csv",
@@ -2864,7 +3066,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/DANSKEINVEST-EN24/out/investments_add_infos.yaml",
@@ -2873,7 +3076,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/DANSKEINVEST-EN24/out/investments.csv",
@@ -2882,7 +3086,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/DANSKEINVEST-EN24/out/investments_managers_to_funds.csv",
@@ -2891,7 +3096,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/DANSKEINVEST-EN24/out/.log.csv",
@@ -2900,7 +3106,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/DANSKEINVEST-EN24/pages/investments/163-pdf_blks.json",
@@ -2909,7 +3116,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/DANSKEINVEST-EN24/pages/investments/163-results.json",
@@ -2918,7 +3126,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/DANSKEINVEST-EN24/pages/investments/163-txt_blks.json",
@@ -2927,7 +3136,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN21/out/assets_managers.csv",
@@ -2936,7 +3146,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN21/out/funds_assets.csv",
@@ -2945,7 +3156,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN21/out/funds_change_name.csv",
@@ -2954,7 +3166,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN21/out/funds.csv",
@@ -2963,7 +3176,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN21/out/funds_esg_indicators.csv",
@@ -2972,7 +3186,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN21/out/funds_sfdr_classification.csv",
@@ -2981,7 +3196,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN21/out/investments_add_infos.yaml",
@@ -2990,7 +3206,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN21/out/investments.csv",
@@ -2999,7 +3216,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN21/out/investments_managers_to_funds.csv",
@@ -3008,7 +3226,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN21/out/.log.csv",
@@ -3017,7 +3236,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN21/pages/investments/98-pdf_blks.json",
@@ -3026,7 +3246,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN21/pages/investments/98-results.json",
@@ -3035,7 +3256,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN21/pages/investments/98-txt_blks.json",
@@ -3044,7 +3266,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/1/out/assets_managers.csv",
@@ -3053,7 +3276,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/1/out/funds_assets.csv",
@@ -3062,7 +3286,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/1/out/funds_change_name.csv",
@@ -3071,7 +3296,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/1/out/funds.csv",
@@ -3080,7 +3306,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/1/out/funds_esg_indicators.csv",
@@ -3089,7 +3316,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/1/out/funds_sfdr_classification.csv",
@@ -3098,7 +3326,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/1/out/investments_add_infos.yaml",
@@ -3107,7 +3336,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/1/out/investments.csv",
@@ -3116,7 +3346,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/1/out/investments_managers_to_funds.csv",
@@ -3125,7 +3356,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/1/out/.log.csv",
@@ -3134,7 +3366,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/1/pages/fund_assets/1006-pdf_blks.json",
@@ -3143,7 +3376,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/1/pages/fund_assets/1006-results.json",
@@ -3152,7 +3386,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/1/pages/fund_assets/1006-txt_blks.json",
@@ -3161,7 +3396,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/1/pages/fund_assets/filter_data.json",
@@ -3170,7 +3406,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/1/pages/investments/255-results.json",
@@ -3179,7 +3416,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/1/pages/inv_managers_begin/9-pdf_blks.json",
@@ -3188,7 +3426,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/1/pages/inv_managers_begin/9-results.json",
@@ -3197,7 +3436,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/1/pages/inv_managers_begin/9-txt_blks.json",
@@ -3206,7 +3446,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/1/pages/inv_managers_begin/filter_data.json",
@@ -3215,7 +3456,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/1/pages/inv_managers_end/10-pdf_blks.json",
@@ -3224,7 +3466,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/1/pages/inv_managers_end/10-results.json",
@@ -3233,7 +3476,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/1/pages/inv_managers_end/10-txt_blks.json",
@@ -3242,7 +3486,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/1/pages/inv_managers_end/filter_data.json",
@@ -3251,7 +3496,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/1/pages/manco/8-pdf_blks.json",
@@ -3260,7 +3506,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/1/pages/manco/8-results.json",
@@ -3269,7 +3516,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/1/pages/manco/8-txt_blks.json",
@@ -3278,7 +3526,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/1/pages/manco/filter_data.json",
@@ -3287,7 +3536,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/2/pages/renaming/1016-pdf_blks.json",
@@ -3296,7 +3546,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/2/pages/renaming/1016-results.json",
@@ -3305,7 +3556,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/2/pages/renaming/1016-txt_blks.json",
@@ -3314,7 +3566,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/2/pages/renaming/filter_data.json",
@@ -3323,7 +3576,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/2/pages/subsequent_events/1017-pdf_blks.json",
@@ -3332,7 +3586,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/2/pages/subsequent_events/1017-results.json",
@@ -3341,7 +3596,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/2/pages/subsequent_events/1017-txt_blks.json",
@@ -3350,7 +3606,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-EN23/2/pages/subsequent_events/filter_data.json",
@@ -3359,7 +3616,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/1/out/assets_managers.csv",
@@ -3368,7 +3626,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/1/out/funds_assets.csv",
@@ -3377,7 +3636,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/1/out/funds_change_name.csv",
@@ -3386,7 +3646,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/1/out/funds.csv",
@@ -3395,7 +3656,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/1/out/funds_esg_indicators.csv",
@@ -3404,7 +3666,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/1/out/funds_sfdr_classification.csv",
@@ -3413,7 +3676,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/1/out/investments_add_infos.yaml",
@@ -3422,7 +3686,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/1/out/investments.csv",
@@ -3431,7 +3696,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/1/out/investments_managers_to_funds.csv",
@@ -3440,7 +3706,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/1/out/.log.csv",
@@ -3449,7 +3716,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/1/pages/investments/36-pdf_blks.json",
@@ -3458,7 +3726,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/1/pages/investments/36-results.json",
@@ -3467,7 +3736,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/1/pages/investments/36-txt_blks.json",
@@ -3476,7 +3746,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/1/pages/manco/7-pdf_blks.json",
@@ -3485,7 +3756,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/1/pages/manco/7-results.json",
@@ -3494,7 +3766,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/1/pages/manco/7-txt_blks.json",
@@ -3503,7 +3776,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/1/pages/manco/filter_data.json",
@@ -3512,7 +3786,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/2/out/assets_managers.csv",
@@ -3521,7 +3796,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/2/out/funds_assets.csv",
@@ -3530,7 +3806,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/2/out/funds_change_name.csv",
@@ -3539,7 +3816,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/2/out/funds.csv",
@@ -3548,7 +3826,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/2/out/funds_esg_indicators.csv",
@@ -3557,7 +3836,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/2/out/funds_sfdr_classification.csv",
@@ -3566,7 +3846,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/2/out/investments_add_infos.yaml",
@@ -3575,7 +3856,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/2/out/investments.csv",
@@ -3584,7 +3866,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/2/out/investments_managers_to_funds.csv",
@@ -3593,7 +3876,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/2/out/.log.csv",
@@ -3602,7 +3886,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/2/pages/investments/30-pdf_blks.json",
@@ -3611,7 +3896,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/2/pages/investments/30-results.json",
@@ -3620,7 +3906,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/2/pages/investments/30-txt_blks.json",
@@ -3629,7 +3916,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/2/pages/manco/7-pdf_blks.json",
@@ -3638,7 +3926,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/2/pages/manco/7-results.json",
@@ -3647,7 +3936,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/2/pages/manco/7-txt_blks.json",
@@ -3656,7 +3946,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/2/pages/manco/filter_data.json",
@@ -3665,7 +3956,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/3/pages/merges/14-pdf_blks.json",
@@ -3674,7 +3966,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/3/pages/merges/14-results.json",
@@ -3683,7 +3976,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/3/pages/merges/14-txt_blks.json",
@@ -3692,7 +3986,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/3/pages/merges/filter_data.json",
@@ -3701,7 +3996,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/4/pages/merges/14-pdf_blks.json",
@@ -3710,7 +4006,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/4/pages/merges/14-results.json",
@@ -3719,7 +4016,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/4/pages/merges/14-txt_blks.json",
@@ -3728,7 +4026,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/EURIZON-IT24/4/pages/merges/filter_data.json",
@@ -3737,7 +4036,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FIDEURAM-EN23/out/assets_managers.csv",
@@ -3746,7 +4046,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FIDEURAM-EN23/out/funds_assets.csv",
@@ -3755,7 +4056,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FIDEURAM-EN23/out/funds_change_name.csv",
@@ -3764,7 +4066,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FIDEURAM-EN23/out/funds.csv",
@@ -3773,7 +4076,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FIDEURAM-EN23/out/funds_esg_indicators.csv",
@@ -3782,7 +4086,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FIDEURAM-EN23/out/funds_sfdr_classification.csv",
@@ -3791,7 +4096,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FIDEURAM-EN23/out/investments_add_infos.yaml",
@@ -3800,7 +4106,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FIDEURAM-EN23/out/investments.csv",
@@ -3809,7 +4116,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FIDEURAM-EN23/out/investments_managers_to_funds.csv",
@@ -3818,7 +4126,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FIDEURAM-EN23/out/.log.csv",
@@ -3827,7 +4136,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FIDEURAM-EN23/pages/investments/34-pdf_blks.json",
@@ -3836,7 +4146,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FIDEURAM-EN23/pages/investments/34-results.json",
@@ -3845,7 +4156,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FIDEURAM-EN23/pages/investments/34-txt_blks.json",
@@ -3854,7 +4166,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FIDEURAM-EN23/pages/investments/52-pdf_blks.json",
@@ -3863,7 +4176,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FIDEURAM-EN23/pages/investments/52-results.json",
@@ -3872,7 +4186,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FIDEURAM-EN23/pages/investments/52-txt_blks.json",
@@ -3881,7 +4196,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FIDEURAM-IT24/out/assets_managers.csv",
@@ -3890,7 +4206,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FIDEURAM-IT24/out/funds_assets.csv",
@@ -3899,7 +4216,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FIDEURAM-IT24/out/funds_change_name.csv",
@@ -3908,7 +4226,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FIDEURAM-IT24/out/funds.csv",
@@ -3917,7 +4236,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FIDEURAM-IT24/out/funds_esg_indicators.csv",
@@ -3926,7 +4246,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FIDEURAM-IT24/out/funds_sfdr_classification.csv",
@@ -3935,7 +4256,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FIDEURAM-IT24/out/investments_add_infos.yaml",
@@ -3944,7 +4266,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FIDEURAM-IT24/out/investments.csv",
@@ -3953,7 +4276,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FIDEURAM-IT24/out/investments_managers_to_funds.csv",
@@ -3962,7 +4286,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FIDEURAM-IT24/out/.log.csv",
@@ -3971,7 +4296,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FIDEURAM-IT24/pages/investments/20-pdf_blks.json",
@@ -3980,7 +4306,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FIDEURAM-IT24/pages/investments/20-results.json",
@@ -3989,7 +4316,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FIDEURAM-IT24/pages/investments/20-txt_blks.json",
@@ -3998,7 +4326,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FIDEURAM-IT24/pages/manco/1-pdf_blks.json",
@@ -4007,7 +4336,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FIDEURAM-IT24/pages/manco/1-results.json",
@@ -4016,7 +4346,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FIDEURAM-IT24/pages/manco/1-txt_blks.json",
@@ -4025,7 +4356,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FIDEURAM-IT24/pages/manco/filter_data.json",
@@ -4034,7 +4366,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@IR/out/assets_managers.csv",
@@ -4043,7 +4376,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@IR/out/funds_assets.csv",
@@ -4052,7 +4386,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@IR/out/funds_change_name.csv",
@@ -4061,7 +4396,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@IR/out/funds.csv",
@@ -4070,7 +4406,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@IR/out/funds_esg_indicators.csv",
@@ -4079,7 +4416,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@IR/out/funds_sfdr_classification.csv",
@@ -4088,7 +4426,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@IR/out/investments_add_infos.yaml",
@@ -4097,7 +4436,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@IR/out/investments.csv",
@@ -4106,7 +4446,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@IR/out/investments_managers_to_funds.csv",
@@ -4115,7 +4456,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@IR/out/.log.csv",
@@ -4124,7 +4466,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@IR/pages/fund_assets/71-pdf_blks.json",
@@ -4133,7 +4476,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@IR/pages/fund_assets/71-results.json",
@@ -4142,7 +4486,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@IR/pages/fund_assets/71-txt_blks.json",
@@ -4151,7 +4496,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@IR/pages/fund_assets/filter_data.json",
@@ -4160,7 +4506,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@IR/pages/investments/517-pdf_blks.json",
@@ -4169,7 +4516,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@IR/pages/investments/517-results.json",
@@ -4178,7 +4526,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@IR/pages/investments/517-txt_blks.json",
@@ -4187,7 +4536,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@IR/pages/manco/3-pdf_blks.json",
@@ -4196,7 +4546,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@IR/pages/manco/3-results.json",
@@ -4205,7 +4556,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@IR/pages/manco/3-txt_blks.json",
@@ -4214,7 +4566,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@IR/pages/manco/filter_data.json",
@@ -4223,7 +4576,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@LUX/out/assets_managers.csv",
@@ -4232,7 +4586,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@LUX/out/funds_assets.csv",
@@ -4241,7 +4596,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@LUX/out/funds_change_name.csv",
@@ -4250,7 +4606,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@LUX/out/funds.csv",
@@ -4259,7 +4616,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@LUX/out/funds_esg_indicators.csv",
@@ -4268,7 +4626,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@LUX/out/funds_sfdr_classification.csv",
@@ -4277,7 +4636,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@LUX/out/investments_add_infos.yaml",
@@ -4286,7 +4646,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@LUX/out/investments.csv",
@@ -4295,7 +4656,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@LUX/out/investments_managers_to_funds.csv",
@@ -4304,7 +4666,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@LUX/out/.log.csv",
@@ -4313,7 +4676,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@LUX/pages/fund_assets/31-pdf_blks.json",
@@ -4322,7 +4686,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@LUX/pages/fund_assets/31-results.json",
@@ -4331,7 +4696,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@LUX/pages/fund_assets/31-txt_blks.json",
@@ -4340,7 +4706,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@LUX/pages/fund_assets/filter_data.json",
@@ -4349,7 +4716,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@LUX/pages/investments/140-pdf_blks.json",
@@ -4358,7 +4726,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@LUX/pages/investments/140-results.json",
@@ -4367,7 +4736,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@LUX/pages/investments/140-txt_blks.json",
@@ -4376,7 +4746,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@LUX/pages/investments/149-pdf_blks.json",
@@ -4385,7 +4756,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@LUX/pages/investments/149-results.json",
@@ -4394,7 +4766,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@LUX/pages/investments/149-txt_blks.json",
@@ -4403,7 +4776,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@LUX/pages/inv_managers/6-pdf_blks.json",
@@ -4412,7 +4786,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@LUX/pages/inv_managers/6-results.json",
@@ -4421,7 +4796,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@LUX/pages/inv_managers/6-txt_blks.json",
@@ -4430,7 +4806,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/FINECO-EN23@LUX/pages/inv_managers/filter_data.json",
@@ -4439,7 +4816,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/KAIROS-EN23/1/out/assets_managers.csv",
@@ -4448,7 +4826,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/KAIROS-EN23/1/out/funds_assets.csv",
@@ -4457,7 +4836,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/KAIROS-EN23/1/out/funds_change_name.csv",
@@ -4466,7 +4846,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/KAIROS-EN23/1/out/funds.csv",
@@ -4475,7 +4856,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/KAIROS-EN23/1/out/funds_esg_indicators.csv",
@@ -4484,7 +4866,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/KAIROS-EN23/1/out/funds_sfdr_classification.csv",
@@ -4493,7 +4876,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/KAIROS-EN23/1/out/investments_add_infos.yaml",
@@ -4502,7 +4886,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/KAIROS-EN23/1/out/investments.csv",
@@ -4511,7 +4896,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/KAIROS-EN23/1/out/investments_managers_to_funds.csv",
@@ -4520,7 +4906,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/KAIROS-EN23/1/out/.log.csv",
@@ -4529,7 +4916,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/KAIROS-EN23/1/pages/fund_assets/28-pdf_blks.json",
@@ -4538,7 +4926,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/KAIROS-EN23/1/pages/fund_assets/28-results.json",
@@ -4547,7 +4936,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/KAIROS-EN23/1/pages/fund_assets/28-txt_blks.json",
@@ -4556,7 +4946,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/KAIROS-EN23/1/pages/fund_assets/filter_data.json",
@@ -4565,7 +4956,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/KAIROS-EN23/1/pages/investments/30-pdf_blks.json",
@@ -4574,7 +4966,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/KAIROS-EN23/1/pages/investments/30-results.json",
@@ -4583,7 +4976,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/KAIROS-EN23/1/pages/investments/30-txt_blks.json",
@@ -4592,7 +4986,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/KAIROS-EN23/1/pages/investments/61-pdf_blks.json",
@@ -4601,7 +4996,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/KAIROS-EN23/1/pages/investments/61-results.json",
@@ -4610,7 +5006,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/KAIROS-EN23/1/pages/investments/61-txt_blks.json",
@@ -4619,7 +5016,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/KAIROS-EN23/1/pages/manco/6-pdf_blks.json",
@@ -4628,7 +5026,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/KAIROS-EN23/1/pages/manco/6-results.json",
@@ -4637,7 +5036,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/KAIROS-EN23/1/pages/manco/6-txt_blks.json",
@@ -4646,7 +5046,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/KAIROS-EN23/1/pages/manco/filter_data.json",
@@ -4655,7 +5056,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/KAIROS-EN23/2/pages/manco/6-pdf_blks.json",
@@ -4664,7 +5066,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/KAIROS-EN23/2/pages/manco/6-results.json",
@@ -4673,7 +5076,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/KAIROS-EN23/2/pages/manco/6-txt_blks.json",
@@ -4682,7 +5086,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/KAIROS-EN23/2/pages/manco/filter_data.json",
@@ -4691,7 +5096,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/KAIROS-EN23/2/pages/merges/104-pdf_blks.json",
@@ -4700,7 +5106,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/KAIROS-EN23/2/pages/merges/104-results.json",
@@ -4709,7 +5116,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/KAIROS-EN23/2/pages/merges/104-txt_blks.json",
@@ -4718,7 +5126,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/KAIROS-EN23/2/pages/merges/filter_data.json",
@@ -4727,7 +5136,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN23/out/assets_managers.csv",
@@ -4736,7 +5146,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN23/out/funds_assets.csv",
@@ -4745,7 +5156,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN23/out/funds_change_name.csv",
@@ -4754,7 +5166,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN23/out/funds.csv",
@@ -4763,7 +5176,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN23/out/funds_esg_indicators.csv",
@@ -4772,7 +5186,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN23/out/funds_sfdr_classification.csv",
@@ -4781,7 +5196,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN23/out/investments_add_infos.yaml",
@@ -4790,7 +5206,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN23/out/investments.csv",
@@ -4799,7 +5216,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN23/out/investments_managers_to_funds.csv",
@@ -4808,7 +5226,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN23/out/.log.csv",
@@ -4817,7 +5236,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN23/pages/investments/18-pdf_blks.json",
@@ -4826,7 +5246,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN23/pages/investments/18-results.json",
@@ -4835,7 +5256,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN23/pages/investments/18-txt_blks.json",
@@ -4844,7 +5266,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN24/out/assets_managers.csv",
@@ -4853,7 +5276,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN24/out/funds_assets.csv",
@@ -4862,7 +5286,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN24/out/funds_change_name.csv",
@@ -4871,7 +5296,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN24/out/funds.csv",
@@ -4880,7 +5306,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN24/out/funds_esg_indicators.csv",
@@ -4889,7 +5316,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN24/out/funds_sfdr_classification.csv",
@@ -4898,7 +5326,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN24/out/investments_add_infos.yaml",
@@ -4907,7 +5336,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN24/out/investments.csv",
@@ -4916,7 +5346,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN24/out/investments_managers_to_funds.csv",
@@ -4925,7 +5356,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN24/out/.log.csv",
@@ -4934,7 +5366,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN24/pages/investments/210-pdf_blks.json",
@@ -4943,7 +5376,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN24/pages/investments/210-results.json",
@@ -4952,7 +5386,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN24/pages/investments/210-txt_blks.json",
@@ -4961,7 +5396,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN24/pages/inv_managers/4-pdf_blks.json",
@@ -4970,7 +5406,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN24/pages/inv_managers/4-results.json",
@@ -4979,7 +5416,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN24/pages/inv_managers/4-txt_blks.json",
@@ -4988,7 +5426,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN24/pages/inv_managers_begin/3-pdf_blks.json",
@@ -4997,7 +5436,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN24/pages/inv_managers_begin/3-results.json",
@@ -5006,7 +5446,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN24/pages/inv_managers_begin/3-txt_blks.json",
@@ -5015,7 +5456,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN24/pages/inv_managers_begin/filter_data.json",
@@ -5024,7 +5466,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN24/pages/inv_managers_end/5-pdf_blks.json",
@@ -5033,7 +5476,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN24/pages/inv_managers_end/5-results.json",
@@ -5042,7 +5486,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN24/pages/inv_managers_end/5-txt_blks.json",
@@ -5051,7 +5496,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN24/pages/inv_managers_end/filter_data.json",
@@ -5060,7 +5506,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-EN24/pages/inv_managers/filter_data.json",
@@ -5069,7 +5516,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-ES24.A/out/assets_managers.csv",
@@ -5078,7 +5526,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-ES24.A/out/funds_assets.csv",
@@ -5087,7 +5536,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-ES24.A/out/funds_change_name.csv",
@@ -5096,7 +5546,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-ES24.A/out/funds.csv",
@@ -5105,7 +5556,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-ES24.A/out/funds_esg_indicators.csv",
@@ -5114,7 +5566,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-ES24.A/out/funds_sfdr_classification.csv",
@@ -5123,7 +5576,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-ES24.A/out/investments_add_infos.yaml",
@@ -5132,7 +5586,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-ES24.A/out/investments.csv",
@@ -5141,7 +5596,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-ES24.A/out/investments_managers_to_funds.csv",
@@ -5150,7 +5606,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-ES24.A/out/.log.csv",
@@ -5159,7 +5616,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-ES24.A/pages/investments/40-pdf_blks.json",
@@ -5168,7 +5626,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-ES24.A/pages/investments/40-results.json",
@@ -5177,7 +5636,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-ES24.A/pages/investments/40-txt_blks.json",
@@ -5186,7 +5646,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-ES24.A/pages/investments/41-pdf_blks.json",
@@ -5195,7 +5656,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-ES24.A/pages/investments/41-results.json",
@@ -5204,7 +5666,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-ES24.A/pages/investments/41-txt_blks.json",
@@ -5213,7 +5676,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-ES24.A/pages/manco/3-pdf_blks.json",
@@ -5222,7 +5686,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-ES24.A/pages/manco/3-results.json",
@@ -5231,7 +5696,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-ES24.A/pages/manco/3-txt_blks.json",
@@ -5240,7 +5706,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-ES24.A/pages/manco/filter_data.json",
@@ -5249,7 +5716,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-ES24.B/out/assets_managers.csv",
@@ -5258,7 +5726,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-ES24.B/out/funds_assets.csv",
@@ -5267,7 +5736,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-ES24.B/out/funds_change_name.csv",
@@ -5276,7 +5746,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-ES24.B/out/funds.csv",
@@ -5285,7 +5756,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-ES24.B/out/investments_add_infos.yaml",
@@ -5294,7 +5766,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-ES24.B/out/investments.csv",
@@ -5303,7 +5776,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-ES24.B/out/investments_managers_to_funds.csv",
@@ -5312,7 +5786,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-ES24.B/out/.log.csv",
@@ -5321,7 +5796,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-ES24.B/pages/investments/20-pdf_blks.json",
@@ -5330,7 +5806,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-ES24.B/pages/investments/20-results.json",
@@ -5339,7 +5816,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-ES24.B/pages/investments/20-txt_blks.json",
@@ -5348,7 +5826,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-IT24.B/out/assets_managers.csv",
@@ -5357,7 +5836,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-IT24.B/out/funds_assets.csv",
@@ -5366,7 +5846,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-IT24.B/out/funds_change_name.csv",
@@ -5375,7 +5856,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-IT24.B/out/funds.csv",
@@ -5384,7 +5866,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-IT24.B/out/funds_esg_indicators.csv",
@@ -5393,7 +5876,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-IT24.B/out/funds_sfdr_classification.csv",
@@ -5402,7 +5886,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-IT24.B/out/investments_add_infos.yaml",
@@ -5411,7 +5896,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-IT24.B/out/investments.csv",
@@ -5420,7 +5906,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-IT24.B/out/investments_managers_to_funds.csv",
@@ -5429,7 +5916,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-IT24.B/out/.log.csv",
@@ -5438,7 +5926,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-IT24.B/pages/investments/56-pdf_blks.json",
@@ -5447,7 +5936,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-IT24.B/pages/investments/56-results.json",
@@ -5456,7 +5946,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-IT24.B/pages/investments/56-txt_blks.json",
@@ -5465,7 +5956,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-IT24.B/pages/investments/95-pdf_blks.json",
@@ -5474,7 +5966,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-IT24.B/pages/investments/95-results.json",
@@ -5483,7 +5976,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/MEDIOLANUM-IT24.B/pages/investments/95-txt_blks.json",
@@ -5492,7 +5986,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/UBS-EN23/out/assets_managers.csv",
@@ -5501,7 +5996,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/UBS-EN23/out/funds_assets.csv",
@@ -5510,7 +6006,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/UBS-EN23/out/funds_change_name.csv",
@@ -5519,7 +6016,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/UBS-EN23/out/funds.csv",
@@ -5528,7 +6026,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/UBS-EN23/out/funds_esg_indicators.csv",
@@ -5537,7 +6036,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/UBS-EN23/out/funds_sfdr_classification.csv",
@@ -5546,7 +6046,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/UBS-EN23/out/investments_add_infos.yaml",
@@ -5555,7 +6056,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/UBS-EN23/out/investments.csv",
@@ -5564,7 +6066,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/UBS-EN23/out/investments_managers_to_funds.csv",
@@ -5573,7 +6076,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/UBS-EN23/out/.log.csv",
@@ -5582,7 +6086,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/UBS-EN23/pages/investments/43-pdf_blks.json",
@@ -5591,7 +6096,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/UBS-EN23/pages/investments/43-results.json",
@@ -5600,7 +6106,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/UBS-EN23/pages/investments/43-txt_blks.json",
@@ -5609,7 +6116,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/UBS-EN23/pages/manco/4-pdf_blks.json",
@@ -5618,7 +6126,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/UBS-EN23/pages/manco/4-results.json",
@@ -5627,7 +6136,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/UBS-EN23/pages/manco/4-txt_blks.json",
@@ -5636,7 +6146,8 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/UBS-EN23/pages/manco/filter_data.json",
@@ -5645,19 +6156,13 @@
       "contributor": "Oreste Sciacqualegni",
       "document": "validation/oreste_sciacqualegni.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     }
   ],
   "coverage": {
     "candidates": 896,
-    "granted": 519,
-    "ratio": 0.5792410714285714
-  },
-  "totals": {
-    "contributors": 1,
-    "methodologies": 1,
-    "grants": 519,
-    "files": 519
+    "granted": 519
   },
   "status": "passing"
 }

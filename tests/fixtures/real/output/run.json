@@ -1,7 +1,6 @@
 {
-  "schema": "v3",
+  "schema": "v4",
   "generated_at": "2025-10-05T11:58:00Z",
-  "duration_s": 1.5,
   "engine": {
     "version": "0.0.0-fixture",
     "api_version": "1.0",
@@ -18,7 +17,6 @@
         "plugin_api": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
       }
     },
-    "build_profile": "release",
     "python": "3.12.0",
     "pymupdf": "1.27.2.3",
     "platform": {
@@ -67,14 +65,6 @@
     "out_flags": {
       "separate_out": false,
       "archive": false
-    },
-    "non_functional": {
-      "parallelism": {
-        "jobs": "auto",
-        "pages": "auto"
-      },
-      "verbosity": "info",
-      "save_pdf": false
     }
   },
   "jobs": [

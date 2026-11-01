@@ -182,7 +182,7 @@ pub struct AddInfo {
     pub interest_rate: Option<f64>,
 }
 
-pub const RUN_SCHEMA: &str = "v3";
+pub const RUN_SCHEMA: &str = "v4";
 
 pub fn parse_metadata(bytes: &[u8]) -> Result<(Metadata, serde_json::Value), String> {
     let typed = serde_yaml::from_slice(bytes).map_err(|e| e.to_string())?;
@@ -348,14 +348,21 @@ mod tests {
         #[test]
         fn a_v1_record_is_refused_naming_both_schemas() {
             let err = parse_run_record(br#"{"schema": "v1", "target_lists": []}"#).unwrap_err();
-            assert!(err.contains("\"v1\"") && err.contains("\"v3\""), "{err}");
+            assert!(err.contains("\"v1\"") && err.contains("\"v4\""), "{err}");
         }
 
         #[test]
         fn a_v2_record_is_refused() {
             let bytes = edited(|v| v["schema"] = "v2".into());
             let err = parse_run_record(&bytes).unwrap_err();
-            assert!(err.contains("\"v2\"") && err.contains("\"v3\""), "{err}");
+            assert!(err.contains("\"v2\"") && err.contains("\"v4\""), "{err}");
+        }
+
+        #[test]
+        fn a_v3_record_is_refused() {
+            let bytes = edited(|v| v["schema"] = "v3".into());
+            let err = parse_run_record(&bytes).unwrap_err();
+            assert!(err.contains("\"v3\"") && err.contains("\"v4\""), "{err}");
         }
 
         #[test]
@@ -382,7 +389,7 @@ mod tests {
                     .unwrap()
                     .starts_with("-----BEGIN")
             );
-            assert_eq!(raw["duration_s"], 1.5);
+            assert_eq!(raw["configuration"]["out_profile"], "regular");
         }
     }
 

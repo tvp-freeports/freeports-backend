@@ -1,7 +1,6 @@
 {
   "repository": {
-    "root": "/home/deployer/formats/repo",
-    "name": "repo"
+    "root": "/home/deployer/formats/repo"
   },
   "sources": [
     "/home/deployer/formats/pages/*.rst",
@@ -24,7 +23,6 @@
       "signer_key": "valid",
       "version": "current",
       "counted": true,
-      "grants": 3,
       "methodologies": [
         "basic check",
         "golden standard"
@@ -46,7 +44,6 @@
       "signer_key": "valid",
       "version": "current",
       "counted": true,
-      "grants": 4,
       "methodologies": [
         "basic check"
       ],
@@ -67,7 +64,6 @@
       "signer_key": null,
       "version": "current",
       "counted": false,
-      "grants": 2,
       "methodologies": [
         "golden standard",
         "remote review"
@@ -89,7 +85,6 @@
       "signer_key": null,
       "version": "current",
       "counted": false,
-      "grants": 1,
       "methodologies": [
         "basic check"
       ],
@@ -110,7 +105,6 @@
       "signer_key": "valid",
       "version": "stale",
       "counted": false,
-      "grants": 1,
       "methodologies": [
         "basic check"
       ],
@@ -131,7 +125,6 @@
       "signer_key": "valid",
       "version": "current",
       "counted": true,
-      "grants": 1,
       "methodologies": [
         "agreement and good faith"
       ],
@@ -152,7 +145,6 @@
       "signer_key": "expired",
       "version": "current",
       "counted": true,
-      "grants": 1,
       "methodologies": [
         "golden standard"
       ],
@@ -173,7 +165,6 @@
       "signer_key": "revoked",
       "version": "current",
       "counted": true,
-      "grants": 1,
       "methodologies": [
         "basic check"
       ],
@@ -192,7 +183,6 @@
       "uri": "/home/deployer/formats/pages/methodologies/basic_check.rst",
       "sha256": "9148612d093993a7bb942c1b100a4a578d8b24cba38b5672599551b9682550ee",
       "origin": "local",
-      "declares_paths": true,
       "patterns": [
         {
           "pattern": "tests/formats/**/out/*.csv",
@@ -231,11 +221,9 @@
           "state": "current"
         }
       ],
-      "grants": 9,
       "coverage": {
         "candidates": 6,
-        "granted": 4,
-        "ratio": 0.6666666666666666
+        "granted": 3
       },
       "candidates": [
         "tests/formats/ALPHA-EN24/out/funds_assets.csv",
@@ -244,8 +232,7 @@
         "tests/formats/BETA-IT24/out/funds.csv",
         "tests/formats/BETA-IT24/out/investments.csv",
         "tests/formats/GAMMA-EN25/out/funds.csv"
-      ],
-      "matches_nothing": false
+      ]
     },
     {
       "name": "golden standard",
@@ -253,7 +240,6 @@
       "uri": "/home/deployer/formats/pages/methodologies/golden_standard.rst",
       "sha256": "9b844250819945b4f24faeff1d093568655b924e078d6fe4427345f816d04f13",
       "origin": "local",
-      "declares_paths": false,
       "patterns": [],
       "adoptions": [
         {
@@ -275,10 +261,8 @@
           "state": "current"
         }
       ],
-      "grants": 3,
       "coverage": null,
-      "candidates": null,
-      "matches_nothing": null
+      "candidates": null
     },
     {
       "name": "remote review",
@@ -286,7 +270,6 @@
       "uri": null,
       "sha256": null,
       "origin": null,
-      "declares_paths": null,
       "patterns": [],
       "adoptions": [
         {
@@ -296,10 +279,8 @@
           "state": "unknown"
         }
       ],
-      "grants": 1,
       "coverage": null,
-      "candidates": null,
-      "matches_nothing": null
+      "candidates": null
     },
     {
       "name": "agreement and good faith",
@@ -307,7 +288,6 @@
       "uri": "/home/deployer/formats/pages/methodologies/agreement_and_good_faith.rst",
       "sha256": "30239eb21867286bd3dc9c665be77d7259b46f3e7869cef3d80c253301561a09",
       "origin": "local",
-      "declares_paths": true,
       "patterns": [
         {
           "pattern": "docs/",
@@ -322,17 +302,14 @@
           "state": "changed"
         }
       ],
-      "grants": 1,
       "coverage": {
         "candidates": 2,
-        "granted": 1,
-        "ratio": 0.5
+        "granted": 0
       },
       "candidates": [
         "docs/claim.md",
         "docs/notes.md"
-      ],
-      "matches_nothing": false
+      ]
     }
   ],
   "grants": [
@@ -343,7 +320,8 @@
       "contributor": "Alice Example",
       "document": "validation/alice_example.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ALPHA-EN24/out/investments.csv",
@@ -352,7 +330,8 @@
       "contributor": "Alice Example",
       "document": "validation/alice_example.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "docs/notes.md",
@@ -361,7 +340,8 @@
       "contributor": "Alice Example",
       "document": "validation/alice_example.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/BETA-IT24/out/funds.csv",
@@ -370,7 +350,8 @@
       "contributor": "Bob Example",
       "document": "validation/bob_example.yaml",
       "state": "changed",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "fails"
     },
     {
       "path": "tests/formats/BETA-IT24/out/investments.csv",
@@ -379,7 +360,8 @@
       "contributor": "Bob Example",
       "document": "validation/bob_example.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/BETA-IT24/out/obsolete.csv",
@@ -388,7 +370,8 @@
       "contributor": "Bob Example",
       "document": "validation/bob_example.yaml",
       "state": "missing",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "fails"
     },
     {
       "path": "tests/formats/BETA-IT24/pages/investments/3-results.json",
@@ -397,7 +380,8 @@
       "contributor": "Bob Example",
       "document": "validation/bob_example.yaml",
       "state": "current",
-      "in_scope": false
+      "in_scope": false,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/ALPHA-EN24/out/investments.csv",
@@ -406,7 +390,8 @@
       "contributor": "Carol Example",
       "document": "validation/carol_example.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "fails"
     },
     {
       "path": "tests/formats/BETA-IT24/out/investments.csv",
@@ -415,7 +400,8 @@
       "contributor": "Carol Example",
       "document": "validation/carol_example.yaml",
       "state": "current",
-      "in_scope": null
+      "in_scope": null,
+      "verdict": "fails"
     },
     {
       "path": "tests/formats/ALPHA-EN24/out/funds.csv",
@@ -424,7 +410,8 @@
       "contributor": "Dave Example",
       "document": "validation/dave_example.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "fails"
     },
     {
       "path": "tests/formats/ALPHA-EN24/out/funds_assets.csv",
@@ -433,7 +420,8 @@
       "contributor": "Erin Example",
       "document": "validation/erin_example.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "fails"
     },
     {
       "path": "docs/claim.md",
@@ -442,7 +430,8 @@
       "contributor": "Frank Example",
       "document": "validation/frank_example.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "fails"
     },
     {
       "path": "docs/claim.md",
@@ -451,7 +440,8 @@
       "contributor": "Gina Example",
       "document": "validation/gina_example.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "tests/formats/BETA-IT24/out/investments.csv",
@@ -460,19 +450,13 @@
       "contributor": "Hank Example",
       "document": "validation/hank_example.yaml",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     }
   ],
   "coverage": {
     "candidates": 8,
-    "granted": 5,
-    "ratio": 0.625
-  },
-  "totals": {
-    "contributors": 8,
-    "methodologies": 4,
-    "grants": 14,
-    "files": 9
+    "granted": 3
   },
   "status": "failing"
 }

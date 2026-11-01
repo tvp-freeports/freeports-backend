@@ -299,7 +299,7 @@ mod grants {
         assert_eq!(production["name"], "run production");
         assert_eq!(production["origin"], "internal");
         assert_eq!(
-            production["location"],
+            production["uri"],
             "run.json › methodologies › run_production"
         );
         assert_eq!(view["grants"][0]["path"], "run.json");

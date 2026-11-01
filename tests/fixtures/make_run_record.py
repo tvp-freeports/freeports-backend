@@ -1,4 +1,4 @@
-"""Writes `output/run.json` of the `tiny` and `real` fixtures: a run record of schema v3, as
+"""Writes `output/run.json` of the `tiny` and `real` fixtures: a run record of schema v4, as
 `freeports --record` writes it (`analysis_finance_reports/packages/freeports/schema/
 run-record.schema.json`), with the hashes of the files the fixture actually holds.
 
@@ -93,15 +93,13 @@ def record(fixture: str, *, generated_at, formats, db, jobs) -> dict:
     base = HERE / fixture
     engine_groups = {"core": "d" * 64, "dependencies": "e" * 64, "plugin_api": "f" * 64}
     out = {
-        "schema": "v3",
+        "schema": "v4",
         "generated_at": generated_at,
-        "duration_s": 1.5,
         "engine": {
             "version": "0.0.0-fixture",
             "api_version": "1.0",
             "modified": False,
             "fingerprints": {"declared": engine_groups, "computed": dict(engine_groups)},
-            "build_profile": "release",
             "python": "3.12.0",
             "pymupdf": "1.27.2.3",
             "platform": {"os": "linux", "arch": "x86_64"},
@@ -111,11 +109,6 @@ def record(fixture: str, *, generated_at, formats, db, jobs) -> dict:
         "configuration": {
             "out_profile": "regular",
             "out_flags": {"separate_out": False, "archive": False},
-            "non_functional": {
-                "parallelism": {"jobs": "auto", "pages": "auto"},
-                "verbosity": "info",
-                "save_pdf": False,
-            },
         },
         "jobs": jobs,
         "outputs": outputs(base / "output"),
@@ -141,7 +134,7 @@ def job(index: int, fmt: str, lists: list, report: str, digit: str) -> dict:
 def replay_report(data: dict) -> dict:
     """`replay.json` as `freeports replay` writes it after an identical replay of the record `data`
     (`analysis_finance_reports/packages/freeports/schema/replay.schema.json`): every input and
-    result the same, and the record's body embedded."""
+    result the same, so no document listed, and the record's body embedded."""
 
     def component(recorded):
         if recorded is None:
@@ -149,22 +142,17 @@ def replay_report(data: dict) -> dict:
         return {"recorded_version": recorded["version"], "version": recorded["version"], "differing": []}
 
     engine = data["engine"]
-    documents = [
-        {"job": j["index"], "name": d["name"], "source": d["source"], "sha256": d["sha256"], "check": "found"}
-        for j in data["jobs"]
-        for d in j["documents"]
-    ]
     return {
-        "schema": "v1",
+        "schema": "v2",
         "generated_at": data["generated_at"],
         "verdict": "identical",
         "inputs": {
-            "same": True,
             "engine": component(engine),
             "formats_repo": component(data["formats_repo"]),
             "input_db": component(data["input_db"]),
             "pymupdf": {"recorded": engine["pymupdf"], "current": engine["pymupdf"]},
-            "documents": documents,
+            "document_checks": {"found": sum(len(j["documents"]) for j in data["jobs"])},
+            "documents": [],
         },
         "results": {
             "same": True,

@@ -1,10 +1,8 @@
 {
   "repository": {
     "root": "/home/deployer/output",
-    "name": "output",
     "kind": "file",
     "container": "run.json",
-    "key": "validation",
     "structure": "structured"
   },
   "sources": [
@@ -12,7 +10,7 @@
   ],
   "general_methodology": {
     "state": "resolved",
-    "uri": "file:///home/deployer/docs/source/validation/general_methodology.rst",
+    "uri": "/home/oreste/Public/tvp-freeports/analysis_finance_reports/docs/source/validation/general_methodology.rst",
     "sha256": "bd628eae5e929bb4bbba85f064f93d7a1fc8215f9f8df9696f0a8e3509531050",
     "origin": "local"
   },
@@ -20,7 +18,7 @@
     {
       "name": "Fixture Producer",
       "email": "producer@example.org",
-      "pubkey_id": "6E3574F8BE76925DB7C92F6D2C82872C3BB598D6",
+      "pubkey_id": "83BE88197D1E88FFB735B3D73784ED5EF20FB87C",
       "document": "run.json › documents › fixture_producer",
       "location": {
         "file": "run.json",
@@ -33,11 +31,10 @@
       "schema": "valid",
       "signature": "valid",
       "signer_key": "valid",
-      "signed_by": "6E3574F8BE76925DB7C92F6D2C82872C3BB598D6",
-      "signed_at": "2026-10-26T21:35:47Z",
+      "signed_by": "83BE88197D1E88FFB735B3D73784ED5EF20FB87C",
+      "signed_at": "2026-11-01T09:54:31Z",
       "version": "current",
       "counted": true,
-      "grants": 1,
       "methodologies": [
         "run production"
       ]
@@ -45,7 +42,7 @@
     {
       "name": "Fixture Replicator",
       "email": "replicator@example.org",
-      "pubkey_id": "4F5FDBC0F825BD4CC93A55AB3BE108E286F4140F",
+      "pubkey_id": "0D0CD2E7E401674797953D8B49E37AF6CFD8CA29",
       "document": "run.json › documents › fixture_replicator",
       "location": {
         "file": "run.json",
@@ -58,11 +55,10 @@
       "schema": "valid",
       "signature": "valid",
       "signer_key": "valid",
-      "signed_by": "4F5FDBC0F825BD4CC93A55AB3BE108E286F4140F",
-      "signed_at": "2026-10-26T21:35:55Z",
+      "signed_by": "0D0CD2E7E401674797953D8B49E37AF6CFD8CA29",
+      "signed_at": "2026-11-01T09:54:39Z",
       "version": "current",
       "counted": true,
-      "grants": 1,
       "methodologies": [
         "run replication"
       ]
@@ -75,15 +71,12 @@
       "uri": "run.json › methodologies › run_production",
       "sha256": "11bc352e45efef5e43c4050609d87d797ea59b9a5e5ce44f7ad9993e898a6a0a",
       "origin": "internal",
-      "location": "run.json › methodologies › run_production",
-      "declares_paths": true,
       "patterns": [
         {
           "pattern": "run.json",
           "prose": "The run record that carries this text, granted whole: the file without its ``validation``."
         }
       ],
-      "matches_nothing": false,
       "adoptions": [
         {
           "contributor": "Fixture Producer",
@@ -92,11 +85,9 @@
           "state": "current"
         }
       ],
-      "grants": 1,
       "coverage": {
         "candidates": 1,
-        "granted": 1,
-        "ratio": 1
+        "granted": 1
       },
       "candidates": [
         "run.json"
@@ -108,15 +99,12 @@
       "uri": "run.json › methodologies › run_replication",
       "sha256": "bd75c0a3bedff3fee2ed32d04fa83e3698a911755ddd9f6a2afada3cbd0e2181",
       "origin": "internal",
-      "location": "run.json › methodologies › run_replication",
-      "declares_paths": true,
       "patterns": [
         {
           "pattern": "run.json",
           "prose": "The run record that carries this text, granted whole: the file without its ``validation``."
         }
       ],
-      "matches_nothing": false,
       "adoptions": [
         {
           "contributor": "Fixture Replicator",
@@ -125,11 +113,9 @@
           "state": "current"
         }
       ],
-      "grants": 1,
       "coverage": {
         "candidates": 1,
-        "granted": 1,
-        "ratio": 1
+        "granted": 1
       },
       "candidates": [
         "run.json"
@@ -141,8 +127,6 @@
       "uri": "run.json › methodologies › run_replication_forced",
       "sha256": "a3fe7d7f1c4367689ba9a86c99ebadb4aab09e3e538cf9ce1fbdbd362a5ff35d",
       "origin": "internal",
-      "location": "run.json › methodologies › run_replication_forced",
-      "declares_paths": true,
       "patterns": [
         {
           "pattern": "run.json",
@@ -153,15 +137,13 @@
           "prose": "The report of the replay that was not identical, as ``freeports replay`` wrote it."
         }
       ],
-      "matches_nothing": false,
       "adoptions": [],
-      "grants": 0,
       "coverage": {
-        "candidates": 1,
-        "granted": 0,
-        "ratio": 0
+        "candidates": 2,
+        "granted": 0
       },
       "candidates": [
+        "replay.json",
         "run.json"
       ]
     }
@@ -169,33 +151,28 @@
   "grants": [
     {
       "path": "run.json",
-      "sha256": "afefc3fcd56a4906d06b651fedb441c33229eed3d8d5941408ba8fdc617b31c4",
+      "sha256": "83395749eb48bc1c1e7fc2736906903d3b5ad5ec078168c8e574b32e77ee6b53",
       "methodology": "run production",
       "contributor": "Fixture Producer",
       "document": "run.json › documents › fixture_producer",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     },
     {
       "path": "run.json",
-      "sha256": "afefc3fcd56a4906d06b651fedb441c33229eed3d8d5941408ba8fdc617b31c4",
+      "sha256": "83395749eb48bc1c1e7fc2736906903d3b5ad5ec078168c8e574b32e77ee6b53",
       "methodology": "run replication",
       "contributor": "Fixture Replicator",
       "document": "run.json › documents › fixture_replicator",
       "state": "current",
-      "in_scope": true
+      "in_scope": true,
+      "verdict": "holds"
     }
   ],
   "coverage": {
-    "candidates": 1,
-    "granted": 1,
-    "ratio": 1
-  },
-  "totals": {
-    "contributors": 2,
-    "methodologies": 3,
-    "grants": 2,
-    "files": 1
+    "candidates": 2,
+    "granted": 1
   },
   "status": "passing"
 }

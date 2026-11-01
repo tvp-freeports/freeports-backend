@@ -1,9 +1,8 @@
 {
-  "schema": "v1",
+  "schema": "v2",
   "generated_at": "2026-01-31T10:00:00Z",
   "verdict": "identical",
   "inputs": {
-    "same": true,
     "engine": {
       "recorded_version": "0.0.0-fixture",
       "version": "0.0.0-fixture",
@@ -23,22 +22,10 @@
       "recorded": "1.27.2.3",
       "current": "1.27.2.3"
     },
-    "documents": [
-      {
-        "job": 0,
-        "name": "R1",
-        "source": "R1.pdf",
-        "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
-        "check": "found"
-      },
-      {
-        "job": 1,
-        "name": "R2",
-        "source": "R2.pdf",
-        "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
-        "check": "found"
-      }
-    ]
+    "document_checks": {
+      "found": 2
+    },
+    "documents": []
   },
   "results": {
     "same": true,
@@ -52,9 +39,8 @@
     }
   },
   "record": {
-    "schema": "v3",
+    "schema": "v4",
     "generated_at": "2026-01-31T10:00:00Z",
-    "duration_s": 1.5,
     "engine": {
       "version": "0.0.0-fixture",
       "api_version": "1.0",
@@ -71,7 +57,6 @@
           "plugin_api": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
         }
       },
-      "build_profile": "release",
       "python": "3.12.0",
       "pymupdf": "1.27.2.3",
       "platform": {
@@ -120,14 +105,6 @@
       "out_flags": {
         "separate_out": false,
         "archive": false
-      },
-      "non_functional": {
-        "parallelism": {
-          "jobs": "auto",
-          "pages": "auto"
-        },
-        "verbosity": "info",
-        "save_pdf": false
       }
     },
     "jobs": [

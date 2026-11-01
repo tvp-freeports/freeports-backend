@@ -16,7 +16,7 @@ Each fixture is a complete set of the three sources a node serves (`docs/data-so
 | `output/` | copy of `analysis_finance_reports_formats/tests/formats/MEDIOLANUM-EN24/out/` (formats repository commit `5bffce4`): 23 funds, 189 holdings, all in EUR |
 | `input-db/companies/`, `input-db/lists/` | copy of `analysis_finance_reports_formats/tests/input_db/` (same commit): one list, `TEST` |
 | `input-db/metadata.yaml` | written by `make_real_additional.py`, fingerprints computed with `fingerprint.sh` |
-| `output/run.json` | synthetic run record (schema `v3`), written by `make_run_record.py` with the hashes of the files beside it |
+| `output/run.json` | synthetic run record (schema `v4`), written by `make_run_record.py` with the hashes of the files beside it |
 | `output/replay.json` | synthetic replay report of that record, written by `make_run_record.py` |
 | `additional/` | synthetic, written by `make_real_additional.py` — the rules are in its comments |
 

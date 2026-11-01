@@ -149,14 +149,14 @@ collected and is not checked by the node ([api.md](api.md#grants)).
 
 The record of how the output was produced, written by `freeports` beside the outputs when its
 `record` setting is on — so it is part of the **output** source, not of the additional one. Its
-shape is the engine's (schema `v3`, `packages/freeports/schema/run-record.schema.json` in the
+shape is the engine's (schema `v4`, `packages/freeports/schema/run-record.schema.json` in the
 engine repository); the node serves it exactly as written at `/data/output/run`, validation
 documents included, and reads from it. `run.json` itself, like the log, is not an output: the node
 does not list it among the files it checks.
 
 | Field | Used for |
 |---|---|
-| `schema` | must be `v3`; another value, an older record included, is a startup error |
+| `schema` | must be `v4`; another value, an older record included, is a startup error |
 | `jobs[].target_lists` | the target lists: their union, in order of first appearance |
 | `input_db` | the [consistency check](#consistency-check-at-startup) |
 | `outputs` | the sha256 of every output file the run wrote, checked against the files served |

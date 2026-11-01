@@ -1,7 +1,6 @@
 {
-  "schema": "v3",
+  "schema": "v4",
   "generated_at": "2026-01-31T10:00:00Z",
-  "duration_s": 1.5,
   "engine": {
     "version": "0.0.0-fixture",
     "api_version": "1.0",
@@ -18,7 +17,6 @@
         "plugin_api": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
       }
     },
-    "build_profile": "release",
     "python": "3.12.0",
     "pymupdf": "1.27.2.3",
     "platform": {
@@ -67,14 +65,6 @@
     "out_flags": {
       "separate_out": false,
       "archive": false
-    },
-    "non_functional": {
-      "parallelism": {
-        "jobs": "auto",
-        "pages": "auto"
-      },
-      "verbosity": "info",
-      "save_pdf": false
     }
   },
   "jobs": [
@@ -150,7 +140,7 @@
         "who": {
           "name": "Fixture Producer",
           "email": "producer@example.org",
-          "pubkey_id": "6E3574F8BE76925DB7C92F6D2C82872C3BB598D6"
+          "pubkey_id": "83BE88197D1E88FFB735B3D73784ED5EF20FB87C"
         },
         "methodologies": [
           {
@@ -164,19 +154,19 @@
             "files": [
               {
                 "path": "run.json",
-                "sha256": "afefc3fcd56a4906d06b651fedb441c33229eed3d8d5941408ba8fdc617b31c4"
+                "sha256": "83395749eb48bc1c1e7fc2736906903d3b5ad5ec078168c8e574b32e77ee6b53"
               }
             ]
           }
         ],
-        "sign": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRuNXT4vnaSXbfJL20sgocsO7WY1gUCat/HswAKCRAsgocsO7WY\n1vZdAQCpG/6JZNpvijHTK4c3n/nERtkKthKv8nqC92SKUoBBlwD+JSKidEx/vwE4\nYhqDIa3JaOwMw9EPISTxVXTMSYSlJAA=\n=UwsD\n-----END PGP SIGNATURE-----"
+        "sign": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQSDvogZfR6I/7c1s9c3hO1e8g+4fAUCaucMVwAKCRA3hO1e8g+4\nfH2bAQCM3Dd3b3BJY7P5NV2rofrJpOKStGdryFEWkEmV7FGtyAEArWByvAhHSH+T\n4Pj8LstorGV3QYSCeMQm6lIO7tK4Jwk=\n=ocbf\n-----END PGP SIGNATURE-----"
       },
       "fixture_replicator": {
         "version": "bd628eae5e929bb4bbba85f064f93d7a1fc8215f9f8df9696f0a8e3509531050",
         "who": {
           "name": "Fixture Replicator",
           "email": "replicator@example.org",
-          "pubkey_id": "4F5FDBC0F825BD4CC93A55AB3BE108E286F4140F"
+          "pubkey_id": "0D0CD2E7E401674797953D8B49E37AF6CFD8CA29"
         },
         "methodologies": [
           {
@@ -190,12 +180,12 @@
             "files": [
               {
                 "path": "run.json",
-                "sha256": "afefc3fcd56a4906d06b651fedb441c33229eed3d8d5941408ba8fdc617b31c4"
+                "sha256": "83395749eb48bc1c1e7fc2736906903d3b5ad5ec078168c8e574b32e77ee6b53"
               }
             ]
           }
         ],
-        "sign": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRPX9vA+CW9TMk6Vas74QjihvQUDwUCat/HuwAKCRA74QjihvQU\nD9SYAQD91ZQTyI3+5KQvWXaqnAhyCGFXJ5WAtxEP7IeVBDDQNgD9ENWzJ7aDWfHJ\nK4iec6964reZgzxHyKlOEdWSNkZPigU=\n=1v9D\n-----END PGP SIGNATURE-----"
+        "sign": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQQNDNLn5AFnR5eVPYtJ43r2z9jKKQUCaucMXwAKCRBJ43r2z9jK\nKfvQAQCjgiKcRc8TdGeqroXjqGfuVWLtRWjSfQ4IYR/WpsUdRgD/a4UZ/0Ms7TvE\neQid3xwPW0QsQMn71eddLd/Qr778EQQ=\n=ZbAd\n-----END PGP SIGNATURE-----"
       }
     }
   }

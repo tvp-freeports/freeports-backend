@@ -513,7 +513,7 @@ mod run_record {
         let text = err.to_string();
         assert!(matches!(err, LoadError::Document { .. }), "{text}");
         assert!(
-            text.contains("run.json") && text.contains("\"v1\"") && text.contains("\"v3\""),
+            text.contains("run.json") && text.contains("\"v1\"") && text.contains("\"v4\""),
             "{text}"
         );
     }

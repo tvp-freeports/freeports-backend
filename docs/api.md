@@ -141,8 +141,8 @@ absent): the record to download and check with `freeports-validate --repo run.js
   "recorded": true,
   "target_lists": [ { "name": "OHCHR25", "institution": "UN", "date": "2025-09-26" } ],
   "market_values": { "date": "2025-06-30", "currency": "EUR" },
-  "engine": { "version": "0.2.0", "api_version": "1.0", "modified": false },
-  "formats_repo": { "url": "https://github.com/…", "description": "Italy - 5 top groups", "version": "v0.1.0", "requires_api": "1.0", "validation_sha256": "2f1543…", "modified": false },
+  "engine": { "version": "0.2.0", "versions": { "plugin": "1.3" }, "modified": false },
+  "formats_repo": { "url": "https://github.com/…", "description": "Italy - 5 top groups", "version": "v0.1.0", "requires": { "freeports.plugin": "1.3" }, "validation_sha256": "2f1543…", "modified": false },
   "input_db": { "description": "…", "version": "v1.0.0", "sha256": { "companies": "…", "lists": "…" }, "consistency": "verified" },
   "outputs_verified": [ "assets_managers.csv", "funds.csv", … ],
   "generated_at": "2026-10-19T15:21:00Z",
@@ -157,9 +157,11 @@ absent): the record to download and check with `freeports-validate --repo run.js
 }
 ```
 
-- `engine`, `formats_repo` and `generated_at` are copied from `run.json`. The format repository is
-  identified by the `info` block of its `package.yaml` (description, version, `requires_api`,
-  `validation_sha256`), never by a git commit; `url` is the `formats_repo_url` setting, or the
+- `engine`, `formats_repo` and `generated_at` are copied from `run.json`. `engine.versions` gives
+  the version of each engine area that has one — `plugin`, the area a format repository is written
+  against. The format repository is identified by the `info` block of its `package.yaml`
+  (description, version, `requires` — the areas of the tools it needs, such as `freeports.plugin` —
+  and `validation_sha256`), never by a git commit; `url` is the `formats_repo_url` setting, or the
   recorded URL when the setting is absent. `modified` says the run used a tree whose files are not
   the ones its version declares.
 - `input_db` is the input database served, as its `metadata.yaml` declares it. `consistency` is

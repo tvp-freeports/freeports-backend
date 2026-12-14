@@ -1,4 +1,4 @@
-"""Writes `output/run.json` of the `tiny` and `real` fixtures: a run record of schema v4, as
+"""Writes `output/run.json` of the `tiny` and `real` fixtures: a run record of schema v5, as
 `freeports --record` writes it (`analysis_finance_reports/packages/freeports/schema/
 run-record.schema.json`), with the hashes of the files the fixture actually holds.
 
@@ -82,7 +82,7 @@ def formats_repo(url: str, description: str, version: str, validation: str) -> d
         "url": url,
         "description": description,
         "version": version,
-        "requires_api": "1.0",
+        "requires": {"freeports.plugin": "1.0"},
         "validation_sha256": validation,
         "modified": False,
         "fingerprints": {"declared": groups, "computed": dict(groups)},
@@ -91,13 +91,13 @@ def formats_repo(url: str, description: str, version: str, validation: str) -> d
 
 def record(fixture: str, *, generated_at, formats, db, jobs) -> dict:
     base = HERE / fixture
-    engine_groups = {"core": "d" * 64, "dependencies": "e" * 64, "plugin_api": "f" * 64}
+    engine_groups = {"core": "d" * 64, "dependencies": "e" * 64, "plugin": "f" * 64}
     out = {
-        "schema": "v4",
+        "schema": "v5",
         "generated_at": generated_at,
         "engine": {
             "version": "0.0.0-fixture",
-            "api_version": "1.0",
+            "versions": {"plugin": "1.0"},
             "modified": False,
             "fingerprints": {"declared": engine_groups, "computed": dict(engine_groups)},
             "python": "3.12.0",

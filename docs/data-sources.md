@@ -160,7 +160,7 @@ does not list it among the files it checks.
 | `jobs[].target_lists` | the target lists: their union, in order of first appearance |
 | `input_db` | the [consistency check](#consistency-check-at-startup) |
 | `outputs` | the sha256 of every output file the run wrote, checked against the files served |
-| `engine`, `formats_repo`, `generated_at` | shown in `/traceability` — the format repository by its `info` (description, version, `requires_api`, `validation_sha256`), never by a git commit; its `url` is overridden by the backend setting `formats_repo_url`, because a run usually points at a local checkout |
+| `engine`, `formats_repo`, `generated_at` | shown in `/traceability` — the format repository by its `info` (description, version, `requires`, `validation_sha256`), never by a git commit; its `url` is overridden by the backend setting `formats_repo_url`, because a run usually points at a local checkout |
 | `validation` | what is said about the record, in two parts: `methodologies`, the texts the record carries by key (the engine writes `run_production`, `run_replication`, `run_replication_forced`), and `documents`, the validation documents of the people who vouch for it, by document key (`{}` for a record nobody has signed). `/traceability` shows `signatures` from the documents that grant `run.json`: the role from the methodology (`run production`, `run replication`, `run replication forced`), and `origin: internal` with `carried_sha256`, the hash of that text, when the record carries that methodology's text. The node does not verify them; `freeports-validate check-grants --all`, run on the record downloaded from `/data/output/run`, does |
 
 `replay.json`, the report `freeports replay` writes, is copied beside the record by whoever

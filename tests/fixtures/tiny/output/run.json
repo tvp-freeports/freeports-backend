@@ -1,20 +1,22 @@
 {
-  "schema": "v4",
+  "schema": "v5",
   "generated_at": "2026-01-31T10:00:00Z",
   "engine": {
     "version": "0.0.0-fixture",
-    "api_version": "1.0",
+    "versions": {
+      "plugin": "1.0"
+    },
     "modified": false,
     "fingerprints": {
       "declared": {
         "core": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
         "dependencies": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
-        "plugin_api": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        "plugin": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
       },
       "computed": {
         "core": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
         "dependencies": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
-        "plugin_api": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        "plugin": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
       }
     },
     "python": "3.12.0",
@@ -28,7 +30,9 @@
     "url": "https://github.com/example/formats",
     "description": "tiny fixture formats",
     "version": "v0.1.0",
-    "requires_api": "1.0",
+    "requires": {
+      "freeports.plugin": "1.0"
+    },
     "validation_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
     "modified": false,
     "fingerprints": {
@@ -140,7 +144,7 @@
         "who": {
           "name": "Fixture Producer",
           "email": "producer@example.org",
-          "pubkey_id": "83BE88197D1E88FFB735B3D73784ED5EF20FB87C"
+          "pubkey_id": "C5435FB2D20DC6645D1D9E269F31D929780F0E13"
         },
         "methodologies": [
           {
@@ -154,19 +158,19 @@
             "files": [
               {
                 "path": "run.json",
-                "sha256": "83395749eb48bc1c1e7fc2736906903d3b5ad5ec078168c8e574b32e77ee6b53"
+                "sha256": "4c32146d9bc9b135d96345072087ea8166f49895038c9f1461f0f550fcb30ecf"
               }
             ]
           }
         ],
-        "sign": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQSDvogZfR6I/7c1s9c3hO1e8g+4fAUCaucMVwAKCRA3hO1e8g+4\nfH2bAQCM3Dd3b3BJY7P5NV2rofrJpOKStGdryFEWkEmV7FGtyAEArWByvAhHSH+T\n4Pj8LstorGV3QYSCeMQm6lIO7tK4Jwk=\n=ocbf\n-----END PGP SIGNATURE-----"
+        "sign": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQTFQ1+y0g3GZF0dniafMdkpeA8OEwUCaw2BbwAKCRCfMdkpeA8O\nE9kkAQDR5Zcxibyacuim9JFDD86sP8m4iYMLpBBTeKoIXvoXwAEAxC9+BlIjnWCi\nGaGFPzBvwvADBHP6nGti9Fqz4Pd5jAE=\n=LlnB\n-----END PGP SIGNATURE-----"
       },
       "fixture_replicator": {
         "version": "bd628eae5e929bb4bbba85f064f93d7a1fc8215f9f8df9696f0a8e3509531050",
         "who": {
           "name": "Fixture Replicator",
           "email": "replicator@example.org",
-          "pubkey_id": "0D0CD2E7E401674797953D8B49E37AF6CFD8CA29"
+          "pubkey_id": "481C8697DECDC0EB3D2712F530E50E2B3C9E4131"
         },
         "methodologies": [
           {
@@ -180,12 +184,12 @@
             "files": [
               {
                 "path": "run.json",
-                "sha256": "83395749eb48bc1c1e7fc2736906903d3b5ad5ec078168c8e574b32e77ee6b53"
+                "sha256": "4c32146d9bc9b135d96345072087ea8166f49895038c9f1461f0f550fcb30ecf"
               }
             ]
           }
         ],
-        "sign": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQQNDNLn5AFnR5eVPYtJ43r2z9jKKQUCaucMXwAKCRBJ43r2z9jK\nKfvQAQCjgiKcRc8TdGeqroXjqGfuVWLtRWjSfQ4IYR/WpsUdRgD/a4UZ/0Ms7TvE\neQid3xwPW0QsQMn71eddLd/Qr778EQQ=\n=ZbAd\n-----END PGP SIGNATURE-----"
+        "sign": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRIHIaX3s3A6z0nEvUw5Q4rPJ5BMQUCaw2BeAAKCRAw5Q4rPJ5B\nMepIAP9bpggcpoUKLVRDJY7z22QsZ5TYximRfmunGVBL4Pyl4gEA8uLW5YyBENrC\nV5sqN9QeF2lsE62b3j0CtC3/BKa85wI=\n=Xks4\n-----END PGP SIGNATURE-----"
       }
     }
   }

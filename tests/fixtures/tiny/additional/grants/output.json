@@ -18,7 +18,7 @@
     {
       "name": "Fixture Producer",
       "email": "producer@example.org",
-      "pubkey_id": "83BE88197D1E88FFB735B3D73784ED5EF20FB87C",
+      "pubkey_id": "C5435FB2D20DC6645D1D9E269F31D929780F0E13",
       "document": "run.json › documents › fixture_producer",
       "location": {
         "file": "run.json",
@@ -31,8 +31,8 @@
       "schema": "valid",
       "signature": "valid",
       "signer_key": "valid",
-      "signed_by": "83BE88197D1E88FFB735B3D73784ED5EF20FB87C",
-      "signed_at": "2026-11-01T09:54:31Z",
+      "signed_by": "C5435FB2D20DC6645D1D9E269F31D929780F0E13",
+      "signed_at": "2026-11-30T14:00:15Z",
       "version": "current",
       "counted": true,
       "methodologies": [
@@ -42,7 +42,7 @@
     {
       "name": "Fixture Replicator",
       "email": "replicator@example.org",
-      "pubkey_id": "0D0CD2E7E401674797953D8B49E37AF6CFD8CA29",
+      "pubkey_id": "481C8697DECDC0EB3D2712F530E50E2B3C9E4131",
       "document": "run.json › documents › fixture_replicator",
       "location": {
         "file": "run.json",
@@ -55,8 +55,8 @@
       "schema": "valid",
       "signature": "valid",
       "signer_key": "valid",
-      "signed_by": "0D0CD2E7E401674797953D8B49E37AF6CFD8CA29",
-      "signed_at": "2026-11-01T09:54:39Z",
+      "signed_by": "481C8697DECDC0EB3D2712F530E50E2B3C9E4131",
+      "signed_at": "2026-11-30T14:00:24Z",
       "version": "current",
       "counted": true,
       "methodologies": [
@@ -151,7 +151,7 @@
   "grants": [
     {
       "path": "run.json",
-      "sha256": "83395749eb48bc1c1e7fc2736906903d3b5ad5ec078168c8e574b32e77ee6b53",
+      "sha256": "4c32146d9bc9b135d96345072087ea8166f49895038c9f1461f0f550fcb30ecf",
       "methodology": "run production",
       "contributor": "Fixture Producer",
       "document": "run.json › documents › fixture_producer",
@@ -161,7 +161,7 @@
     },
     {
       "path": "run.json",
-      "sha256": "83395749eb48bc1c1e7fc2736906903d3b5ad5ec078168c8e574b32e77ee6b53",
+      "sha256": "4c32146d9bc9b135d96345072087ea8166f49895038c9f1461f0f550fcb30ecf",
       "methodology": "run replication",
       "contributor": "Fixture Replicator",
       "document": "run.json › documents › fixture_replicator",

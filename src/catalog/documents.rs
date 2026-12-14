@@ -32,7 +32,7 @@ pub struct Fingerprints {
     pub lists: String,
 }
 
-/// `run.json`, the record `freeports` writes beside the outputs (schema `v3`, its reference being
+/// `run.json`, the record `freeports` writes beside the outputs (schema `v5`, its reference being
 /// the engine's `run-record.schema.json`). Only what the node reasons with is typed; the rest is
 /// served as written.
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
@@ -92,7 +92,9 @@ impl CarriedMethodology {
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 pub struct Engine {
     pub version: String,
-    pub api_version: String,
+    /// The version of each area that identifies the engine and has one: `plugin`, the area
+    /// formats repositories require.
+    pub versions: BTreeMap<String, String>,
     pub modified: bool,
 }
 
@@ -102,7 +104,8 @@ pub struct Component {
     pub url: Option<String>,
     pub description: Option<String>,
     pub version: Option<String>,
-    pub requires_api: Option<String>,
+    /// A formats repository's `info.requires`: `component.area` to `MAJOR.MINOR`.
+    pub requires: Option<BTreeMap<String, String>>,
     pub validation_sha256: Option<String>,
     pub modified: bool,
     pub fingerprints: ComponentFingerprints,
@@ -182,7 +185,7 @@ pub struct AddInfo {
     pub interest_rate: Option<f64>,
 }
 
-pub const RUN_SCHEMA: &str = "v4";
+pub const RUN_SCHEMA: &str = "v5";
 
 pub fn parse_metadata(bytes: &[u8]) -> Result<(Metadata, serde_json::Value), String> {
     let typed = serde_yaml::from_slice(bytes).map_err(|e| e.to_string())?;
@@ -289,7 +292,13 @@ mod tests {
             assert_eq!(typed.engine.version, "0.0.0-fixture");
             let formats = typed.formats_repo.unwrap();
             assert_eq!(formats.version.as_deref(), Some("v0.1.0"));
-            assert_eq!(formats.requires_api.as_deref(), Some("1.0"));
+            assert_eq!(
+                formats.requires,
+                Some(BTreeMap::from([(
+                    "freeports.plugin".to_string(),
+                    "1.0".to_string()
+                )]))
+            );
             let db = typed.input_db.unwrap();
             assert_eq!(db.version.as_deref(), Some("v1.0.0"));
             assert_eq!(db.fingerprints.computed.len(), 2);
@@ -348,21 +357,21 @@ mod tests {
         #[test]
         fn a_v1_record_is_refused_naming_both_schemas() {
             let err = parse_run_record(br#"{"schema": "v1", "target_lists": []}"#).unwrap_err();
-            assert!(err.contains("\"v1\"") && err.contains("\"v4\""), "{err}");
+            assert!(err.contains("\"v1\"") && err.contains("\"v5\""), "{err}");
         }
 
         #[test]
         fn a_v2_record_is_refused() {
             let bytes = edited(|v| v["schema"] = "v2".into());
             let err = parse_run_record(&bytes).unwrap_err();
-            assert!(err.contains("\"v2\"") && err.contains("\"v4\""), "{err}");
+            assert!(err.contains("\"v2\"") && err.contains("\"v5\""), "{err}");
         }
 
         #[test]
-        fn a_v3_record_is_refused() {
-            let bytes = edited(|v| v["schema"] = "v3".into());
+        fn a_v4_record_is_refused() {
+            let bytes = edited(|v| v["schema"] = "v4".into());
             let err = parse_run_record(&bytes).unwrap_err();
-            assert!(err.contains("\"v3\"") && err.contains("\"v4\""), "{err}");
+            assert!(err.contains("\"v4\"") && err.contains("\"v5\""), "{err}");
         }
 
         #[test]

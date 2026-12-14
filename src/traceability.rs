@@ -1,5 +1,7 @@
 //! `/traceability`: what produced the data a node serves (`docs/api.md` § Traceability).
 
+use std::collections::BTreeMap;
+
 use serde::Serialize;
 use utoipa::ToSchema;
 
@@ -58,8 +60,9 @@ pub struct MarketValues {
 #[derive(Debug, Clone, PartialEq, Serialize, ToSchema)]
 pub struct Engine {
     pub version: String,
-    /// The plugin API it offers formats repositories.
-    pub api_version: String,
+    /// The version of each area that identifies it and has one, by area: `plugin`, the area
+    /// formats repositories require.
+    pub versions: BTreeMap<String, String>,
     /// Built from sources other than the ones its version declares.
     pub modified: bool,
 }
@@ -70,8 +73,9 @@ pub struct FormatsRepo {
     pub url: Option<String>,
     pub description: Option<String>,
     pub version: Option<String>,
-    /// The engine plugin API the repository is written against.
-    pub requires_api: Option<String>,
+    /// The areas of the tools the repository needs (`info.requires`): `component.area` to
+    /// `MAJOR.MINOR`, such as `freeports.plugin`.
+    pub requires: Option<BTreeMap<String, String>>,
     pub validation_sha256: Option<String>,
     /// The run used a tree whose files are not the ones its version declares.
     pub modified: Option<bool>,
@@ -163,7 +167,7 @@ pub fn build(dataset: &Dataset, model: &Model, formats_repo_url: Option<&str>) -
                 .or_else(|| repo.and_then(|r| r.url.clone())),
             description: repo.and_then(|r| r.description.clone()),
             version: repo.and_then(|r| r.version.clone()),
-            requires_api: repo.and_then(|r| r.requires_api.clone()),
+            requires: repo.and_then(|r| r.requires.clone()),
             validation_sha256: repo.and_then(|r| r.validation_sha256.clone()),
             modified: repo.map(|r| r.modified),
         }),
@@ -182,7 +186,7 @@ pub fn build(dataset: &Dataset, model: &Model, formats_repo_url: Option<&str>) -
             }),
         engine: run.map(|r| Engine {
             version: r.engine.version.clone(),
-            api_version: r.engine.api_version.clone(),
+            versions: r.engine.versions.clone(),
             modified: r.engine.modified,
         }),
         formats_repo,
@@ -299,7 +303,7 @@ mod tests {
                 t.engine,
                 Some(Engine {
                     version: "0.0.0-fixture".into(),
-                    api_version: "1.0".into(),
+                    versions: BTreeMap::from([("plugin".into(), "1.0".into())]),
                     modified: false
                 })
             );
@@ -311,7 +315,10 @@ mod tests {
             );
             assert_eq!(repo.description.as_deref(), Some("tiny fixture formats"));
             assert_eq!(repo.version.as_deref(), Some("v0.1.0"));
-            assert_eq!(repo.requires_api.as_deref(), Some("1.0"));
+            assert_eq!(
+                repo.requires,
+                Some(BTreeMap::from([("freeports.plugin".into(), "1.0".into())]))
+            );
             assert_eq!(repo.modified, Some(false));
             assert_eq!(repo.validation_sha256.unwrap().len(), 64);
         }
@@ -539,7 +546,7 @@ mod tests {
                     url: Some("https://example.org/f".into()),
                     description: None,
                     version: None,
-                    requires_api: None,
+                    requires: None,
                     validation_sha256: None,
                     modified: None
                 })

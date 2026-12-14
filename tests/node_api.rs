@@ -174,7 +174,7 @@ mod traceability {
         assert_eq!(t["input_db"]["version"], "v1.0.0");
         assert_eq!(t["input_db"]["consistency"], "verified");
         assert_eq!(t["engine"]["version"], "0.0.0-fixture");
-        assert_eq!(t["formats_repo"]["requires_api"], "1.0");
+        assert_eq!(t["formats_repo"]["requires"]["freeports.plugin"], "1.0");
         assert_eq!(t["outputs_verified"].as_array().unwrap().len(), 9);
         assert_eq!(t["signatures"][0]["role"], "production");
         assert_eq!(t["signatures"][1]["role"], "replication");
@@ -549,7 +549,7 @@ mod root_page {
         assert!(text.contains(
             "freeports-backend tiny fixture v1.0.0 — the one the run used, verified by its files"
         ));
-        assert!(text.contains("freeports 0.0.0-fixture, plugin API 1.0"));
+        assert!(text.contains("freeports 0.0.0-fixture, plugin 1.0"));
         assert!(text.contains("9 files identical to the ones the run wrote"));
         assert!(
             text.contains("replication by Fixture Replicator <replicator@example.org> (identical)")

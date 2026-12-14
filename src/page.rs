@@ -404,10 +404,14 @@ fn run(html: &mut String, t: &Traceability) {
         t.engine.as_ref().map_or_else(
             || "—".to_owned(),
             |e| {
+                let areas: String = e
+                    .versions
+                    .iter()
+                    .map(|(area, version)| format!(", {} {}", escape(area), escape(version)))
+                    .collect();
                 format!(
-                    "freeports {}, plugin API {}{}",
+                    "freeports {}{areas}{}",
                     escape(&e.version),
-                    escape(&e.api_version),
                     if e.modified { " (modified)" } else { "" }
                 )
             },

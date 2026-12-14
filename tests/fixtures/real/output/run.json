@@ -1,20 +1,22 @@
 {
-  "schema": "v4",
+  "schema": "v5",
   "generated_at": "2025-10-05T11:58:00Z",
   "engine": {
     "version": "0.0.0-fixture",
-    "api_version": "1.0",
+    "versions": {
+      "plugin": "1.0"
+    },
     "modified": false,
     "fingerprints": {
       "declared": {
         "core": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
         "dependencies": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
-        "plugin_api": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        "plugin": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
       },
       "computed": {
         "core": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
         "dependencies": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
-        "plugin_api": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        "plugin": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
       }
     },
     "python": "3.12.0",
@@ -28,7 +30,9 @@
     "url": "https://github.com/example/analysis_finance_reports_formats",
     "description": "fixture formats repository",
     "version": "v0.1.0",
-    "requires_api": "1.0",
+    "requires": {
+      "freeports.plugin": "1.0"
+    },
     "validation_sha256": "2f1543dd5c86b7806daed51e61a3b310960819d2b94bf8e4d16b8b3495d7f762",
     "modified": false,
     "fingerprints": {
